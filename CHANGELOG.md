@@ -2,6 +2,10 @@
 
 Each version names which workers it affects.
 
+## 0.3.194
+Affects: only a project using the PINR profile.
+pinr-tidy-point (item 132): a PINR chat now tidies up at 130,000 tokens instead of 250,000 (160,000 for a manager), so each call re-reads far less. No other PINR setting changes. A folder already set up keeps its old line until it is trimmed or pinned again.
+
 ## 0.3.193
 Affects: the manager and every worker that writes orders (a fix to 0.3.192).
 prove-from-history fix (item 132): the timed-wait note now also catches durations written in words ("a six-hour live run", "wait half an hour", "two samples an hour apart", "watch it for a few minutes"), not only ones with digits. Two manager-page words dropped by mistake in 0.3.192 ("or convenience", "only") are back.

@@ -1,0 +1,19 @@
+{
+  "version": "0.3.194",
+  "changed_files": [
+    "profiles/pinr.json",
+    "scripts/profile-selftest.py",
+    "directory/",
+    "CHANGELOG.md"
+  ],
+  "affected_roles": [
+    "Manager",
+    "Builder",
+    "Inspector"
+  ],
+  "affected_platforms": [
+    "claude-code"
+  ],
+  "records_change": false,
+  "note": "pinr-tidy-point (item 132): the PINR profile's tidy-up point goes from 250000 to 130000 tokens, 160000 for a manager. No other PINR value changes."
+}

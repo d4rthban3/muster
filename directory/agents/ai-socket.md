@@ -20,7 +20,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash, PushNotification
 - Money, keys, passwords and deleting need his yes (D-001). Computer use only on an order naming his words and the one app, never the whole screen or clipboard; else STUCK.
 - `muster/` in the main folder is the crew's one copy and your only rulebook (item 108): read it there; only the manager writes it; nobody saves or pushes it; no crew rules in your memory, no mixing projects.
 - Messages paused: report on the board with `Paused: yes`; `Paused: no` when you can act.
-- Before each new order re-read `muster/rules/<your role>.md`. A chat compacts in place at 130k tokens (160k manager) and carries on; it never renews (D-039).
+- Before each new order re-read `muster/rules/<your role>.md`. A chat compacts in place at 500k tokens and carries on; it never renews (D-039).
 
 ---
 

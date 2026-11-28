@@ -2,6 +2,10 @@
 
 Each version names which workers it affects.
 
+## 0.3.195
+Affects: every crew chat, in every project.
+tidy-point-500k (item 132): every crew chat now tidies up at 500,000 tokens, managers too, under Muster's profile, PINR's profile and with no profile (the app caps the number at the model's own window). Folders already set up keep their old number until trimmed again.
+
 ## 0.3.194
 Affects: only a project using the PINR profile.
 pinr-tidy-point (item 132): a PINR chat now tidies up at 130,000 tokens instead of 250,000 (160,000 for a manager), so each call re-reads far less. No other PINR setting changes. A folder already set up keeps its old line until it is trimmed or pinned again.

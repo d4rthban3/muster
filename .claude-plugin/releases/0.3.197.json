@@ -1,0 +1,24 @@
+{
+  "version": "0.3.197",
+  "changed_files": [
+    "pages/shared.md",
+    "pages/manager.md",
+    "agents/",
+    "skills/start-the-crew/SKILL.md",
+    "skills/usage-habits/SKILL.md",
+    "templates/CLAUDE.md",
+    "directory/",
+    "CHANGELOG.md"
+  ],
+  "affected_roles": [
+    "Manager",
+    "Builder",
+    "Designer",
+    "Inspector"
+  ],
+  "affected_platforms": [
+    "claude-code"
+  ],
+  "records_change": false,
+  "note": "changeover-rule (item 132): rules words only. A worker finishes or hands back what it holds before changing manager, and every handed-over order carries its Accept line. Three lines still naming the old tidy-up figure (missed by 0.3.195) now say 500 000."
+}

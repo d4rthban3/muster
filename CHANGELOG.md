@@ -2,6 +2,10 @@
 
 Each version names which workers it affects.
 
+## 0.3.196
+Affects: every worker in a project whose profile names its own crew list (PINR).
+pinr-manager-pointer (item 132): a worker's report was being asked to go to an old, archived manager chat, because Muster read the whole of that list, history included, and took the highest-numbered manager. Now, when the list has a "Running now" heading, only that table counts. A note in brackets after a name still matches. A list with no such heading is read as before.
+
 ## 0.3.195
 Affects: every crew chat, in every project.
 tidy-point-500k (item 132): every crew chat now tidies up at 500,000 tokens, managers too, under Muster's profile, PINR's profile and with no profile (the app caps the number at the model's own window). Folders already set up keep their old number until trimmed again.

@@ -209,7 +209,8 @@ fn name_num(n: &str) -> Option<(String, u32)> {
 fn is_manager_name(profile: &Value, n: &str) -> bool {
     is(&re(r"^Manager(?: [A-Z][A-Za-z0-9]+)?_[^_\s|]+(?:_\d{3})?$"), n) || pstrings(profile, "manager_names").iter().any(|x| is(&re(&format!("^(?:{x})$")), n))
 }
-/// [(name, chat id, is a manager)] of the running crew rows: Muster's own "Running now" table; a profile's crew list in full.
+/// [(name, chat id, is a manager)] of the running crew rows: the "Running now" table. A profile's list with no such heading is read in full; one that
+/// has it keeps its archived and history rows out. A note in brackets after a name is not part of the name.
 fn crew_rows(root: &str, profile: &Value, crew: Option<&str>) -> Vec<(String, String, bool)> {
     let mut lists = vec![(Path::new(root).join("muster").join("CREW.md"), true)];
     if let Some(cr) = crew { lists = vec![(Path::new(root).join("muster").join("crews").join(cr).join("CREW.md"), true)]; } // a crew worker reads only its own crew's list
@@ -218,13 +219,13 @@ fn crew_rows(root: &str, profile: &Value, crew: Option<&str>) -> Vec<(String, St
     let mut out = vec![];
     for (path, own) in lists {
         let Ok(mut text) = std::fs::read_to_string(path) else { continue };
-        if own {
-            text = caps(&re(r"(?s)## Running now(.*?)(?:\n## |\z)"), &text).map(|m| m[1].to_string()).unwrap_or_default();
-        }
+        let running = caps(&re(r"(?ms)^## Running now(.*?)(?:\n## |\z)"), &text).map(|m| m[1].to_string());
+        if own || running.is_some() { text = running.unwrap_or_default(); }
         for l in text.lines() {
             if !l.trim_start().starts_with('|') { continue; }
             let first = l.trim().trim_matches('|').split('|').next().unwrap_or("").trim().trim_matches(|c| c == '*' || c == '`').to_string();
             let id = find(&idre, l).map(|m| m.as_str().to_string());
+            let first = re(r"\s*\([^()]*\)$").replace(&first, "").trim_matches(|c| c == '*' || c == '`').to_string();
             if name_num(&first).is_some() && (id.is_some() || !own) {
                 let mgr = is_manager_name(profile, &first);
                 out.push((first, id.unwrap_or_default(), mgr));

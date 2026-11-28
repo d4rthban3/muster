@@ -527,6 +527,17 @@ snd = lambda to: tr("You are PINRai_teacher_003.", [use("SendMessage", to=to, me
 add("item 94: a report card after a message to the renewed manager's id passes", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd("" + NEWM + "")), False)
 add("item 94: ...and by his name too", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd("Manager_PINR_008")), False)
 add("item 94: a message to a site chat's id is not a message to the manager", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd("" + SITEM + "")), True)
+# item 132 (pinr-manager-pointer): a list with a "Running now" heading names the manager only there, never from its archived or history rows
+ARCH = "local_" + "x11-made-up"
+open(os.path.join(PROJ, "manager", "CREW-SESSIONS.md"), "w").write("# Live crew sessions\n\n## Running now (made-up date)\n\n| Chat | Session id | Reports to |\n|---|---|---|\n"
+    "| **Manager_PINR** (main folder) | " + NEWM + " | the owner |\n| Site_PINR | " + SITEM + " | Manager_PINR |\n\nArchived: Manager_PINR_011 (" + ARCH + ").\n\n"
+    "## Archived\n| Manager_PINR_011 | " + ARCH + " | old |\n\n## History\n### Was running\n| Manager_PINR_012 | " + OLDM + " | older still |\n")
+add("item 132: a report to the new manager's id under 'Running now' passes (a note in brackets after the name)", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd(NEWM)), False)
+add("item 132: ...and to its plain name", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd("Manager_PINR")), False)
+add("item 132: a report to the archived chat's id is not a report to the manager", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd(ARCH)), True)
+add("item 132: ...nor to an id only in the history rows", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd(OLDM)), True)
+_said = run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd(ARCH))
+add("item 132: the refusal names the new id and not the archived one", "" if NEWM in _said and ARCH not in _said else "BAD " + _said[:200], False)
 # the installed hook command: from a worktree it runs the MAIN folder's copy, not the old one carried in the worktree
 if shutil.which("git"):
     GM = os.path.join(T, "gitmain"); os.makedirs(os.path.join(GM, ".muster-checks"))

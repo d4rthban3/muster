@@ -692,21 +692,24 @@ def _is_manager_name(name):
 
 
 def crew_rows(root, crew=None):
-    """[(name, chat id, is a manager)] of the crew list rows that are running: Muster's 'Running now' table; a profile's list in full."""
+    """[(name, chat id, is a manager)] of the crew list rows that are running: the 'Running now' table. A profile's list with no such heading is read
+    in full; one that has it keeps its archived and history rows out. A note in brackets after a name is not part of the name."""
     out = []
     for path, own in _crew_lists(root, crew):
         try:
             text = open(path, encoding="utf-8").read()
         except OSError:
             continue
-        if own:
-            m = re.search(r"## Running now(.*?)(?:\n## |\Z)", text, re.S)
+        m = re.search(r"(?m)^## Running now((?s:.*?))(?:\n## |\Z)", text)
+        if own or m:
             text = m.group(1) if m else ""
         for l in text.splitlines():
             if not l.lstrip().startswith("|"):
                 continue
             cells = [c.strip().strip("*`") for c in l.strip().strip("|").split("|")]
             idm = ID_RE.search(l)
+            if cells:
+                cells[0] = re.sub(r"\s*\([^()]*\)$", "", cells[0]).strip("*`")
             if cells and NAME_NUM.match(cells[0]) and (idm or not own):
                 out.append((cells[0], idm.group(0) if idm else "", _is_manager_name(cells[0])))
     return out

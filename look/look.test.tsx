@@ -1064,3 +1064,20 @@ test('look-fast-load: the one-time copy from the old plugin runs beside the firs
   expect(r.redraws()).toBeGreaterThan(0)
   expect(await pickedOn(r.host, r.Q)).toBe('A') // read again after the copy
 })
+
+test('look-load-basics: the glass glows move in small steps, two a second, so an idle screen is not redrawn every frame', async () => {
+  const s = sceneOf('#112233', '#445566')
+  const moves = [...s.matchAll(/<animateTransform [^>]*calcMode="discrete" values="([^"]*)" dur="(\d+)s"/g)]
+  expect(moves.length).toBe(2)
+  for (const m of moves) {
+    const at = m[1]!.split(';').map(v => v.split(' ').map(Number))
+    expect(at.length).toBe(Number(m[2]) * 2)
+    // it starts at rest, comes back to rest, and no step is bigger than 1.5 units of the 1600 wide picture
+    expect(at[0]).toEqual([0, 0])
+    for (let i = 0; i < at.length; i++) {
+      const next = at[(i + 1) % at.length]!
+      expect(Math.hypot(next[0]! - at[i]![0]!, next[1]! - at[i]![1]!)).toBeLessThanOrEqual(1.5)
+    }
+  }
+  expect(s.length).toBeLessThan(131072)
+})

@@ -2,6 +2,10 @@
 
 Each version names which workers it affects.
 
+## 0.3.198
+Affects: everyone who opens Muster's site or setup page, or switches the glass background on.
+look-load-basics (item 131): two plain speed faults fixed, nothing looks different. (1) The pointer glow on the site and setup pages is now its own layer moved by one transform: 120 pointer moves cost 400 to 840 ms of main-thread time instead of 1,190 to 3,630 ms (processor slowed 4x), with 2 repaints instead of 514 to 726. (2) The optional glass background moves its two glows in two small steps a second instead of every frame: 10 frames in 5 s idle instead of about 280. Site fonts arriving after the first paint is listed for a choice, not changed.
+
 ## 0.3.197
 Affects: every crew chat (words only; no check or program changed).
 changeover-rule (item 132): before a worker takes orders from a new manager it finishes each piece it holds or hands it back to the old manager with one line saying where it stands, and the old manager checks the main line before giving it to anyone else. A hand-over between managers lists every open order with its Accept line; the manager taking over writes any that is missing before an inspector gets a READY on it. Some manager-page and shared-page words were shortened or merged to stay within the start weight. Also: two skills and the rules reference page still named the old tidy-up figure (missed in 0.3.195); they now say 500,000.

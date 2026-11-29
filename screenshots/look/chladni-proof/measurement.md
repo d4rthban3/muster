@@ -36,3 +36,25 @@ The background starts only after the page has loaded. Page weight 91 KB to 99 KB
 ## Not measured
 Phones, Safari, Firefox, Windows or an older graphics chip, battery use, graphics-chip load over time. "Tab hidden"
 was simulated by telling the page it was hidden.
+
+## chladni-clear-text: grains kept clear of headings and text (29 Nov)
+How: words that sit straight on the page (the proof note, the title block, the terminal link, the footer) have a
+soft-edged patch of the page's own colour behind them; cards and the top bar are solid already. The patches move and
+resize with the words, so it holds at any width and scroll position, and costs no drawing.
+
+Check: the whole background painted solid red, then solid green, the same screen shot both times (so every place a grain
+could ever be is covered), at 1280 and 390 wide, dark and light, top, middle and bottom (terminal part opened): 0 pixels
+reached behind any text box (letters plus 4 to 6 px) in all 12 views. The background still reaches 48-55% of the wide
+screen and 8-19% of the narrow one. On a narrow phone it shows only in the gaps.
+Stills with the grains: clear-wide-*.png and clear-narrow-*.png.
+
+Budget and load again (machine load 46 to 68, so noisier than before):
+| the proof page | background off | background on |
+|---|---|---|
+| frames, 2 s resting | 0 | 0 |
+| frames and main-thread ms, 2 s melting | 0, 1 | 19, 30 |
+| 120 pointer moves: frames, main-thread ms | 0, 180 | 152, 505 (2.1 ms more per frame; budget 2.5) |
+| style passes, repaints | 0, 0 | 0, 0 |
+First paint, 5 loads each, three rounds: install page (look-load-basics) 792-848 ms, proof 708-796 ms; loaded
+1003-1251 and 1154-1236 ms. Not worse. The background script is unchanged, so its rest, hidden, motion-off and
+slow-device behaviour is as counted above.

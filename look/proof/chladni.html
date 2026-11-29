@@ -22,6 +22,13 @@
 <meta property="og:image:alt" content="Muster logo: a mustard tile with a leader dot above a row of four crew dots on a purple line">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../docs/style.css">
+<style>
+/* Words that sit straight on the page get a patch of the page's own colour behind them, soft at the edge, so the
+   grains never lie behind a heading or any text, at any width and wherever the words move. Cards are solid already;
+   they and the divider are lifted above the patches so a patch never covers them. */
+main>p.small,.hero,.term>summary,footer{background:var(--bg);border-radius:8px;box-shadow:0 0 0 18px var(--bg),0 0 30px 30px var(--bg)}
+.card,.rule{position:relative}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

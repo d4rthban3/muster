@@ -3,8 +3,8 @@
 Each version names which workers it affects.
 
 ## 0.3.198
-Affects: everyone who opens Muster's site or setup page, or switches the glass background on.
-look-load-basics (item 131): two plain speed faults fixed, nothing looks different. (1) The pointer glow on the site and setup pages is now its own layer moved by one transform: 120 pointer moves cost 400 to 840 ms of main-thread time instead of 1,190 to 3,630 ms (processor slowed 4x), with 2 repaints instead of 514 to 726. (2) The optional glass background moves its two glows in two small steps a second instead of every frame: 10 frames in 5 s idle instead of about 280. Site fonts arriving after the first paint is listed for a choice, not changed.
+Affects: everyone who opens Muster's site or setup page.
+look-load-basics (item 131): one plain speed fault fixed, nothing looks different. The pointer glow on the site and setup pages is now its own layer moved by one transform: 120 pointer moves cost 400 to 840 ms of main-thread time instead of 1,190 to 3,630 ms (processor slowed 4x), with 2 repaints instead of 514 to 726. The glass background redrawing while idle and the site fonts arriving after the first paint are listed for a choice, not changed.
 
 ## 0.3.197
 Affects: every crew chat (words only; no check or program changed).

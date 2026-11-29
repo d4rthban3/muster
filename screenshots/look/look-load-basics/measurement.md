@@ -8,9 +8,12 @@ and the two scripts used are not part of the change.
 
 ## Faults, worst first
 1. FIXED. Pointer glow on all 7 site pages restyled the whole page and repainted the screen at every pointer frame.
-2. FIXED. The optional glass background in the Claude app redrew every frame while nothing happened.
-   In Chrome, 5 s idle, two runs each (processor not slowed): frames 281-283 before, 10 after; repaints 562-566 before,
-   20 after; main-thread time 91-132 ms before, 34-35 ms after; paint time 22-30 ms before, 1 ms after.
+2. NOT FIXED, needs a choice (the owner would see it). The optional glass background in the Claude app redraws every
+   frame while nothing happens, because its two glows glide smoothly. In Chrome, 5 s idle, two runs each (processor not
+   slowed): smooth glide as it is, 281-283 frames, 562-566 repaints, 91-132 ms main-thread time, 22-30 ms paint.
+   Tried and taken out again: two small steps a second gives 10 frames, 20 repaints, 34-35 ms, 1 ms paint, with stills
+   matching within 2 steps in 255, but the motion itself becomes stepped. A still background draws no frames.
+   To compare the two by eye: glass-compare.html in this folder, opened from this computer.
 3. NOT FIXED, needs a choice. Site fonts arrive about 0.4-0.5 s after the first paint, so the text changes font once.
    Preloading them: fonts in about 250 ms sooner, first paint about 180 ms later (5-run medians, two rounds:
    first paint 540-616 ms without, 720-1000 ms with; fonts 1036-1127 ms without, 764-1047 ms with).
@@ -47,7 +50,7 @@ checklist); setup 248-532 before and 288-408 after (six runs of 5 loads each).
 
 ## Looks the same
 Screens with the glow resting at one point, light and dark, install page and setup page: no pixel differs by more than
-2 steps in 255. Glass background held at three moments: no pixel differs by more than 2 steps in 255.
+2 steps in 255. The glass background is unchanged.
 Picture: index-light-glow-before-after.png.
 
 Not measured: the live Claude app, real phones, Safari or Firefox, a real network.

@@ -207,7 +207,7 @@ function show(){var ai=document.querySelector('input[name=ai]:checked'),bd=docum
   ol.appendChild(li)});r.appendChild(ol)}
 document.querySelectorAll('input[name=ai],input[name=build]').forEach(function(i){i.addEventListener('change',show)});
 </script>
-<script src="spot.js" defer></script>
+<script>addEventListener('load',function(){var s=document.createElement('script');s.src='chladni.js';document.body.appendChild(s)})</script>
 <script src="menu.js" defer></script>
 </body>
 </html>

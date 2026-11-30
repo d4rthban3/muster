@@ -61,7 +61,7 @@
 document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.for).textContent;
 if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},function(){})}})});
 </script>
-<script src="spot.js" defer></script>
+<script>addEventListener('load',function(){var s=document.createElement('script');s.src='chladni.js';document.body.appendChild(s)})</script>
 <script src="menu.js" defer></script>
 </body>
 </html>

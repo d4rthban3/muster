@@ -1,4 +1,4 @@
-// A proof of Muster's own pointer-follow background (item 131): bright grains gathered on the still lines of
+// Muster's own pointer-follow background (item 131): bright grains gathered on the still lines of
 // a vibrating square plate, one figure melting into the next, the lines bending toward the pointer.
 // Light by design:
 //   drawn at half the CSS size and stretched; one short formula per pixel, no loop

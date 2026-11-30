@@ -1,0 +1,21 @@
+{
+  "version": "0.3.199",
+  "changed_files": [
+    "docs/",
+    "look/proof/",
+    "screenshots/look/chladni-rollout/",
+    "directory/",
+    "CHANGELOG.md"
+  ],
+  "affected_roles": [
+    "Manager",
+    "Builder",
+    "Designer",
+    "Inspector"
+  ],
+  "affected_platforms": [
+    "claude-code"
+  ],
+  "records_change": false,
+  "note": "chladni-rollout (item 131): Muster's six site pages carry the pointer-follow plate background the owner approved on the proof: sand-like grains on the still lines of a vibrating plate, bending toward the pointer, kept clear of every heading and text. It replaces the pointer glow on those pages; the setup page keeps its glow. It is fetched only after the page has loaded, draws nothing at rest or in a hidden tab, and is a still picture when motion is off or the device is slow."
+}

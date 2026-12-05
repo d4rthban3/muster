@@ -260,20 +260,20 @@ cases = [
     ("item 125: all idle and no text at all is refused", run("Stop", last_assistant_message="", transcript_path=tr(MG, [said("<task-notification>x")]), cwd=PJ_IDLE), True),
     ("item 125: all idle with the idle card passes", run("Stop", last_assistant_message="**IDLE \u00b7 crew**\n\nThe crew is idle. Here's what's next toward your goal,\n\n***A.*** one (my pick)\n\n***B.*** two", transcript_path=tr(MG, [said("<task-notification>x")]), cwd=PJ_IDLE), False),
     # item 118 (worker-news-line): on a turn a worker's message started, a badge and one plain line; never the empty line
-    ("news-line: a badge and one plain line passes", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps finished the login screen; Build Inspector has it.", transcript_path=tr(MG, [said(PEER)])), False),
+    ("news-line: a badge and one plain line passes", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder finished the login screen; the inspector has it.", transcript_path=tr(MG, [said(PEER)])), False),
     ("news-line: a PASS badge and one plain line passes", run("Stop", last_assistant_message="**PASS \u00b7 login screen**\nBuild Inspector passed the login screen.", transcript_path=tr(MG, [said(PEER)])), False),
-    ("news-line: the empty 'needs nothing from you' line is refused", run("Stop", last_assistant_message="Apps' message needs nothing from you.", transcript_path=tr(MG, [said(PEER)])), True),
-    ("news-line: ...and the badge with that empty line under it is refused", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps' message needs nothing from you.", transcript_path=tr(MG, [said(PEER)])), True),
-    ("news-line: a badge and two news lines is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps finished it.\nBuild Inspector has it.", transcript_path=tr(MG, [said(PEER)])), False),
-    ("news-line: a badge and a bullet is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\n- Apps finished it", transcript_path=tr(MG, [said(PEER)])), False),
-    ("news-line: a saved-version code in the line is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps finished the login screen at sha 4227291.", transcript_path=tr(MG, [said(PEER)])), False),
-    ("news-line: a bare /Users path in the line is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps finished it, see /Us" "ers/sam/login.py", transcript_path=tr(MG, [said(PEER)])), False),
+    ("news-line: the empty 'needs nothing from you' line is refused", run("Stop", last_assistant_message="The builder's message needs nothing from you.", transcript_path=tr(MG, [said(PEER)])), True),
+    ("news-line: ...and the badge with that empty line under it is refused", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder's message needs nothing from you.", transcript_path=tr(MG, [said(PEER)])), True),
+    ("news-line: a badge and two news lines is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder finished it.\nBuild Inspector has it.", transcript_path=tr(MG, [said(PEER)])), False),
+    ("news-line: a badge and a bullet is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\n- The builder finished it", transcript_path=tr(MG, [said(PEER)])), False),
+    ("news-line: a saved-version code in the line is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder finished the login screen at sha 4227291.", transcript_path=tr(MG, [said(PEER)])), False),
+    ("news-line: a bare /Users path in the line is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder finished it, see /Us" "ers/sam/login.py", transcript_path=tr(MG, [said(PEER)])), False),
     ("news-line: a bare file name in the line is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps changed rules-check.py for it.", transcript_path=tr(MG, [said(PEER)])), False),
-    ("news-line: a version number in the line is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps finished it as version 0.3.146.", transcript_path=tr(MG, [said(PEER)])), False),
-    ("news-line: a file shown as a link is fine", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps finished the [login page](login.html).", transcript_path=tr(MG, [said(PEER)])), False),
-    ("news-line: a repeat of the same badge gets no second line", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps finished the login screen again.", transcript_path=tr(MG, [said(PEER), {"type": "assistant", "message": {"content": [{"type": "text", "text": "**READY \u00b7 login screen**\nApps finished the login screen; Build Inspector has it."}]}}, said(PEER)])), True),
-    ("news-line: a badge the hook bounced does not count as a repeat", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps finished the login screen; Build Inspector has it.", transcript_path=tr(MG, [said(PEER), {"type": "assistant", "message": {"content": [{"type": "text", "text": "**READY \u00b7 login screen**\nApps finished the login screen; Build Inspector has it."}]}}, said("Stop hook feedback: rewrite it")])), False),
-    ("news-line: a different job's badge is not a repeat", run("Stop", last_assistant_message="**READY \u00b7 sign-up page**\nApps finished the sign-up page.", transcript_path=tr(MG, [said(PEER), {"type": "assistant", "message": {"content": [{"type": "text", "text": "**READY \u00b7 login screen**\nApps finished the login screen."}]}}, said(PEER)])), False),
+    ("news-line: a version number in the line is a note, not a refusal", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder finished it as version 0.3.146.", transcript_path=tr(MG, [said(PEER)])), False),
+    ("news-line: a file shown as a link is fine", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder finished the [login page](login.html).", transcript_path=tr(MG, [said(PEER)])), False),
+    ("news-line: a repeat of the same badge gets no second line", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder finished the login screen again.", transcript_path=tr(MG, [said(PEER), {"type": "assistant", "message": {"content": [{"type": "text", "text": "**READY \u00b7 login screen**\nThe builder finished the login screen; the inspector has it."}]}}, said(PEER)])), True),
+    ("news-line: a badge the hook bounced does not count as a repeat", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder finished the login screen; the inspector has it.", transcript_path=tr(MG, [said(PEER), {"type": "assistant", "message": {"content": [{"type": "text", "text": "**READY \u00b7 login screen**\nThe builder finished the login screen; the inspector has it."}]}}, said("Stop hook feedback: rewrite it")])), False),
+    ("news-line: a different job's badge is not a repeat", run("Stop", last_assistant_message="**READY \u00b7 sign-up page**\nThe builder finished the sign-up page.", transcript_path=tr(MG, [said(PEER), {"type": "assistant", "message": {"content": [{"type": "text", "text": "**READY \u00b7 login screen**\nThe builder finished the login screen."}]}}, said(PEER)])), False),
     ("news-line: on his own typed turn the badge news is still refused", run("Stop", last_assistant_message="**PASS \u00b7 login screen**\nBuild Inspector passed the login screen.", transcript_path=tr(MG, [said("carry on")])), True),
     # item 118 (idle-card-when-changed): after an idle card, the next one is asked for only when something changed
     ("idle-changed: nothing new since the last card passes", run("Stop", last_assistant_message="Nothing new.", transcript_path=tr(MG, [card(), said("<task-notification>x")]), cwd=PJ_IDLE), False),
@@ -728,7 +728,7 @@ def stop_then_told(first, extra, text, ev="UserPromptSubmit", **kw):
 _n1 = stop_then_told(MG, [said("hi")], WRONGLETTER)
 NOTE_LETTERS = "" if (_n1[0] == "" and "bold and italic" in _n1[1] and "Muster note" in _n1[1] and _n1[2] == "") else "BAD"
 _n2 = stop_then_told("You are Builder A_Muster_002, agents/builder.md", [said("go")], "Done.")
-_n3 = stop_then_told(MG, PEERT, "**READY \u00b7 login screen**\n- Apps finished it\nsee rules-check.py")
+_n3 = stop_then_told(MG, PEERT, "**READY \u00b7 login screen**\n- The builder finished it\nsee rules-check.py")
 _n4 = stop_then_told(MG, [said("hi")], WRONGLETTER, ev="PreToolUse", tool_name="Read", tool_input={"file_path": "/p/a"})
 _n5t = tr(MG, [said("hi")])
 run_raw("Stop", last_assistant_message=WRONGLETTER, transcript_path=_n5t)
@@ -744,7 +744,7 @@ cases += [
     ("right-hand 2c: a VIEW is let through on a turn another chat started", run("Stop", last_assistant_message=VIEW, transcript_path=tr(MG, PEERT)), False),
     ("right-hand 2c: a title with no job is no title", run("Stop", last_assistant_message="**VIEW**\n\n" + LONG, transcript_path=tr(MG, PEERT)), True),
     ("right-hand 2c: a turn another chat started still ends with no text: long news is refused", run("Stop", last_assistant_message="The build passed and it is shipped. " + LONG, transcript_path=tr(MG, PEERT)), True),
-    ("right-hand 2c: ...one short news line per job is still allowed", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nApps finished the login screen; Build Inspector has it.", transcript_path=tr(MG, PEERT)), False),
+    ("right-hand 2c: ...one short news line per job is still allowed", run("Stop", last_assistant_message="**READY \u00b7 login screen**\nThe builder finished the login screen; the inspector has it.", transcript_path=tr(MG, PEERT)), False),
     ("right-hand 2d hard stop: a VIEW that sends him to type in a worker's chat is refused (item 103)", run("Stop", last_assistant_message=VIEW + "\n\nPlease type in the Builder chat.", transcript_path=tr(MG, PEERT)), True),
     ("right-hand 2d hard stop: a VIEW that puts a waiting question to him again is refused (item 114)", run("Stop", last_assistant_message="**VIEW \u00b7 order**\n\n" + QL, transcript_path=tr(MG, [asst(QL), said(PEER)])), True),
     ("right-hand 2d hard stop: ...the first time it is let through", run("Stop", last_assistant_message="**VIEW \u00b7 order**\n\n" + QL, transcript_path=tr(MG, PEERT)), False),
@@ -823,7 +823,7 @@ def _note_after(env, first, extra, text):
 BCARD = "You are Builder A_Muster_002, agents/builder.md"
 for _rid, _first, _extra, _text, _phrase in (("note-letters", MG, [said("hi")], WRONGLETTER, "bold and italic"),
                                              ("note-card", BCARD, [said("go")], "Done.", "end-of-turn reply is a card"),
-                                             ("note-badge-line", MG, PEERT, "**READY \u00b7 login screen**\n- Apps finished it\nsee rules-check.py", "ONE plain line"),
+                                             ("note-badge-line", MG, PEERT, "**READY \u00b7 login screen**\n- The builder finished it\nsee rules-check.py", "ONE plain line"),
                                              ("note-heading", MG, [said("hi")], "Which first?\n\n***A.*** ship the fix *(my pick)* because it is small\n\n***B.*** wait", "bold heading line")):
     _rcases.append(("right-hand 4: the note '%s' is kept by default" % _rid, "" if _phrase in _note_after(RUN_ENV, _first, _extra, _text) else "BAD", False))
     _rcases.append(("right-hand 4: ...and never kept with its switch off (%s)" % _rid, "" if _note_after(_off_env(_rid), _first, _extra, _text) == "" else "BAD", False))

@@ -1883,7 +1883,7 @@ def stop(data, manager):
                 return
         if EMPTY_NEWS.search(text) and not owner_asked(data.get("transcript_path") or ""):
             if block("empty-line", "an empty \"needs nothing from you\" line tells him nothing: when a worker's message needs nothing from him, reply with a bold badge '**WORD \u00b7 job**' "
-                         "(WORD is the report's first word: READY, PASS, FAIL, DONE, STUCK or NEED) and ONE plain line saying who did what, like '**READY \u00b7 login screen**' then 'Apps finished the login screen; Build Inspector has it.'"): return
+                         "(WORD is the report's first word: READY, PASS, FAIL, DONE, STUCK or NEED) and ONE plain line saying who did what, like '**READY \u00b7 login screen**' then 'The builder finished the login screen; the inspector has it.'"): return
         if is_news(text) and not owner_form_ok(text) and not owner_asked(data.get("transcript_path") or ""):
             if block("no-news", "never tell the owner PASS, LIVE, DONE, shipped or progress news (item 97): his chat gets only a lettered question, a yes he must give, "
                          "or the idle card with its lettered next steps (item 124). When nothing needs him, end this turn with no text at all"): return

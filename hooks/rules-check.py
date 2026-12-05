@@ -182,7 +182,7 @@ def first_message(path):
 
 
 def compact_summary(path):
-    """The compaction summary's text (item 113/box-check-pinr): when no .muster-first file was kept, it is the one place left that names the chat."""
+    """The compaction summary's text (item 113/box-check-two): when no .muster-first file was kept, it is the one place left that names the chat."""
     try:
         with open(path, encoding="utf-8") as fh:
             for line in fh:
@@ -1242,7 +1242,7 @@ def recorder_path(root):
 
 
 def status_line(t):
-    """Item 123: while the crew works and nothing needs the owner, ONE status line is allowed: "Working: Engine on rug-archive-seed, Site on launch-signs-show"."""
+    """Item 123: while the crew works and nothing needs the owner, ONE status line is allowed: "Working: Press on tree-list-seed, Site on picking-days-show"."""
     t = t.strip()
     return len(t.splitlines()) == 1 and len(t) <= 300 and re.match(r"Working: \S.* on \S", t) is not None
 

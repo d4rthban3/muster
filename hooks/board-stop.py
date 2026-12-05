@@ -89,7 +89,7 @@ def entries(text):
 
 
 def line_entries(text):
-    """A board whose entries are single lines: 'DATE | KIND | from -> to | text' (PINR). No Status line exists, so an entry is
+    """A board whose entries are single lines: 'DATE | KIND | from -> to | text'. No Status line exists, so an entry is
     never 'done'; entries are in file order (oldest first, new ones appended), and a chat is paused by its LAST entry saying 'Paused: yes'."""
     out = []
     for line in text.splitlines():

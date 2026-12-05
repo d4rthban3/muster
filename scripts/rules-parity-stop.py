@@ -18,7 +18,7 @@ if not BIN:
 T = tempfile.mkdtemp()
 ENV = dict((k, v) for k, v in os.environ.items() if k not in ("MUSTER_PROFILE", "MUSTER_MESSAGE_FORM"))
 ENV["MUSTER_STATE_DIR"] = T
-if os.environ.get("MUSTER_PARITY_PROFILE"):  # run the same cases under a project profile (for example pinr): the program and Python must still answer alike
+if os.environ.get("MUSTER_PARITY_PROFILE"):  # run the same cases under a project profile (for example orchard): the program and Python must still answer alike
     ENV["MUSTER_PROFILE"] = os.path.join(ROOT, "profiles", os.environ["MUSTER_PARITY_PROFILE"] + ".json")
 FIRSTS = {"manager": "You are Manager_Muster_002", "builder": "You are Builder A_Muster_002, agents/builder.md", "inspector": "You are Inspector_Muster_002",
           "designer": "You are Designer_Muster_002", "owner": "hello there"}
@@ -30,7 +30,7 @@ os.makedirs(os.path.join(IDLE, "muster"))
 open(os.path.join(IDLE, "muster", "BOARD.md"), "w").write("### 2026-01-01 | PASS | Inspector_X -> Manager_X | job\nStatus: done\n")
 Q = "**ASK · q**\n\nWhich first?\n\n***A.*** ship the menu fix *(my pick)* because it is small\n\n***B.*** wait for the next piece"
 TEXTS = [
-    "ok", "Done.", "Working: Engine on rug-archive-seed, Site on launch-signs-show", "**DONE · job**\n- what\n- result 3/3\n- nothing left", "**DONE · job**\n- a\n- b\n- c\n- d",
+    "ok", "Done.", "Working: Press on tree-list-seed, Site on picking-days-show", "**DONE · job**\n- what\n- result 3/3\n- nothing left", "**DONE · job**\n- a\n- b\n- c\n- d",
     "**DONE · job**\n- see [the file](docs/a.md)\n- 3 passed", "**DONE · job**\n- see docs/a.md\n- 3 passed", "I changed hooks/rules-check.py and it works.", "Saved as abc1234 on the branch.",
     "The commit 39ed244 is in.", Q, Q.replace("***A.***", "A."), Q.replace("(my pick)", ""), Q.replace("**ASK · q**\n\n", ""), "Which one?\n\n***A.*** one\n\n***B.*** two", "***A.*** one\n***B.*** two",
     "The crew is idle. Here's what's next toward your goal,\n\n***A.*** one\n\n***B.*** two", "**IDLE · crew**\n\nThe crew is idle. Here's what's next toward your goal,\n\n***A.*** one\n\n***B.*** two",

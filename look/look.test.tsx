@@ -124,7 +124,7 @@ test('a change in one group leaves another group alone, and reset only resets it
   const other = '/some/other/project'
   await clearGroup($); await clearGroup($, other)
   expect(here).not.toBe(other)
-  // the other group (say PINR) keeps its own colours
+  // the other group (say Orchard) keeps its own colours
   await saveGroup($, 'questionHeadingColor', '#112233', other)
   await saveGroup($, 'lineTopColor', '#445566', other)
   // this group (say Muster) changes
@@ -291,7 +291,7 @@ test('every A/B/C circle is one size and cannot be squeezed by a long, wrapping 
 
 test('a choice of four or more lines keeps its circle full size and centred on its own text block', async ($, on) => {
   on('ui.render', ($, e) => { const { Text } = $.ui.resolve(e); return <Text>engine</Text> })
-  const four = 'Engine sweeps every open, keyless or free-key live trade source for Solana, Base and BNB. That means the ones above plus anything else a fresh search finds, recorded on one build-or-buy page. It then runs the best ones side by side for a timed window (lag, which launchpads each covers, gaps, limits, terms), reports to you, and builds the winner as the main ribbon feed, with Helius kept as backup. My pick.'
+  const four = 'Press gathers every open, free or shared-list fruit price feed for Apples, Pears and Plums. That means the ones above plus anything else a fresh search finds, written on one compare-it page. It then runs the best ones side by side for a set window (delay, which markets each covers, gaps, limits, terms), reports to you, and builds the winner as the main price table, with Orchard kept as backup. My pick.'
   const text = `**WAITING · item 7**\nWhich plan?\n\n***A.*** ${four}\n\n***B.*** The same sweep and test, but it builds nothing until you have seen them.`
   for (const surface of ['desktop'] as const) {
     const ui = await $.ui.mount(MSG(text, surface))
@@ -429,8 +429,8 @@ test('a pick follows the chat: the answer message gone (rewind) means unpicked; 
 test('a redraw of answered cards is quick: once warm it reads nothing from the session, a process or a file', async () => {
   const N = 60
   const qs = Array.from({ length: N }, (_, i) => `**WAITING · item ${i}**\nWhich ${i}?\n\n***A.*** Red. *(my pick)*\n\n***B.*** Blue.`)
-  const chat: any[] = [{ role: 'user', text: 'You are Manager_PINR_001' }]
-  qs.forEach(q => { chat.push({ role: 'assistant', text: q }); chat.push({ role: 'user', text: optionLine(q, 'A', 'PINR') }) })
+  const chat: any[] = [{ role: 'user', text: 'You are Manager_Orchard_001' }]
+  qs.forEach(q => { chat.push({ role: 'assistant', text: q }); chat.push({ role: 'user', text: optionLine(q, 'A', 'Orchard') }) })
   const n = { session: 0, process: 0, fs: 0, store: 0 }
   const kept = new Map<string, unknown>([['picks', Object.fromEntries(qs.map(q => [hashText(q), 'A']))]])
   const $: any = {
@@ -456,7 +456,7 @@ test('a redraw of answered cards is quick: once warm it reads nothing from the s
   for (let r = 0; r < 10; r++) for (const q of qs) expect(await redraw(q)).toBe(true)
   const warmMs = performance.now() - t1
   expect(n).toEqual(reads)
-  expect(await pickName($)).toBe('PINR')
+  expect(await pickName($)).toBe('Orchard')
   expect(n).toEqual(reads)
   // a saved pick or setting updates what is kept, with no read back
   await saveGroup($, 'questionHeadingColor', '#112233')
@@ -543,8 +543,8 @@ test('the glass background belongs to its group: switch, colours and picture nev
 test('one project is one group: a worktree, a clone and the main folder share a key; two projects stay apart', async ($) => {
   const muster = 'https://github.com/d4rthban3/muster.git'
   expect(groupKey(muster, '/p/Muster')).toBe(groupKey(muster, '/p/Muster/.claude/worktrees/designer-005'))
-  expect(groupKey('git@github.com:d4rthban3/pinr-private.git', '/p/builder-raydium')).toBe(groupKey('https://github.com/d4rthban3/pinr-private', '/p/builder-lists'))
-  expect(groupKey(muster, '/p/Muster')).not.toBe(groupKey('https://github.com/d4rthban3/pinr-private.git', '/p/Muster'))
+  expect(groupKey('git@github.com:d4rthban3/orchard-private.git', '/p/builder-pears')).toBe(groupKey('https://github.com/d4rthban3/orchard-private', '/p/builder-lists'))
+  expect(groupKey(muster, '/p/Muster')).not.toBe(groupKey('https://github.com/d4rthban3/orchard-private.git', '/p/Muster'))
   // no remote: the folder itself, as before
   expect(groupKey(null, '/p/solo')).toBe('/p/solo')
   // a look set under one chat's key is seen by every chat of that project, glass and chips alike
@@ -553,7 +553,7 @@ test('one project is one group: a worktree, a clone and the main folder share a 
   await setGlassSetting($, 'glassColour1', '#123456', k)
   expect((await loadGroup($, groupKey(muster, '/p/worker-copy'))).questionHeadingColor).toBe('#abcdef')
   expect((await glassSettings($, groupKey(muster, '/p/worker-copy'))).glassColour1).toBe('#123456')
-  expect((await loadGroup($, groupKey('https://github.com/d4rthban3/pinr-private.git', '/p/x'))).questionHeadingColor).toBeUndefined()
+  expect((await loadGroup($, groupKey('https://github.com/d4rthban3/orchard-private.git', '/p/x'))).questionHeadingColor).toBeUndefined()
   await clearGroup($, k)
 })
 test('what a click sends is the clicked option word for word, and the chat check knows it', async () => {
@@ -686,32 +686,32 @@ test('a Working: line and a The crew is idle line get a badge; the rest stays pl
 
 test('a click fills the option in the owner voice: the card (my pick) reads (<project> pick); the typed line still lights the pick', async ($, on) => {
   const CREW_M = '## Running now\n| Name | Model |\n|---|---|\n| Manager_Muster | claude-opus-5-5 |\n| Builder A_Muster | x |'
-  const CREW_P = '| Name | Model |\n|---|---|\n| Manager_PINR | claude-opus-5-5 |\n| Builder A_PINR_001 | x |'
+  const CREW_P = '| Name | Model |\n|---|---|\n| Manager_Orchard | claude-opus-5-5 |\n| Builder A_Orchard_001 | x |'
   expect(nameFromCrew(CREW_M)).toBe('Muster')
-  expect(nameFromCrew(CREW_P)).toBe('PINR')
-  expect(nameFromCrew('| Builder A_PINR_001 | x |')).toBe('PINR')
+  expect(nameFromCrew(CREW_P)).toBe('Orchard')
+  expect(nameFromCrew('| Builder A_Orchard_001 | x |')).toBe('Orchard')
   expect(nameFromCrew('no crew here')).toBe('')
   // a worktree's git common dir names its project's main folder, where the crew file is
-  expect(mainFromCommonDir('/work/Claude Code/.git\n')).toBe('/work/Claude Code')
+  expect(mainFromCommonDir('/work/Two Words/.git\n')).toBe('/work/Two Words')
   expect(mainFromCommonDir('/work/Muster/.git')).toBe('/work/Muster')
   expect(mainFromCommonDir('.git')).toBe('')
   expect(mainFromCommonDir('/work/bare.git')).toBe('')
   expect(rename('A. Do it *(my pick)*'.replace(/\*/g, ''), nameFromCrew(CREW_M))).toBe('A. Do it (Muster pick)')
-  expect(rename('A. Do it (my pick)', nameFromCrew(CREW_P))).toBe('A. Do it (PINR pick)')
-  expect(rename('A. Do it (my pick)', 'PINR')).toBe('A. Do it (PINR pick)')
-  expect(rename('B. Not this', 'PINR')).toBe('B. Not this')
+  expect(rename('A. Do it (my pick)', nameFromCrew(CREW_P))).toBe('A. Do it (Orchard pick)')
+  expect(rename('A. Do it (my pick)', 'Orchard')).toBe('A. Do it (Orchard pick)')
+  expect(rename('B. Not this', 'Orchard')).toBe('B. Not this')
   expect(rename('A. Do it (my pick)', '')).toBe('A. Do it (Claude pick)')
   expect(rename('B. Not this', '')).toBe('B. Not this')
   // the marker with its reason keeps the reason, in either voice
-  expect(rename('A. Do it (my pick: if you already have one, all the paths are unblocked at once)', 'PINR')).toBe('A. Do it (PINR pick: if you already have one, all the paths are unblocked at once)')
+  expect(rename('A. Do it (my pick: if you already have one, all the paths are unblocked at once)', 'Orchard')).toBe('A. Do it (Orchard pick: if you already have one, all the paths are unblocked at once)')
   expect(rename('A. Do it (my pick: because)', '')).toBe('A. Do it (Claude pick: because)')
-  expect(rename('A. Do it (My Pick)', 'PINR')).toBe('A. Do it (PINR pick)')
+  expect(rename('A. Do it (My Pick)', 'Orchard')).toBe('A. Do it (Orchard pick)')
   // a crew chat's first message names the project when no crew file is found
-  expect(nameFromChat('First: read agents/manager.md. You are Manager_PINR_001.')).toBe('PINR')
+  expect(nameFromChat('First: read agents/manager.md. You are Manager_Orchard_001.')).toBe('Orchard')
   expect(nameFromChat('You are Builder A_Muster_006, agents/builder.md')).toBe('Muster')
   expect(nameFromChat('hello there')).toBe('')
   const mk = (msgs: any[]) => ({ session: { repo: async () => null, root: async () => '/nowhere', cwd: async () => '/nowhere', messages: async () => msgs }, process: { run: async () => ({ exitCode: 1, stdout: '' }) }, fs: { read: async () => { throw new Error('missing') } } })
-  expect(await pickName(mk([{ role: 'user', text: 'You are Manager_PINR_001' }]))).toBe('PINR')
+  expect(await pickName(mk([{ role: 'user', text: 'You are Manager_Orchard_001' }]))).toBe('Orchard')
   resetCaches()
   expect(await pickName(mk([{ role: 'user', text: 'hello' }]))).toBe('')
   const Q = '**ASK · x**\nOne?\n\n***A.*** Do it *(my pick)*\n\n***B.*** Not this'
@@ -729,33 +729,33 @@ test('a click fills the option in the owner voice: the card (my pick) reads (<pr
 })
 
 test('the project name is read in every kind of chat: worktree, subfolder, no git, no crew file, accents, compacted, before the plugin loaded', async () => {
-  const CREW = '| Name | Model |\n|---|---|\n| Manager_PINR | x |\n| Builder A_PINR | y |'
+  const CREW = '| Name | Model |\n|---|---|\n| Manager_Orchard | x |\n| Builder A_Orchard | y |'
   // a host mock: files that exist, whether git answers, the repo, and the chat
   const host = (o: { files?: Record<string, string>; git?: string | null; repo?: string | null; root: string; cwd?: string; chat?: any[] }) => ({
     session: { repo: async () => (o.repo ? { root: o.repo, remote: null } : null), root: async () => o.root, cwd: async () => o.cwd ?? o.root, messages: async () => o.chat ?? [] },
     process: { run: async () => (o.git ? { exitCode: 0, stdout: o.git + '\n' } : { exitCode: 127, stdout: '' }) },
     fs: { read: async (f: string) => { if (o.files && f in o.files) return o.files[f]; throw new Error('missing') } },
   })
-  const crewAt = { '/w/PINR/muster/CREW.md': CREW }
+  const crewAt = { '/w/Orchard/muster/CREW.md': CREW }
   const names: Array<[string, any, string]> = [
     // the project's main folder
-    ['main folder', host({ files: crewAt, repo: '/w/PINR', root: '/w/PINR', git: '/w/PINR/.git' }), 'PINR'],
+    ['main folder', host({ files: crewAt, repo: '/w/Orchard', root: '/w/Orchard', git: '/w/Orchard/.git' }), 'Orchard'],
     // a subfolder of the project: the repo root holds the crew file
-    ['subfolder', host({ files: crewAt, repo: '/w/PINR', root: '/w/PINR', cwd: '/w/PINR/site/src', git: '/w/PINR/.git' }), 'PINR'],
+    ['subfolder', host({ files: crewAt, repo: '/w/Orchard', root: '/w/Orchard', cwd: '/w/Orchard/site/src', git: '/w/Orchard/.git' }), 'Orchard'],
     // a worktree copy with no crew file of its own: git's common dir names the main folder
-    ['worktree via git', host({ files: crewAt, repo: '/w/PINR/.claude/worktrees/b-1', root: '/w/PINR/.claude/worktrees/b-1', git: '/w/PINR/.git' }), 'PINR'],
+    ['worktree via git', host({ files: crewAt, repo: '/w/Orchard/.claude/worktrees/b-1', root: '/w/Orchard/.claude/worktrees/b-1', git: '/w/Orchard/.git' }), 'Orchard'],
     // the same worktree when git does not answer: the folders above are walked (the main folder is three up)
-    ['worktree without git', host({ files: crewAt, repo: '/w/PINR/.claude/worktrees/b-1', root: '/w/PINR/.claude/worktrees/b-1', git: null }), 'PINR'],
+    ['worktree without git', host({ files: crewAt, repo: '/w/Orchard/.claude/worktrees/b-1', root: '/w/Orchard/.claude/worktrees/b-1', git: null }), 'Orchard'],
     // no repository at all, a plain folder under the project
-    ['no repo', host({ files: crewAt, root: '/w/PINR/tools', git: null }), 'PINR'],
+    ['no repo', host({ files: crewAt, root: '/w/Orchard/tools', git: null }), 'Orchard'],
     // no crew file: the chat's own first message
-    ['first message', host({ repo: '/w/x', root: '/w/x', git: '/w/x/.git', chat: [{ role: 'user', text: 'First: read agents/builder.md. You are Builder A_PINR_003.' }] }), 'PINR'],
+    ['first message', host({ repo: '/w/x', root: '/w/x', git: '/w/x/.git', chat: [{ role: 'user', text: 'First: read agents/builder.md. You are Builder A_Orchard_003.' }] }), 'Orchard'],
     // an accented name stays whole
     ['accents', host({ repo: '/w/x', root: '/w/x', git: null, chat: [{ role: 'user', text: 'You are Manager_Pâtisserie_001, read agents/manager.md' }] }), 'Pâtisserie'],
     // a chat started long ago and compacted: the summary names it
     ['compacted summary', host({ repo: '/w/x', root: '/w/x', git: null, chat: [{ role: 'user', text: 'Summary: I am Builder A_Muster (chat "Builder A_Muster_006"); I build what the manager orders.' }, { role: 'assistant', text: 'ok' }] }), 'Muster'],
     // a chat with no plugin message before: messages present but none names it, crew file still wins over any of them
-    ['crew wins', host({ files: crewAt, repo: '/w/PINR', root: '/w/PINR', git: '/w/PINR/.git', chat: [{ role: 'user', text: 'You are Manager_Other_001' }] }), 'PINR'],
+    ['crew wins', host({ files: crewAt, repo: '/w/Orchard', root: '/w/Orchard', git: '/w/Orchard/.git', chat: [{ role: 'user', text: 'You are Manager_Other_001' }] }), 'Orchard'],
     // a plain, non-Muster project: no name, the click reads "(Claude pick)"
     ['plain project', host({ repo: '/w/plain', root: '/w/plain', git: '/w/plain/.git', chat: [{ role: 'user', text: 'help me fix this bug in Manager_Dashboard' }] }), ''],
     // a host that can read nothing at all
@@ -766,10 +766,10 @@ test('the project name is read in every kind of chat: worktree, subfolder, no gi
     expect([what, await pickName($)]).toEqual([what, want])
   }
   expect(nameFromChat('You are Builder A_My Shop_001, go')).toBe('My Shop')
-  expect(nameFromChat('You are Manager_PINR and keep going')).toBe('PINR')
+  expect(nameFromChat('You are Manager_Orchard and keep going')).toBe('Orchard')
   expect(nameFromChat('You are Designer B_Muster')).toBe('Muster')
-  expect(nameFromSummary('I am Manager_PINR.')).toBe('PINR')
-  expect(nameFromSummary('We talked about Manager_PINR')).toBe('')
+  expect(nameFromSummary('I am Manager_Orchard.')).toBe('Orchard')
+  expect(nameFromSummary('We talked about Manager_Orchard')).toBe('')
   expect(nameFromCrew('| Sketchpad_Muster | x |')).toBe('Muster')
 })
 
@@ -1002,8 +1002,8 @@ async function openAndDraw(chatLen: number, picked: boolean, rewound = false, ol
   // store and id reads take SLOW ms; the history, a process and files take FAR ms, so a draw that waited on one cannot be missed
   const slow = async <T,>(what: string, v: T): Promise<T> => { calls.push(what); await new Promise(r => setTimeout(r, /^(session\.messages|process\.run|fs\.)/.test(what) ? far : SLOW)); done.push(what); return v }
   const Q = '**WAITING · item 7**\nHow should the menu look?\n\n***A.*** Top right. *(my pick)*\n\n***B.*** Fixed at the bottom.'
-  const chat: any[] = [{ role: 'user', text: 'You are Manager_PINR_001' }, { role: 'assistant', text: Q }]
-  if (!rewound) chat.push({ role: 'user', text: optionLine(Q, 'A', 'PINR') })
+  const chat: any[] = [{ role: 'user', text: 'You are Manager_Orchard_001' }, { role: 'assistant', text: Q }]
+  if (!rewound) chat.push({ role: 'user', text: optionLine(Q, 'A', 'Orchard') })
   let redraws = 0
   for (let i = 0; i < chatLen; i++) chat.push({ role: i % 2 ? 'assistant' : 'user', text: 'filler message number ' + i + ' with some ordinary words in it' })
   const kept = new Map<string, unknown>(old ? [] : picked ? [['picks', { [hashText(Q)]: 'A' }], ['migrated:muster-look', { at: 1 }]] : [['migrated:muster-look', { at: 1 }]])

@@ -37,7 +37,7 @@ t("never loops", run({"stop_hook_active": True}) == "")
 t("silent in the manager's own folder", run({}, cwd=main) == "")
 t("silent outside any project", run({}, cwd=tempfile.mkdtemp()) == "")
 
-# line-style board (PINR): no ORDER tag, workers found by the name in the chat's first message
+# line-style board (Orchard): no ORDER tag, workers found by the name in the chat's first message
 pp = tempfile.mkdtemp()
 open(os.path.join(pp, "BOARD.md"), "w").write(
     "2026-11-12 | RULE | Manager_P_005 -> Eng_P_006 | old thing. Action: start\n"
@@ -56,13 +56,13 @@ def prun(first, msg, **extra):
     return subprocess.run(CMD, input=json.dumps(d), capture_output=True, text=True, cwd=pp,
                           env=dict(os.environ, MUSTER_PROFILE=os.path.join(pp, "profile.json"))).stdout
 o = prun("You are Eng_P_006, the engine chat.", "done")
-t("PINR: blocks on a NEED line after the worker's last DONE", "block" in o and "serve burns" in o)
-t("PINR: ignores work before its last DONE, a hold line and another worker's line", "old thing" not in o and "wait for the build" not in o and "other worker" not in o)
-t("PINR: allows when the reply names the sender", prun("You are Eng_P_006", "waiting on Look_P_002") == "")
-t("PINR: never loops", prun("You are Eng_P_006", "x", stop_hook_active=True) == "")
-t("PINR: finds the worker when the first message also names its manager and inspector",
+t("Orchard: blocks on a NEED line after the worker's last DONE", "block" in o and "serve burns" in o)
+t("Orchard: ignores work before its last DONE, a hold line and another worker's line", "old thing" not in o and "wait for the build" not in o and "other worker" not in o)
+t("Orchard: allows when the reply names the sender", prun("You are Eng_P_006", "waiting on Look_P_002") == "")
+t("Orchard: never loops", prun("You are Eng_P_006", "x", stop_hook_active=True) == "")
+t("Orchard: finds the worker when the first message also names its manager and inspector",
   "block" in prun("You are Eng_P_006. Your manager is Manager_P_005 and your inspector is Eng Inspector_P_003.", "done"))
-t("PINR: the earliest name wins without \"You are\"", "block" in prun("Eng_P_006 here; inspector Eng Inspector_P_003", "done"))
+t("Orchard: the earliest name wins without \"You are\"", "block" in prun("Eng_P_006 here; inspector Eng Inspector_P_003", "done"))
 def ttranscript(title):
     f = os.path.join(pp, "t%d.jsonl" % len(os.listdir(pp)))
     with open(f, "w") as fh:
@@ -77,11 +77,11 @@ t("title: a summary-first chat is a worker by its title", "block" in trun("Eng_P
 t("title: a summary-first chat with another title is left alone", trun("my own chat", "done") == "")
 lst = lambda *a: subprocess.run([*CMD, "--list", *a], capture_output=True, text=True, cwd=pp,
                                  env=dict(os.environ, MUSTER_PROFILE=os.path.join(pp, "profile.json"))).stdout
-t("PINR: --list --worker names the open line without any chat", "serve burns" in lst("--worker", "Eng_P_006"))
-t("PINR: --list --worker says nothing open for a worker with none", "nothing open" in lst("--worker", "Web_P_00x"))
-t("PINR: --list without --worker says what to give", "--worker" in lst())
-t("PINR: silent for a chat that names no crew worker", prun("hello there", "x") == "")
-t("PINR: silent for the manager", prun("You are Manager_P_005", "x") == "")
+t("Orchard: --list --worker names the open line without any chat", "serve burns" in lst("--worker", "Eng_P_006"))
+t("Orchard: --list --worker says nothing open for a worker with none", "nothing open" in lst("--worker", "Web_P_00x"))
+t("Orchard: --list without --worker says what to give", "--worker" in lst())
+t("Orchard: silent for a chat that names no crew worker", prun("hello there", "x") == "")
+t("Orchard: silent for the manager", prun("You are Manager_P_005", "x") == "")
 
 # a worker that waits on the manager must have sent the manager something this turn
 def wtranscript(sent):
@@ -97,9 +97,9 @@ def wrun(msg, sent, cwd=pp, **env):
     return subprocess.run(CMD, input=json.dumps(d), capture_output=True, text=True, cwd=cwd,
                           env=dict(os.environ, **env)).stdout
 pe = {"MUSTER_PROFILE": os.path.join(pp, "profile.json")}
-t("PINR: a reply that waits on the manager with nothing sent is refused", "sent the manager nothing" in wrun("WAIT: Manager's choice on the route", False, **pe))
-t("PINR: allowed once a message to the manager was sent this turn", "sent the manager nothing" not in wrun("WAIT: Manager's choice on the route", True, **pe))
-t("PINR: a reply that does not wait on the manager is not refused for this", "sent the manager nothing" not in wrun("Burns route is live.", False, **pe))
+t("Orchard: a reply that waits on the manager with nothing sent is refused", "sent the manager nothing" in wrun("WAIT: Manager's choice on the route", False, **pe))
+t("Orchard: allowed once a message to the manager was sent this turn", "sent the manager nothing" not in wrun("WAIT: Manager's choice on the route", True, **pe))
+t("Orchard: a reply that does not wait on the manager is not refused for this", "sent the manager nothing" not in wrun("Burns route is live.", False, **pe))
 t("Muster: a worker waiting on the manager with nothing sent is refused", "sent the manager nothing" in wrun("Waiting on the manager's choice.", False, cwd=wt))
 t("Muster: allowed once a message to the manager was sent", "sent the manager nothing" not in wrun("Waiting on the manager's choice; job-one item 1.", True, cwd=wt))
 

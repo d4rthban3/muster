@@ -26,7 +26,7 @@ main project folder's full path for the rules page. **When the project is the Mu
 Use the app's tool for starting a session. Chat names there take only small letters, digits and dashes, so give it:
 - the short name: the role in small letters with dashes (made-up example: `builder-a`);
 - the title: the worker's full name, `<Role>_<project>` (made-up example: `Builder A_MyProject`), which
-  is what the owner sees. **The card title becomes the chat's final name**: never a "Start" or other prefix (a title like `Start Engine_PINR_006` stays as the chat's name; the check refuses it);
+  is what the owner sees. **The card title becomes the chat's final name**: never a "Start" or other prefix (a title like `Start Press_Orchard_006` stays as the chat's name; the check refuses it);
 - the model and effort from the worker's definition, and this chat's permission mode;
 - the folder: the main project folder itself for the manager (no copy). For every other worker, **make its copy
   yourself first**: the app cannot make copies of a project folder it has no record of, which is every folder setup
@@ -103,7 +103,7 @@ the test: archive it automatically, without asking the owner
 (D-005; never delete), and update `muster/CREW.md`. Builder B counts as a building worker for the "three workers" rule below.
 
 ## Several crews (item 134; only when the owner splits a role into its own crew)
-A role becomes its own crew only when the owner says so (made-up example: the evidence web, `maps`). The manager then:
+A role becomes its own crew only when the owner says so (made-up example: the map pages, `maps`). The manager then:
 1. Makes `muster/crews/<crew>/` with its own `OWNERS-LIST.md`, `BOARD.md`, `CREW.md` (templates of the same names) and a line naming the files the crew owns.
 2. Starts the crew's chats named `Manager <Crew>_<project>`, `Builder A <Crew>_<project>`, `Inspector <Crew>_<project>` (the crew word is one capitalised word after the role, a space before it), each in its own folder copy, top level, in the project's sidebar group, same as any chat.
 3. Tells the new manager: no manager orders another crew; a need from another crew is a NEED record with a `crew` key sent to that crew's manager (one message, waking only that chat) or a question to the owner; the shared records (decisions, rules pages, `muster/CLAUDE.md`) keep one writer, the main manager; every crew ships through the one release lane.

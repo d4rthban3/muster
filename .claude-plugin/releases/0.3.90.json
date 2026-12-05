@@ -34,7 +34,7 @@
     "hooks/rules-check.py",
     "pages/shared.md",
     "profiles/muster.json",
-    "profiles/pinr.json",
+    "the private project profile",
     "scripts/crew-plan.py",
     "scripts/install-checks.py",
     "scripts/profile-selftest.py",

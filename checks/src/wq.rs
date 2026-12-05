@@ -217,7 +217,7 @@ fn stdin_object() -> Option<Value> {
     v.is_object().then_some(v)
 }
 
-/// A line-style board (PINR): the worker is named in the chat's first message.
+/// A line-style board: the worker is named in the chat's first message.
 fn main_lines(args: &[String], cwd: &Path, profile: &Value) -> i32 {
     let list = args.iter().any(|a| a == "--list");
     let Some(rel) = profile.get("board").and_then(Value::as_str) else { return 0 };

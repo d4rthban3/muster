@@ -16,5 +16,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "Live checks: install-checks --live runs the checks and PINR's recorder from the Muster folder; ship moves the main folder to the new main"
+  "note": "Live checks: install-checks --live runs the checks and the other project's recorder from the Muster folder; ship moves the main folder to the new main"
 }

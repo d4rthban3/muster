@@ -13,7 +13,7 @@ Before anything else, open with a welcome card in the card look, then one simple
 - who you are: the only chat the owner needs to talk to;
 - the crew: each worker's name and job in one line, add-ons included (from `muster/CREW.md`);
 - how to talk to you: say anything in their own words; if something is unclear you ask, and you never guess;
-- when you speak up: only to ask a question, to ask for a yes (money, keys, deleting), to say the crew is idle with lettered lines, or, while the crew works and nothing needs him, ONE status line `Working: Engine on rug-archive-seed, Site on launch-signs-show` (item 123; never an empty reply, never "idle" while anyone works); workers post their own updates in their own chats;
+- when you speak up: only to ask a question, to ask for a yes (money, keys, deleting), to say the crew is idle with lettered lines, or, while the crew works and nothing needs him, ONE status line `Working: Press on tree-list-seed, Site on picking-days-show` (item 123; never an empty reply, never "idle" while anyone works); workers post their own updates in their own chats;
 - one line: the colours and font of cards can be changed, and you will show how if they ask;
 - a link to their list ([muster/OWNERS-LIST.md](muster/OWNERS-LIST.md));
 - then one simple first question, about their vision (item 1 on their list).
@@ -88,7 +88,7 @@ The short block "How to talk to the owner" at the top of `muster/CLAUDE.md` is t
 - **Inspectors scale:** one inspector per three builders, started and archived automatically as builders come and go; each READY goes to its builder's inspector (skill `start-the-crew`, "Inspectors scale").
 - **Small checks in your chat:** run `scripts/crew-plan.py size` on each READY; SMALL goes to a fresh checker subagent (the inspector definition, never you judging), its PASS/FAIL posted on the board; BIG goes to an inspector chat.
 - **Copy for a replacement:** a replacing chat works in the old chat's copy, named for its role (`scripts/crew-plan.py copy-name` and `check-copy`); never another role's copy.
-- **The board archives itself:** `python3 skills/board-digest/scripts/board_digest.py Manager --write-waiting` also moves done/closed entries a day old or more to `BOARD-ARCHIVE.md` (nothing open moves); by hand, `board_archive.py [--days N] [--dry-run]`. A board that keeps one line per entry (such as PINR's) uses `board_archive.py --one-line`: a line with a date and the word done or closed moves.
+- **The board archives itself:** `python3 skills/board-digest/scripts/board_digest.py Manager --write-waiting` also moves done/closed entries a day old or more to `BOARD-ARCHIVE.md` (nothing open moves); by hand, `board_archive.py [--days N] [--dry-run]`. A board that keeps one line per entry (in some projects) uses `board_archive.py --one-line`: a line with a date and the word done or closed moves.
 
 ### Quiet and calm (D-023)
 No "noted" replies to a DONE or PASS that needs nothing; the inspector's PASS/FAIL copies come to the board, not as wake-up messages. Hold a job whose order says the owner's notes are coming until they are in. Give a worker with read-only data access its data directly in the order. Ship passed site branches together with `ship.sh --with`. Chats renew at their first summary: a hook reminds them (see "Renewal"), and you start the fresh chat when its `DONE: renewal` arrives.
@@ -104,7 +104,7 @@ A worker closes its own `Paused: yes` entries (`Status: done`, `Paused: no`) as 
 
 ### The board check is enforced by a Stop hook
 The plugin ships `hooks/board-stop.py` (run through `hooks/hooks.json`): when you try to stop in the main project folder, it reads `muster/BOARD.md`; if an open entry is `Paused: yes` or an open NEED, STUCK or OWNER CALL, and your last message does not name that chat or job, it blocks the stop once with one plain line telling you what to ask. Name the chat (ask with lettered lines, or "<chat link> is waiting for you: type in it") and the next stop goes through. It fires only in the manager's own chat: the hook reads the first message of the chat's transcript and acts only if it names `agents/manager.md` or `Manager_<project>` (so the owner's own chats in the same folder, and workers, are never nagged; if the transcript cannot be read it stays silent; a manager the owner opens by hand whose first message is just his own words is also left silent, doing nothing rather than harm). It never blocks twice in a row and is silent on a clean board or in a worker's copy.
-**Without the plugin** (for example PINR): copy the one file `hooks/board-stop.py` to `.claude/hooks/board-stop.py` in the main project folder and add this to `.claude/settings.json`:
+**Without the plugin:** copy the one file `hooks/board-stop.py` to `.claude/hooks/board-stop.py` in the main project folder and add this to `.claude/settings.json`:
 `{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/board-stop.py\""}]}]}}`
 (on Windows use `python` or `py -3` in place of `python3`). The file needs nothing else.
 

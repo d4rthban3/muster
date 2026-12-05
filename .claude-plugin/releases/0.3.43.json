@@ -4,7 +4,7 @@
     "hooks/board-stop.py",
     "hooks/rules-check.py",
     "hooks/talk-check.py",
-    "profiles/pinr.json",
+    "the private project profile",
     "scripts/check-report.py",
     "scripts/install-checks.py",
     "scripts/profile-selftest.py",
@@ -20,5 +20,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "project profile for the coded checks (PINR): chat names, report shape, decide.py, board path, no second talk check"
+  "note": "project profile for the coded checks (the other project): chat names, report shape, decide.py, board path, no second talk check"
 }

@@ -2,7 +2,7 @@
   "version": "0.3.121",
   "changed_files": [
     "profiles/muster.json",
-    "profiles/pinr.json",
+    "the private project profile",
     "scripts/crew-plan.py",
     "scripts/profile-selftest.py"
   ],

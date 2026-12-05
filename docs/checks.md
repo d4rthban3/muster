@@ -5,7 +5,7 @@ Every check Muster runs is on this page, in one of two groups. When a check stop
 - **Safety stops** are on for every project. There is no switch. They guard money, keys and passwords, deleting, publishing and committing.
 - **House rules** are about how a chat talks, asks, reports and orders. Each has its own switch per project: a project's profile (the file in `profiles/`) may carry `"house_rules": {"<name>": false}`. A house rule switched off never reaches that project: no refusal and no note. A rule not named in the profile stays as it is today.
 - A **new** house rule, made after this page, starts **off** for every project but Muster until that project's manager, with the owner's yes, turns it on. (`NEW_HOUSE` in the checks; empty today.)
-- A project's profile is changed only on that project's manager's request, with the owner's yes. Muster's manager never changes another project's profile alone. Which house rules PINR keeps is for the owner with Manager_PINR; `profiles/pinr.json` names none, so PINR keeps every one, as before.
+- A project's profile is changed only on that project's manager's request, with the owner's yes. Muster's manager never changes another project's profile alone. Which house rules a project keeps is for the owner with its manager; a profile that names none keeps every one.
 
 Kinds: refuses = the tool call or the end of the turn is refused; note = the reply is let through and the chat is told once at its next prompt.
 

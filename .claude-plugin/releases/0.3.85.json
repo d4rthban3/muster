@@ -12,7 +12,7 @@
     "hooks/renew-after-summary.sh",
     "hooks/rules-check.py",
     "profiles/muster.json",
-    "profiles/pinr.json",
+    "the private project profile",
     "scripts/install-checks.py",
     "scripts/profile-selftest.py",
     "scripts/rules-check-selftest.py"

@@ -24,5 +24,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "rust-first-6-installed: a project with Muster installed live (as PINR) now runs the ready-built program first for each check, told its project and given the live profile, and falls back to Python when the program will not run. The installer writes the new small shell stand-ins. Plain-copy installs stay on Python. Same answers, nothing removed"
+  "note": "rust-first-6-installed: a project with Muster installed live (as the other project) now runs the ready-built program first for each check, told its project and given the live profile, and falls back to Python when the program will not run. The installer writes the new small shell stand-ins. Plain-copy installs stay on Python. Same answers, nothing removed"
 }

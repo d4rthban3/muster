@@ -5,7 +5,7 @@ Usage:  python3 board_archive.py [project-dir] [--days N] [--one-line] [--dry-ru
 Moves, from muster/BOARD.md to the end of muster/BOARD-ARCHIVE.md, every entry that is done or closed AND at least N days old
 (default 1; the age is the date in the entry's heading). Nothing open is ever moved; anything it cannot date stays.
 Muster's format: an entry starts with a heading line "### <date> | <KIND> | <from> -> <to> | <job>" and has a line
-"Status: done" (or closed). With --one-line (a board that keeps one line per entry, such as PINR's): a line that holds a date
+"Status: done" (or closed). With --one-line (a board that keeps one line per entry, as some projects do): a line that holds a date
 YYYY-MM-DD and the word done or closed (any case) is one finished entry and moves the same way.
 Prints what it moved. Standard library only.
 """

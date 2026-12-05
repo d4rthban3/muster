@@ -202,7 +202,7 @@ mod tests {
     use super::{thing_code, validate as v};
     use std::collections::HashSet;
 
-    fn things() -> HashSet<String> { ["hooks", "scripts", "agents", "pinr-files", "changelog-md"].iter().map(|x| x.to_string()).collect() }
+    fn things() -> HashSet<String> { ["hooks", "scripts", "agents", "orchard-files", "changelog-md"].iter().map(|x| x.to_string()).collect() }
     fn validate(t: &str) -> Result<(), String> { v(t, &things()) }
 
     const READY: &str = r#"{"v":1,"kind":"READY","id":"builder-a-lean-rebuild-1","job":"lean-rebuild","from":"builder-a","to":"inspector","sha":"d082303","version":"0.3.49","tests":{"passed":48,"failed":0},"touches":["hooks"],"need":"pass_or_fail","usage":{"week_pct":null}}"#;
@@ -288,7 +288,7 @@ mod tests {
 
     #[test]
     fn an_order_refers_to_his_words_by_number() {
-        let o = r#"{"v":1,"kind":"ORDER","id":"manager-lean-rebuild-1","job":"lean-rebuild","from":"manager","to":"builder-a","owner_words":{"item":34},"owns":["hooks","agents"],"out":["pinr-files"],"action":"hold","need":"none"}"#;
+        let o = r#"{"v":1,"kind":"ORDER","id":"manager-lean-rebuild-1","job":"lean-rebuild","from":"manager","to":"builder-a","owner_words":{"item":34},"owns":["hooks","agents"],"out":["orchard-files"],"action":"hold","need":"none"}"#;
         assert_eq!(validate(o), Ok(()));
         assert!(validate(&o.replace("{\"item\":34}", "\"Lean rebuild\"")).is_err());
         assert!(validate(&o.replace("\"item\":34", "\"decision\":\"D-027\"")).is_ok());

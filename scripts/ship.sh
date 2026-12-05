@@ -150,7 +150,16 @@ mainfolder() {
   if ! (cd "$mainroot" 2>/dev/null && [ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" = true ]); then echo "== MAIN FOLDER NOT UPDATED: $mainroot is not a git folder; left as it is"; return; fi
   cur=$(cd "$mainroot" && git rev-parse --abbrev-ref HEAD 2>/dev/null)
   if [ "$cur" != main ]; then echo "== MAIN FOLDER NOT UPDATED: $mainroot is on '$cur', not main; left as it is (update it by hand)"; return; fi
+  # a release may stop publishing a file this computer still needs (a project's private profile or recorder, now ignored): the merge would delete
+  # it, so every file the release removes is held aside first and put back when the new .gitignore names it
+  hold=$(mktemp -d)
+  gone=$(cd "$mainroot" && git diff --name-only --no-renames --diff-filter=D HEAD "$sha" 2>/dev/null)
+  printf '%s\n' "$gone" | while IFS= read -r f; do [ -n "$f" ] && [ -f "$mainroot/$f" ] && mkdir -p "$hold/$(dirname "$f")" && cp -p "$mainroot/$f" "$hold/$f"; done
   if out=$(cd "$mainroot" && git merge -q --ff-only "$sha" 2>&1); then git update-ref refs/muster/landed "$sha"; echo "== main folder $mainroot is now at $new (local; GitHub is not needed for this)"
+    printf '%s\n' "$gone" | while IFS= read -r f; do
+      [ -n "$f" ] && [ -f "$hold/$f" ] && [ ! -e "$mainroot/$f" ] && (cd "$mainroot" && git check-ignore -q "$f") || continue
+      mkdir -p "$mainroot/$(dirname "$f")" && cp -p "$hold/$f" "$mainroot/$f" && echo "== kept on this computer, no longer published: $f" || echo "== COULD NOT PUT BACK $f; a copy is in $hold/$f"
+    done
   else echo "== MAIN FOLDER NOT UPDATED: $mainroot could not be fast-forwarded to $new (it holds work of its own); left as it is: $(echo "$out" | head -1)"; fi
 }
 mainfolder

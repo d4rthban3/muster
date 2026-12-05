@@ -14,5 +14,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "Worker queue check reads PINR's line-style board and is installed there by install-checks.py"
+  "note": "Worker queue check reads the other project's line-style board and is installed there by install-checks.py"
 }

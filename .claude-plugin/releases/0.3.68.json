@@ -18,5 +18,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "Manager name: the rules check sees a PINR manager whose start note reads 'Job: You are Manager_PINR_N' (Python and Rust copies, programs rebuilt)"
+  "note": "Manager name: the rules check sees a the other project manager whose start note reads 'Job: You are Manager_Orchard_N' (Python and Rust copies, programs rebuilt)"
 }

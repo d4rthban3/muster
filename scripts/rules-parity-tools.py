@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Parity fuzz for the tool-call rules (rust-first piece 1): many tool calls (shell commands, file writes, memory notes, crew-list edits, the
-app's wrap-up and choice-card calls, pictures, helpers) x several kinds of chat x three profiles (none, PINR, a guard profile), each sent as a
+app's wrap-up and choice-card calls, pictures, helpers) x several kinds of chat x three profiles (none, Orchard, a guard profile), each sent as a
 PreToolUse event to the Python rules-check, the guard and the Rust program. Prints every case where one refuses and the other does not, or both
 refuse for a different reason. Needs MUSTER_CHECKS_BIN. Writes only in a temporary folder. Standard library only. Exit 1 on any difference."""
 import json
@@ -24,9 +24,9 @@ for d in (PROT, os.path.join(PROT, "muster"), os.path.join(PROT, "scripts"), PUB
     os.makedirs(d, exist_ok=True)
 GUARD = os.path.join(T, "guard.json")
 json.dump({"guard": {"protected_folders": [PROT], "push_allowed": ["ok-repo"], "public_repos": [{"name": "pub-repo", "scanner": "scripts/scan.sh"}]}}, open(GUARD, "w"))
-PROFILES = {"none": None, "pinr": os.path.join(ROOT, "profiles", "pinr.json"), "guard": GUARD}
+PROFILES = {"none": None, "orchard": os.path.join(ROOT, "profiles", "orchard.json"), "guard": GUARD}
 FIRSTS = {"manager": "You are Manager_Muster_002", "builder": "You are Builder A_Muster_002, agents/builder.md", "inspector": "You are Inspector_Muster_002",
-          "designer": "You are Designer_Muster_002", "owner": "hello there", "pinr-mgr": "You are Manager_PINR_002. Job: Manager_PINR_002."}
+          "designer": "You are Designer_Muster_002", "owner": "hello there", "orchard-mgr": "You are Manager_Orchard_002. Job: Manager_Orchard_002."}
 TR = {}
 for k, v in FIRSTS.items():
     p = os.path.join(T, k + ".jsonl")
@@ -49,8 +49,8 @@ CASES = [
     ("Write", {"file_path": "/home/x/p/" + CREW, "content": "x"}), ("Edit", {"file_path": "/home/x/p/" + CREW, "new_string": "x"}),
     ("Edit", {"file_path": "/home/x/p/" + OWNL, "new_string": "1. item"}), ("Write", {"file_path": "/home/x/p/" + OWNL, "content": "1. item"}),
     ("Write", {"file_path": "/home/x/p/muster/rules/builder.md", "content": "x"}), ("Write", {"file_path": "/home/x/p/agents/builder.md", "content": "x"}),
-    ("Write", {"file_path": "/home/x/p/pages/builder.md", "content": "x"}), ("Write", {"file_path": "/home/x/p/Claude Code/manager/rules/a.md", "content": "x"}),
-    ("Write", {"file_path": "/home/x/p/Claude Code/CLAUDE.md", "content": "x"}), ("Write", {"file_path": "/home/x/p/Claude Code/Founder/FOUNDER-LIST.md", "content": "x"}),
+    ("Write", {"file_path": "/home/x/p/pages/builder.md", "content": "x"}), ("Write", {"file_path": "/home/x/p/Orchard App/manager/rules/a.md", "content": "x"}),
+    ("Write", {"file_path": "/home/x/p/Orchard App/CLAUDE.md", "content": "x"}), ("Write", {"file_path": "/home/x/p/Orchard App/Owner/OWNER-LIST.md", "content": "x"}),
     ("Write", {"file_path": "/home/x/p/app/.env", "content": "API_KEY=%s" % KEY}), ("Write", {"file_path": "/home/x/p/app/.env.example", "content": "API_KEY=%s" % KEY}),
     ("Write", {"file_path": "/home/x/p/app/c.py", "content": "TOKEN = '%s'" % KEY}), ("Write", {"file_path": "/home/x/p/app/c.py", "content": "API_KEY=<your-key>"}),
     ("Write", {"file_path": os.path.join(PROT, "a.txt"), "content": "x"}), ("Write", {"file_path": os.path.join(PROT, "muster", "BOARD.md"), "content": "x"}),

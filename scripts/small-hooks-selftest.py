@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 BIN = os.environ.get("MUSTER_CHECKS_BIN")
 T = tempfile.mkdtemp()
-PINR = os.path.join(ROOT, "profiles", "pinr.json")
+Orchard = os.path.join(ROOT, "profiles", "orchard.json")
 PLUG = os.path.join(T, "p1", "plugin")
 for d in ("hooks", "scripts", "profiles"):
     shutil.copytree(os.path.join(ROOT, d), os.path.join(PLUG, d), ignore=shutil.ignore_patterns("__pycache__"))
@@ -88,8 +88,8 @@ same("renew: a Muster manager chat is told it was compacted in place, and the ta
 same("renew: a builder chat too", renew("You are Builder A_Muster_002, agents/builder.md"), said)
 same("renew: a chat naming only a role file", renew("Read agents/inspector.md and begin"), said)
 same("renew: the owner's own chat is silent", renew("hello there"), silent)
-same("renew: a PINR-named chat is crew only with the profile", renew("You are Site_PINR_002. Job: Site_PINR_002.", prof=PINR), said)
-same("renew: ...and not without it", renew("You are Site_PINR_002. Job: Site_PINR_002."), silent)
+same("renew: a Orchard-named chat is crew only with the profile", renew("You are Site_Orchard_002. Job: Site_Orchard_002.", prof=Orchard), said)
+same("renew: ...and not without it", renew("You are Site_Orchard_002. Job: Site_Orchard_002."), silent)
 same("renew: a chat that opens with a summary is known by its title", renew("x", title="Builder A_Muster_002", summary_first=True), said)
 same("renew: ...but not when the title is no crew name", renew("x", title="My notes", summary_first=True), silent)
 same("renew: a chat whose first line is a tool result still finds its first message",
@@ -147,14 +147,14 @@ pre_both("precompact: with no job in sight it says so", "You are Builder A_Muste
          lambda rc, out, board, side: "none named in its last messages" in board and "read its summary and the board entries addressed to it" in board)
 pre_both("precompact: the owner's own chat leaves nothing", "hello there", lambda rc, out, board, side: rc == 0 and board == "# Board\n" and not side)
 pre_both("precompact: a chat with no board leaves nothing and never blocks", "You are Builder A_Muster_002", lambda rc, out, board, side: rc == 0 and out == "", board=False)
-pre_both("precompact: a PINR-named chat is crew with the profile", "You are Site_PINR_002. Job: Site_PINR_002.",
-         lambda rc, out, board, side: "Site_PINR_002 -> Manager | compaction" in board, prof=PINR)
+pre_both("precompact: a Orchard-named chat is crew with the profile", "You are Site_Orchard_002. Job: Site_Orchard_002.",
+         lambda rc, out, board, side: "Site_Orchard_002 -> Manager | compaction" in board, prof=Orchard)
 MUSTER_PROF = os.path.join(ROOT, "profiles", "muster.json")
 pre_both("precompact (item 132): a worker's note names 500k under Muster's profile", "You are Builder A_Muster_002", lambda rc, out, board, side: "size line, 500k tokens" in board, prof=MUSTER_PROF)
 pre_both("precompact (item 132): a manager's note names 500k under Muster's profile", "You are Manager_Muster_001", lambda rc, out, board, side: "size line, 500k tokens" in board, prof=MUSTER_PROF)
 pre_both("precompact (item 132): with no profile the same number", "You are Manager_Muster_001", lambda rc, out, board, side: "size line, 500k tokens" in board)
-pre_both("precompact (item 132): PINR's profile names 500k for its chat", "You are Site_PINR_002. Job: Site_PINR_002.", lambda rc, out, board, side: "size line, 500k tokens" in board, prof=PINR)
-pre_both("precompact: ...and not without it", "You are Site_PINR_002. Job: Site_PINR_002.", lambda rc, out, board, side: board == "# Board\n")
+pre_both("precompact (item 132): Orchard's profile names 500k for its chat", "You are Site_Orchard_002. Job: Site_Orchard_002.", lambda rc, out, board, side: "size line, 500k tokens" in board, prof=Orchard)
+pre_both("precompact: ...and not without it", "You are Site_Orchard_002. Job: Site_Orchard_002.", lambda rc, out, board, side: board == "# Board\n")
 pre_both("precompact: a chat that opens with a summary is known by its title", "x",
          lambda rc, out, board, side: "Builder A_Muster_002 -> Manager | compaction" in board, title="Builder A_Muster_002", summary_first=True)
 pre_both("precompact: a role-file-only chat is named by its role", "Read agents/designer.md", lambda rc, out, board, side: "designer -> Manager | compaction" in board)

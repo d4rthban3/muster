@@ -11,7 +11,7 @@ folder, nothing open, the last message names each open job (or item), the hook i
 (stop_hook_active; it never loops), or any error. By hand: python3 scripts/worker-queue-check.py --list [--project DIR] [--worker "<name>"]  (--worker is needed on a line-style
 board when you are not in the worker's chat, e.g. from the manager's folder)
 
-Line-style boards (PINR's profile: "board_style": "lines", "board": path relative to the folder that holds
+Line-style boards (a project's profile: "board_style": "lines", "board": path relative to the folder that holds
 .muster-checks, the installed copy beside profile.json; or MUSTER_PROFILE): lines look like
 "date | KIND | from -> to | text. Action: start". There the worker is not found by its folder (workers share one folder)
 but by its name in the chat's first message: the longest board name that message contains. Open work = a RULE, NEED,
@@ -290,7 +290,7 @@ def waiting_unreported(data):
 
 
 def main_lines(argv, cwd):
-    """Line-style board (PINR): the worker is named in the chat's first message."""
+    """Line-style board : the worker is named in the chat's first message."""
     root = os.path.dirname(HERE) if os.path.basename(HERE) == ".muster-checks" else cwd
     board = read(os.path.join(root, PROFILE["board"]))
     if not board:

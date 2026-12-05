@@ -26,5 +26,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "A paused chat clears when it resumes (D-020): a worker closes its own \"Paused: yes\" entries as its first act after the owner types in it, and the board digest and Stop hook count a chat paused only while its last board entry says so; a worker that cannot write the main board leaves a .muster-paused file the hook reads. The owner (via PINR): \"im tired of this happening. i dont know why its happening but get with muster manager an fix the hole\"."
+  "note": "A paused chat clears when it resumes (D-020): a worker closes its own \"Paused: yes\" entries as its first act after the owner types in it, and the board digest and Stop hook count a chat paused only while its last board entry says so; a worker that cannot write the main board leaves a .muster-paused file the hook reads. The owner (via the other project): \"im tired of this happening. i dont know why its happening but get with muster manager an fix the hole\"."
 }

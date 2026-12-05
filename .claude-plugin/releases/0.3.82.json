@@ -19,7 +19,7 @@
     "hooks/talk-check.sh",
     "hooks/worker-queue-check.sh",
     "profiles/muster.json",
-    "profiles/pinr.json",
+    "the private project profile",
     "scripts/install-checks.py",
     "scripts/profile-selftest.py",
     "skills/start-the-crew/SKILL.md"

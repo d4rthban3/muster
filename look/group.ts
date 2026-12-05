@@ -80,7 +80,7 @@ export function warmUp($: any): Promise<void> {
   return warm.up
 }
 // The project's name for the owner's words is the name typed at setup, which every crew chat carries as the
-// suffix of its name (Manager_Muster, Builder A_PINR). The project's muster/CREW.md lists those chats.
+// suffix of its name (Manager_Muster, Builder A_Orchard). The project's muster/CREW.md lists those chats.
 export function nameFromCrew(text: string): string {
   const m = /^\|\s*(?:Manager|Builder|Designer|Inspector|Design Inspector|Sketchpad|Agent Teacher|AI Socket)(?: [A-Z])?_([^|_]+?)(?:_\d{3})?\s*\|/m.exec(text)
   return m === null ? '' : m[1]!.trim()
@@ -272,7 +272,7 @@ export function answerTag(text: string): string {
 export function rename(line: string, name: string): string {
   return line.replace(/\(my pick(?=[:)])/gi, `(${name === '' ? 'Claude' : name} pick`)
 }
-// A crew chat's own first message names it ("You are Manager_PINR_001"): the project name when no crew file is found.
+// A crew chat's own first message names it ("You are Manager_Orchard_001"): the project name when no crew file is found.
 const ROLES = 'Manager|Builder|Designer|Inspector|Design Inspector|Sketchpad|Agent Teacher|AI Socket'
 // the project's name after "Role_": letters of any language, digits and hyphens (a name with accents, "Pâtisserie", is whole);
 // a name with spaces is read only when a chat number follows it ("Builder A_My Shop_001")
@@ -282,7 +282,7 @@ const nameAfter = (lead: string, text: string): string => {
   const m = new RegExp(lead + `(?:${ROLES})(?: [A-Z])?_([\\p{L}\\p{N}-]+)(?:_\\d{3})?(?![\\p{L}\\p{N}_])`, 'u').exec(text)
   return m === null ? '' : m[1]!.trim()
 }
-// A crew chat's own first message names it ("You are Manager_PINR_001"): the project name when no crew file is found.
+// A crew chat's own first message names it ("You are Manager_Orchard_001"): the project name when no crew file is found.
 export function nameFromChat(text: string): string { return nameAfter('\\bYou are ', text) }
 // A compacted chat's summary names itself ("I am Builder A_Muster", 'chat "Builder A_Muster_006"').
 export function nameFromSummary(text: string): string { return nameAfter('(?:\\bI am |\\bchat [\"\u201c]?)', text) }

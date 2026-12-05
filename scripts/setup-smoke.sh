@@ -240,9 +240,9 @@ for f in CHANGES.md START-HERE.md git-as.sh tools/board_digest.py; do [ -f "$WS/
 grep -q "Never override desk1" "$WS/.cursor/rules/muster-laptop2-core.mdc" || fail "the two-computer lines are missing from the rules"
 grep -q "protocol page" "$WS/.cursor/rules/muster-laptop2-core.mdc" && grep -q "BUILDERS-LOG.md" "$WS/START-HERE.md" || fail "the protocol page and builders' log are not named for the second computer"
 # a project with its own layout (board, rules and workspaces elsewhere), read-only
-PL="$CU/pinrlike"; mkdir -p "$PL/Proj/handoff" "$PL/ws2" ; echo "# board" > "$PL/Proj/handoff/BOARD.md"; echo r1 > "$PL/Proj/CLAUDE.md"; echo r2 > "$PL/Proj/READ-FIRST.md"
+PL="$CU/orchardlike"; mkdir -p "$PL/Proj/handoff" "$PL/ws2" ; echo "# board" > "$PL/Proj/handoff/BOARD.md"; echo r1 > "$PL/Proj/CLAUDE.md"; echo r2 > "$PL/Proj/READ-FIRST.md"
 PBEFORE=$(find "$PL" -type f | sort | xargs cksum | cksum)
-$PY "$ROOT/cursor/setup.py" "$(native "$PL/Proj")" --name Pinr --join --computer laptop2 --other desk1 --board "$PL/Proj/handoff/BOARD.md" --rules "$PL/Proj/CLAUDE.md" --rules "$PL/Proj/READ-FIRST.md" --workspace "$PL/ws2" --other-workspace "$PL/otherws" --dry-run > "$CU/pdry.out" 2>&1 || { cat "$CU/pdry.out"; fail "--join --dry-run on another layout failed"; }
+$PY "$ROOT/cursor/setup.py" "$(native "$PL/Proj")" --name Orchard --join --computer laptop2 --other desk1 --board "$PL/Proj/handoff/BOARD.md" --rules "$PL/Proj/CLAUDE.md" --rules "$PL/Proj/READ-FIRST.md" --workspace "$PL/ws2" --other-workspace "$PL/otherws" --dry-run > "$CU/pdry.out" 2>&1 || { cat "$CU/pdry.out"; fail "--join --dry-run on another layout failed"; }
 grep -q "READ-FIRST.md" "$CU/pdry.out" && grep -q "handoff.BOARD.md" "$CU/pdry.out" || fail "the other layout's board and rules were not used"
 [ "$(find "$PL" -type f | sort | xargs cksum | cksum)" = "$PBEFORE" ] && [ ! -e "$PL/otherws" ] || fail "the dry run on another layout wrote something"
 # the board step in the starting note reads the board the join was given, and writes nothing
@@ -317,7 +317,7 @@ $PY "$CP" inspectors 4 --project Shop | grep -q "inspectors=2" || fail "4 builde
 $PY "$CP" inspectors 4 --project Shop | grep -q "Inspector B_Shop_001 <- Builder D" || fail "builder D must go to the second inspector"
 $PY "$CP" inspectors 7 --project Shop | grep -q "inspectors=3" || fail "7 builders must need 3 inspectors"
 [ "$($PY "$CP" copy-name "Builder A_Shop_002")" = "builder-a-002" ] || fail "copy-name wrong"
-$PY "$CP" check-copy "Engine_PINR_003" ".claude/worktrees/build-inspector-003" >/dev/null 2>&1 && fail "a renewed chat was allowed into another role's copy"
+$PY "$CP" check-copy "Press_Orchard_003" ".claude/worktrees/build-inspector-003" >/dev/null 2>&1 && fail "a renewed chat was allowed into another role's copy"
 $PY "$CP" check-copy "Builder A_Shop_002" ".claude/worktrees/builder-a-002" | grep -q "^OK" || fail "a correctly named copy was refused"
 SZ="$SCRATCH/size"; mkdir -p "$SZ" && (cd "$SZ" && git init -q -b main && git config user.name t && git config user.email t@localhost && echo a > a.txt && git add -A && git commit -q -m one && echo b >> a.txt && git commit -q -am two && mkdir engine && echo x > engine/e.py && git add -A && git commit -q -m three)
 $PY "$CP" size HEAD~2 HEAD~1 --repo "$(native "$SZ")" | grep -q "^SMALL" || fail "a one-line text change was not SMALL"
@@ -446,12 +446,16 @@ mkdir -p muster; printf '# Builders log\n' > muster/BUILDERS-LOG.md
 bash scripts/ship.sh "a different note" --no-wait > "$SH/keep.out" 2>&1; grep -q "SHIPPED 1.2.5" "$SH/keep.out" || { cat "$SH/keep.out"; fail "ship refused a branch that already has its version"; }
 grep -q "| 1.2.5 | .*| a different note" muster/BUILDERS-LOG.md || fail "ship did not add its line to the builders' log: $(cat muster/BUILDERS-LOG.md)"
 # item 90: after a ship the main folder (the checkout the branch's worktree belongs to) moves to the shipped version, fast-forward only
+# a file a release stops publishing and starts ignoring (a private profile) stays in the owner's folder
+echo "keep me" > private.cfg; git add private.cfg; git commit -q -m "a file that will turn private"; git push -q origin HEAD:refs/heads/main || fail "could not seed the private file"
 MF="$SH/mainfolder"; git clone -q -b main "$SH/remote.git" "$MF"
 git -C "$MF" config user.name t; git -C "$MF" config user.email t@localhost
 git -C "$MF" worktree add -q -b builder/live "$SH/wt-live" origin/main
-( cd "$SH/wt-live"; mkdir -p scripts; cp "$ROOT/scripts/ship.sh" "$ROOT/scripts/find-python.sh" "$ROOT/scripts/version-check.sh" "$ROOT/scripts/scan-leaks.sh" scripts/; echo more > more.txt; git add -A; git commit -q -m "more"
+( cd "$SH/wt-live"; mkdir -p scripts; cp "$ROOT/scripts/ship.sh" "$ROOT/scripts/find-python.sh" "$ROOT/scripts/version-check.sh" "$ROOT/scripts/scan-leaks.sh" scripts/; echo more > more.txt; git rm -q --cached private.cfg; echo private.cfg >> .gitignore; rm -f private.cfg; git add -A; git commit -q -m "more"
   bash scripts/ship.sh "live folder" --roles Builder --no-wait > "$SH/mf.out" 2>&1; grep -q "main folder .* is now at 1.2.6" "$SH/mf.out" || { cat "$SH/mf.out"; fail "ship did not move the main folder"; } )
 git -C "$MF" show HEAD:.claude-plugin/plugin.json | grep -q '"1.2.6"' || fail "the main folder is not at the shipped version"
+[ "$(cat "$MF/private.cfg" 2>/dev/null)" = "keep me" ] || fail "ship deleted a file that only stopped being published: $(cat "$SH/mf.out")"
+git -C "$MF" ls-files --error-unmatch private.cfg >/dev/null 2>&1 && fail "the private file is still published"
 # a main folder on another branch, or with work of its own, is said plainly and left alone
 git -C "$MF" checkout -q -b elsewhere
 ( cd "$SH/wt-live"; git fetch -q origin; git reset -q --hard origin/main; echo again > again.txt; git add -A; git commit -q -m "again"
@@ -653,7 +657,7 @@ $PY "$ROOT/scripts/check-edition.py" "$CE" >/dev/null || fail "check-edition fla
 printf '### 2026-11-08 | READY | Builder -> Inspector | bad\nWhat: a\nWhere: b\n' >> "$CE/muster/BOARD.md"
 if $PY "$ROOT/scripts/check-edition.py" "$CE" >"$CE/out" 2>&1; then fail "check-edition passed a broken entry"; fi
 grep -q "bad: no 'Why:' line" "$CE/out" || fail "check-edition did not name the missing line: $(cat "$CE/out")"
-step "a project profile (PINR): its chat names, report shape, recorder, board path, no second talk check; Muster unchanged without it"
+step "a project profile (Orchard): its chat names, report shape, recorder, board path, no second talk check; Muster unchanged without it"
 SH=$($PY "$ROOT/scripts/small-hooks-selftest.py") || { echo "$SH"; fail "the small-hooks self-test has a miss"; }
 PF=$($PY "$ROOT/scripts/program-fallback-selftest.py") || { echo "$PF"; fail "the program-fallback self-test has a miss"; }
 LS=$($PY "$ROOT/scripts/live-standin-selftest.py") || { echo "$LS" | grep FAIL; fail "the live-install self-test has a miss"; }

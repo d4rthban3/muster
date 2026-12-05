@@ -68,8 +68,8 @@ open(os.path.join(d4, "profile.json"), "w").write(json.dumps({"board": "BOARD.md
 os.makedirs(os.path.join(d4, "muster")); open(os.path.join(d4, "muster", "BOARD.md"), "w").write("")
 pe = {"MUSTER_PROFILE": os.path.join(d4, "profile.json")}
 o4 = hrun(d4, "ok", pe)
-t("PINR: a manager's hold line with no owner basis is refused", "holds Eng_P_006" in o4)
-t("PINR: a hold that cites his item and a worker's own line are not", "Web_P_004" not in o4.split("Do not end")[-1] and "Manager_P_005 (" not in o4)
+t("Orchard: a manager's hold line with no owner basis is refused", "holds Eng_P_006" in o4)
+t("Orchard: a hold that cites his item and a worker's own line are not", "Web_P_004" not in o4.split("Do not end")[-1] and "Manager_P_005 (" not in o4)
 
 # item 81: once said, unchanged, a worker's message must not make the manager say it again
 st = tempfile.mkdtemp()
@@ -131,7 +131,7 @@ srun(d5, sd5, st5)
 setrec(sd5, 2, 600); setrec(sd5, 3, 600); setrec(sd5, 4, 600)
 t("stretch: a new idle stretch (work ran in between) gets the card once more", "item 95" in srun(d5, sd5, st5))
 d6, sd6 = cproj([600, 600, 5])
-open(os.path.join(d6, "muster", "GOAL.md"), "w").write('# Goal\nGoal (his words): "ship pinr.io"\nDone when: it is live\nSet list:\n- a\n')
+open(os.path.join(d6, "muster", "GOAL.md"), "w").write('# Goal\nGoal (his words): "ship the owner's site"\nDone when: it is live\nSet list:\n- a\n')
 t("stretch: no card while a goal is set and a worker is on it", srun(d6, sd6, tempfile.mkdtemp()) == "")
 setrec(sd6, 4, 600)
 t("stretch: a goal with every worker idle still gets the card", "item 95" in srun(d6, sd6, tempfile.mkdtemp()))

@@ -204,7 +204,7 @@ BOARD_LINE = re.compile(r"^(?:###\s+)?(\d{4}-\d{2}-\d{2})\S*\s*\|\s*[^|]+\|\s*(.
 
 
 def board_entries(project):
-    """[(date, from, to)] of every board entry, Muster's headed entries and PINR's one-line style."""
+    """[(date, from, to)] of every board entry, Muster's headed entries and the one-line style."""
     paths = [os.path.join(project, "muster", "BOARD.md")]
     if PROFILE.get("board"):
         paths.append(os.path.join(project, PROFILE["board"]))
@@ -337,7 +337,7 @@ BASIS_RE = re.compile(r"\b(item\s*\d+|D-\d+|decision\s*\d+|owner|founder|his\s+(
 
 def board_holds(project):
     """[(recipient, short text)] for recent manager board lines that hold a worker and name no owner decision or item.
-    Muster's board: open entries "### date | KIND | from -> to | job"; line-style boards (PINR): the last 15 lines."""
+    Muster's board: open entries "### date | KIND | from -> to | job"; line-style boards: the last 15 lines."""
     out = []
     if PROFILE.get("board_style") == "lines" and PROFILE.get("board"):
         text = read(os.path.join(project, PROFILE["board"]))

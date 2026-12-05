@@ -41,7 +41,7 @@
     "pages/manager.md",
     "pages/shared.md",
     "pages/sketchpad.md",
-    "profiles/pinr.json",
+    "the private project profile",
     "scripts/build-pages.py",
     "scripts/find-binary.sh",
     "scripts/profile-selftest.py",

@@ -18,5 +18,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "pinr-manager-pointer (item 132): in a profile's crew list with a 'Running now' heading, only that table names the chats and the manager; archived and history rows no longer do. A note in brackets after a name is not part of the name."
+  "note": "manager-pointer (item 132): in a profile's crew list with a 'Running now' heading, only that table names the chats and the manager; archived and history rows no longer do. A note in brackets after a name is not part of the name."
 }

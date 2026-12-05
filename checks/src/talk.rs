@@ -31,9 +31,9 @@ pub fn run() -> i32 {
     0
 }
 
-pub const ROLE: &str = r"(?:Manager|Builder [A-Za-z]|Designer|Design Inspector|Inspector|Sketchpad|AI Socket|Agent Teacher)(?: [A-Z][A-Za-z0-9]+)?"; // the optional last word is a crew's name in a project with several crews (Manager Web_PINR)
+pub const ROLE: &str = r"(?:Manager|Builder [A-Za-z]|Designer|Design Inspector|Inspector|Sketchpad|AI Socket|Agent Teacher)(?: [A-Z][A-Za-z0-9]+)?"; // the optional last word is a crew's name in a project with several crews (Manager Web_Orchard)
 
-/// The crew word in a chat name ("Manager Web_PINR" -> "web", "Builder A Web_PINR" -> "web"), lowercase; None for a one-crew name.
+/// The crew word in a chat name ("Manager Web_Orchard" -> "web", "Builder A Web_Orchard" -> "web"), lowercase; None for a one-crew name.
 pub fn crew_of_name(name: &str) -> Option<String> {
     let m = caps(&re(r"^(?:Manager|Builder [A-Za-z]|Designer|Design Inspector|Inspector|Sketchpad|AI Socket|Agent Teacher) ([A-Z][A-Za-z0-9]+)_"), name.trim())?;
     Some(m[1].to_lowercase())

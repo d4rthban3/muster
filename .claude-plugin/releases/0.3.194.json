@@ -1,7 +1,7 @@
 {
   "version": "0.3.194",
   "changed_files": [
-    "profiles/pinr.json",
+    "the private project profile",
     "scripts/profile-selftest.py",
     "directory/",
     "CHANGELOG.md"
@@ -15,5 +15,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "pinr-tidy-point (item 132): the PINR profile's tidy-up point goes from 250000 to 130000 tokens, 160000 for a manager. No other PINR value changes."
+  "note": "tidy-point (item 132): the the other project profile's tidy-up point goes from 250000 to 130000 tokens, 160000 for a manager. No other the other project value changes."
 }

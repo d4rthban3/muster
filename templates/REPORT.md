@@ -36,5 +36,5 @@ Made-up example (a READY):
 Detail never goes in a record: it goes on the board (a PASS or FAIL for the manager goes there only) or in a file. What the owner
 reads is the card each worker posts in its own window (see the page for your role); that stays in plain words.
 
-Projects whose profile says `"message_form": "text"` (PINR) and the Cursor, Grok Bot and ChatGPT editions, where the program cannot
+Projects whose profile says `"message_form": "text"` and the Cursor, Grok Bot and ChatGPT editions, where the program cannot
 run, keep the older six-line report (What, Where with `touches:`, Why, How, Need); `scripts/check-report.py` checks that shape.

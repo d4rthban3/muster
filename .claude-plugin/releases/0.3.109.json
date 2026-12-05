@@ -19,5 +19,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "Guard reads a project's own profile guard too, so PINR's protected folders block (item 117)"
+  "note": "Guard reads a project's own profile guard too, so the other project's protected folders block (item 117)"
 }

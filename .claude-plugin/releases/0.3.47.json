@@ -14,5 +14,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "PINR guard: a worker's shell write into PINR's manager-only files is denied, as for Muster's files"
+  "note": "the other project guard: a worker's shell write into the other project's manager-only files is denied, as for Muster's files"
 }

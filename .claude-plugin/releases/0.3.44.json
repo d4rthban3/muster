@@ -7,7 +7,7 @@
     "hooks/rules-check.sh",
     "hooks/talk-check.py",
     "hooks/talk-check.sh",
-    "profiles/pinr.json",
+    "the private project profile",
     "scripts/profile-selftest.py"
   ],
   "affected_roles": [
@@ -20,5 +20,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "PINR install fixes: board path from the folder holding .muster-checks; the plugin's hooks stand down where a project has its own copy"
+  "note": "the other project install fixes: board path from the folder holding .muster-checks; the plugin's hooks stand down where a project has its own copy"
 }

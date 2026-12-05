@@ -2,6 +2,10 @@
 
 Each version names which workers it affects.
 
+## 0.3.200
+Affects: a project that installs the checks with a profile of its own.
+public-repo-clean (item 129): another project's private set-up (its profile, its recorder, its names) is no longer in the published files. A project's own `profiles/<name>.json` and `scripts/decide-<name>.py` are now ignored and stay on its computer; `profiles/orchard.json` is a made-up example. `scripts/ship.sh` keeps such files in the main folder when a release stops publishing them. Updating the main folder any other way (a plain pull) would delete them: keep a copy first.
+
 ## 0.3.199
 Affects: everyone who opens Muster's site.
 chladni-rollout (item 131): Muster's six site pages carry the pointer-follow plate background the owner approved on the proof: sand-like grains on the still lines of a vibrating plate, bending toward the pointer, kept clear of every heading and text. It replaces the pointer glow on those pages; the setup page keeps its glow. It is fetched only after the page has loaded, draws nothing at rest or in a hidden tab, and is a still picture when motion is off or the device is slow.
@@ -15,16 +19,16 @@ Affects: every crew chat (words only; no check or program changed).
 changeover-rule (item 132): before a worker takes orders from a new manager it finishes each piece it holds or hands it back to the old manager with one line saying where it stands, and the old manager checks the main line before giving it to anyone else. A hand-over between managers lists every open order with its Accept line; the manager taking over writes any that is missing before an inspector gets a READY on it. Some manager-page and shared-page words were shortened or merged to stay within the start weight. Also: two skills and the rules reference page still named the old tidy-up figure (missed in 0.3.195); they now say 500,000.
 
 ## 0.3.196
-Affects: every worker in a project whose profile names its own crew list (PINR).
-pinr-manager-pointer (item 132): a worker's report was being asked to go to an old, archived manager chat, because Muster read the whole of that list, history included, and took the highest-numbered manager. Now, when the list has a "Running now" heading, only that table counts. A note in brackets after a name still matches. A list with no such heading is read as before.
+Affects: every worker in a project whose profile names its own crew list (the other project).
+manager-pointer (item 132): a worker's report was being asked to go to an old, archived manager chat, because Muster read the whole of that list, history included, and took the highest-numbered manager. Now, when the list has a "Running now" heading, only that table counts. A note in brackets after a name still matches. A list with no such heading is read as before.
 
 ## 0.3.195
 Affects: every crew chat, in every project.
-tidy-point-500k (item 132): every crew chat now tidies up at 500,000 tokens, managers too, under Muster's profile, PINR's profile and with no profile (the app caps the number at the model's own window). Folders already set up keep their old number until trimmed again.
+tidy-point-500k (item 132): every crew chat now tidies up at 500,000 tokens, managers too, under Muster's profile, the other project's profile and with no profile (the app caps the number at the model's own window). Folders already set up keep their old number until trimmed again.
 
 ## 0.3.194
-Affects: only a project using the PINR profile.
-pinr-tidy-point (item 132): a PINR chat now tidies up at 130,000 tokens instead of 250,000 (160,000 for a manager), so each call re-reads far less. No other PINR setting changes. A folder already set up keeps its old line until it is trimmed or pinned again.
+Affects: only a project using the the other project profile.
+tidy-point (item 132): a the other project chat now tidies up at 130,000 tokens instead of 250,000 (160,000 for a manager), so each call re-reads far less. No other the other project setting changes. A folder already set up keeps its old line until it is trimmed or pinned again.
 
 ## 0.3.193
 Affects: the manager and every worker that writes orders (a fix to 0.3.192).
@@ -35,7 +39,7 @@ Affects: the manager, the inspectors and the builders (one added line on each pa
 prove-from-history (item 132): the pages now say "Prove from history, never wait on the clock": a check is made on saved data or a replay, not by sitting out a timer. A new note (`note-timed-wait`) tells whoever writes an order, once, when its Accept or Do line asks for a timed wait such as a 30-minute sample, with the plain fix. A deploy's one "verify live" and the deploy lock's "wait and rerun" are not flagged.
 
 ## 0.3.191
-Affects: a project that runs more than one crew (nothing changes for a one-crew project; PINR untouched).
+Affects: a project that runs more than one crew (nothing changes for a one-crew project; the other project untouched).
 crew-by-list (item 134): a crew's chats are now known from the crew's own list (`muster/crews/<crew>/CREW.md`, "Running now", by chat name), so a chat the owner starts by hand under any name (made-up example: `Shapes_MyProject`) writes its own crew's records, is refused the main board and other crews' boards, and reports to its crew's manager. The name shape (`Builder A Maps_MyProject`) still works as a second way; a chat in no crew list is main crew. The lists are read live each turn (one folder listing when there are no crews). The start-the-crew skill says the manager lists hand-started chats in the crew's list. Both programs agree (the Rust build and the Python copy).
 
 ## 0.3.190
@@ -43,15 +47,15 @@ Affects: the manager (one added line; nothing changes for a one-crew project).
 several-crews follow-up (item 134): the manager page now says: never order another crew's chats; another crew's need is a NEED with a `crew` key to that crew's manager, or a question to the owner. The report template lists the `crew` key. A few manager-page words were shortened to keep the start weight in budget; no rule changed.
 
 ## 0.3.189
-Affects: a project that runs more than one crew (nothing changes for a one-crew project, Muster's own included until a crew is split off; PINR untouched).
+Affects: a project that runs more than one crew (nothing changes for a one-crew project, Muster's own included until a crew is split off; the other project untouched).
 several-crews (item 134, the owner chose A): a project can have several whole crews, each with its own manager, owner's list, board, crew list and inspector under `muster/crews/<crew>/`. A chat's crew is the word after its role (`Builder A Maps_MyProject`). No manager orders another crew: a cross-crew need is a NEED record with a `crew` key sent to that crew's manager (one chat wakes), or a question to the owner. New house rule `crew-records` (on in Muster by default): a chat writes only its own crew's records, and the shared ones keep one writer, the main manager. A crew's reports and READYs go to its own crew's manager and inspector. Limit: the board-stop, idle and precompact checks stay main-crew only. Both programs agree (the Rust build and the Python copy).
 
 ## 0.3.188
-Affects: every chat on a project with a second computer, once its `muster/computers.txt` exists (nothing changes anywhere else; Muster and PINR are off until that file is added).
+Affects: every chat on a project with a second computer, once its `muster/computers.txt` exists (nothing changes anywhere else; Muster and the other project are off until that file is added).
 changes-every-turn (item 133): at the start of a chat turn the other computer's new `CHANGES.md` lines are shown, once per chat, at most 12 lines (it says how many were left out). Off unless `muster/computers.txt` names two computers, one line each (`name = path to its CHANGES.md`, counted from the project folder); this computer is the line matching its git or login name. Reads only; a missing or unreadable log prints nothing and never stops a turn. The two-computer section of the CLAUDE.md template says so.
 
 ## 0.3.187
-Affects: a manager's main folder when the owner runs the new command (nothing changes by itself; PINR untouched unless run there).
+Affects: a manager's main folder when the owner runs the new command (nothing changes by itself; the other project untouched unless run there).
 start-weight-lower part 2 (item 132, the owner chose B): `scripts/crew-plan.py trim-main` leaves the unused tool servers (browser, phone simulator, blockchain and similar) out of a manager's main folder, keeping the manager's session, sidebar, task-list and pull-request tools; `--undo` removes exactly what it added (and says so when there is nothing to undo). The owner's own chats in that folder lose those tools too.
 
 ## 0.3.186
@@ -63,23 +67,23 @@ Affects: every chat that loads Muster (pages only).
 Two rules the start-weight-lower trim had dropped are back in few words: a helper never replaces the Inspector chat (shared page), and a vision gap is never closed by a PASS alone (manager page). Still inside the size budget.
 
 ## 0.3.184
-Affects: every chat that loads Muster (PINR: the refusals are the same, only their wording lists every fault at once; no rule loosened).
+Affects: every chat that loads Muster (the other project: the refusals are the same, only their wording lists every fault at once; no rule loosened).
 redo-loop-less (item 132): a refused record, report or order now names every fault it found in one answer (wrong version, id, long note, unknown key, missing READY parts together), so a message is rewritten once, not once per fault. A READY's missing test count shows the line to write ("How: 12/12 passed"); a too-long note says to shorten it or put the detail in a notes file; the wrap-up refusal names the corrected call (recap only). Both check programs, tests added.
 
 ## 0.3.183
-Affects: every chat that loads Muster (PINR chats too: the plugin's pages and descriptions are shared; PINR's profile is untouched).
+Affects: every chat that loads Muster (the other project chats too: the plugin's pages and descriptions are shared; the other project's profile is untouched).
 start-weight-lower (item 132): what Muster itself adds to a chat's start is about a third lighter: the manager's page and a worker's page say each rule once in fewer words (the message keys live in muster/REPORT.md), the skills' and agents' descriptions are shorter, and the text printed after a compaction is a third shorter. scripts/start-weight.py checks the budget in CI.
 
 ## 0.3.182
-Affects: every crew that runs Muster's own profile (PINR: unchanged, the two new rules are off there).
+Affects: every crew that runs Muster's own profile (the other project: unchanged, the two new rules are off there).
 one-message-once (item 132): each piece of news reaches each chat once. A builder's or designer's READY sent to the manager's chat is refused with the way to the inspector, who copies the manager with its verdict; a PASS or FAIL sent by anyone but an inspector or the manager (a relay) is refused. A READY card no longer needs a message to the manager. House rules ready-to-inspector and verdict-from-inspector, both copies, listed on docs/checks.md.
 
 ## 0.3.181
-Affects: every project that runs Muster's checks (PINR included: its manager's ANSWER about a thing the founder asked to be told now passes once).
+Affects: every project that runs Muster's checks (the other project included: its manager's ANSWER about a thing the founder asked to be told now passes once).
 told-when-asked (item 128): when the owner types "tell me when X" (or "let me know when", "ping me when"), the manager's later reply titled ANSWER about X passes the no-news and manager-says checks once, on any turn. A request with no key word, an ANSWER about something else, an untitled reply and a second reply for the same request stay refused.
 
 ## 0.3.180
-Affects: every crew that runs Muster's own profile (PINR: unchanged, its profile keeps 250 000).
+Affects: every crew that runs Muster's own profile (the other project: unchanged, its profile keeps 250 000).
 compact-line-lower (item 132): a crew chat compacts in place at 130 000 tokens for a worker and 160 000 for a manager (was 250 000), so it stops re-reading a quarter-million tokens of its own history on every step. Changed in crew-plan's built-in default, Muster's profile, the worker and manager pages, the templates and skills, and the before-compact note in both copies (it names the number for the chat's role). The line reaches an existing crew folder with: python3 scripts/crew-plan.py pin-compact "<Role>_<project>" <folder> --profile profiles/muster.json
 
 ## 0.3.179
@@ -87,7 +91,7 @@ Affects: every crew (wording only).
 shared-line-guard (item 128): the approved guard, never use "what they meant" to do something they did not ask for, is back word for word wherever the owner's-words line appears (workers' shared line, templates, Cursor core rule, Muster Lite). The page word cap rose from 1400 to 1420 to make room.
 
 ## 0.3.178
-Affects: everyone who sees the look (PINR included).
+Affects: everyone who sees the look (the other project included).
 look-fast-load (item 131): the look no longer waits on reads when a chat opens or a card is drawn. Opening the chat waits on nothing (the glass background, the old-plugin copy, the /look command and the app font load beside it). The first card draws after one batch of saved values only (the group's id, then its look beside the saved picks); it no longer waits on the chat's history, a git process or a file. A saved answer is drawn at once and checked against the chat after the draw; a rewound answer goes back to unpicked and the card redraws. With 20 ms reads the first card drew in about 70-200 ms instead of 220-650 ms on a loaded machine, and chat open went from about 140 ms to under 3 ms. Nothing changes in how a card looks, except that the chips may draw in the fallback font for a moment until the app font is in.
 
 ## 0.3.176
@@ -95,27 +99,27 @@ Affects: every crew (wording only).
 right-hand-wording-rest (item 128): the README, setup page, Cursor rules, CREW.md, PROTOCOL.md and COMPUTER2-START.md templates, setup command, the workers' shared line and Muster Lite (pages and downloads) say the manager is the owner's right hand and give the approved wording on the owner's words; the Cursor manager rule and CREW.md carry the For: line wording. No check changes.
 
 ## 0.3.175
-Affects: every project that runs Muster's checks (PINR included; a reply with choices in list lines now gets a note, never a refusal).
+Affects: every project that runs Muster's checks (the other project included; a reply with choices in list lines now gets a note, never a refusal).
 choice-bullet-note (item 128): the note-letters note also fires when choice letters are written inside list lines (- ***A.*** ...), and says to start each choice line with the letter, no bullet, one blank line between. Bare letter lines get no note. Both copies.
 
 ## 0.3.174
-Affects: everyone who sees a question card (PINR's manager included).
+Affects: everyone who sees a question card (the other project's manager included).
 choice-bullet-lines (item 128): a lettered choice written as a list line ("- ***A.*** ...", "* ", "+ ", a bullet dot, "1. ", "2) ", or an indent) is drawn in the choice design exactly like a bare letter line; the list mark is dropped and a click fills the box with the same words without it. News bullets before the choices stay plain. A bare letter line is unchanged.
 
 ## 0.3.173
-Affects: every project that runs Muster's checks (PINR included; its behaviour is unchanged).
+Affects: every project that runs Muster's checks (the other project included; its behaviour is unchanged).
 right-hand-rules-apart (part 4 of the right-hand page, item 128): every check is listed on one page, docs/checks.md, as a safety stop (on for every project, no switch) or a house rule (its own switch per project, "house_rules" in the project's profile). A house rule switched off never reaches that project (no refusal, no note); a new house rule starts off for every project but Muster; a refusal names its group and the rule. A profile with no house_rules key answers exactly as before.
 
 ## 0.3.172
-Affects: PINR's manager (the recorder stand-in).
-pinr-recorder-for-line: PINR's recorder stand-in takes a required --for line, writes it as "For: ..." in the log entry and shows it back to read to the founder; a decision with no For: line is refused with a plain message saying what to add. Old log entries are untouched. Nothing else in PINR's settings changes. Install step (Manager_PINR): python3 scripts/install-checks.py --profile pinr
+Affects: the other project's manager (the recorder stand-in).
+recorder-for-line: the other project's recorder stand-in takes a required --for line, writes it as "For: ..." in the log entry and shows it back to read to the founder; a decision with no For: line is refused with a plain message saying what to add. Old log entries are untouched. Nothing else in the other project's settings changes. Install step (Manager_Orchard): python3 scripts/install-checks.py --profile <name>
 
 ## 0.3.171
 Affects: the manager, the inspectors and every new project (the vision page).
 right-hand-vision (parts 6 and 7 of the right-hand page, item 128): setup makes an empty muster/VISION.md (its words are the owner's); the order skill adds a Serves: line and the inspector reads the real result against it; the Inspector and Design Inspector judge the real, running thing and hold it against the vision page; the manager does a weekly vision look and orders plain faults fixed at once. The check that holds an order in a turn the owner's question started lets through an order that cites a decision number in the log or a Serves: line with a vision page; Python and program alike.
 
 ## 0.3.170
-Affects: the manager (every project, PINR included) and every chat that loads the project rules.
+Affects: the manager (every project, the other project included) and every chat that loads the project rules.
 right-hand-wording (parts 1, 5 and 8a of the right-hand page, item 128): the manager is the owner's right hand (answers, gives its view, sorts a question apart, says when an instruction will not get them what they want); what the owner says is followed by meaning, and a clash with an earlier decision is asked at once naming both; the owner's list and rules pages carry what each thing is for; every decision carries a For: line (decide.py takes --for, writes and reads it back; the decision-log skill and log template say so); every question carries the crew's view. The item 76 quote is unchanged.
 
 ## 0.3.169
@@ -123,16 +127,16 @@ Affects: the manager and every worker.
 right-hand-ask-first (part 3 and 8b of the right-hand page, item 128, D-043): ask-first (D-042) is narrowed to what is theirs to decide: a choice that changes what the owner or a visitor sees or gets, what counts as done or what is in the job, costs money or cannot be undone, goes against an earlier decision, or is a real fork in their vision. How to build it is the crew's: one line in the report on what was chosen and why, which the inspector checks. The manager's 'Decide alone' and 'Approach choices' lines, the template section 5, every worker page, the manager-details skill and the Cursor builder rule say so. No coded check enforced the old reach, so none changed.
 
 ## 0.3.168
-Affects: the manager (every project, PINR included).
+Affects: the manager (every project, the other project included).
 right-hand-answer-view (part 2 of the right-hand page, item 128): a manager reply titled ANSWER on a turn the owner started with a question, or VIEW on any turn, is let through at any length; the wording checks (card shape, a second news line, letter style, bare paths and saved-version codes, title above choices) become notes told once instead of refusals; the hard stops stay; 'cannot' with lettered choices is allowed, without choices still refused. The manager page and the rules text say so; Python and program alike.
 
 ## 0.3.167
-Affects: the manager (every project, PINR included).
-pinr-rust-difference-2: item 114 now also recognises a short plain question of a plain question of any length with a '?' (not inside a web address), not only one line or a lettered card, so it is not put to him twice. Python and program both, with tests.
+Affects: the manager (every project, the other project included).
+rust-difference-2: item 114 now also recognises a short plain question of a plain question of any length with a '?' (not inside a web address), not only one line or a lettered card, so it is not put to him twice. Python and program both, with tests.
 
 ## 0.3.166
-Affects: the manager (every project, PINR included).
-pinr-rust-difference: (1) the item 103 rule now refuses only telling the owner to type in another chat or window; 'is waiting for you' is allowed everywhere. (2) item 114 now stops any question he has not answered being put to him again in any form (lettered, one line, long card) until he types something; one-line questions stay allowed the first time. Python and program both; parity runs also under the PINR profile
+Affects: the manager (every project, the other project included).
+rust-difference: (1) the item 103 rule now refuses only telling the owner to type in another chat or window; 'is waiting for you' is allowed everywhere. (2) item 114 now stops any question he has not answered being put to him again in any form (lettered, one line, long card) until he types something; one-line questions stay allowed the first time. Python and program both; parity runs also under the the other project profile
 
 ## 0.3.165
 Affects: the owner's chat (the look).
@@ -147,8 +151,8 @@ Affects: the owner's chat (the look).
 highlight-square-back: the picked choice's highlight is the square row fill again (the rounded pieces drew over its words); the yellow-to-purple side line on every card stays; nothing else changes
 
 ## 0.3.162
-Affects: the manager and every worker in a project with Muster installed live (as PINR).
-rust-first-6-installed: a project with Muster installed live (as PINR) now runs the ready-built program first for each check, told its project and given the live profile, and falls back to Python when the program will not run. The installer writes the new small shell stand-ins. Plain-copy installs stay on Python. Same answers, nothing removed
+Affects: the manager and every worker in a project with Muster installed live (as the other project).
+rust-first-6-installed: a project with Muster installed live (as the other project) now runs the ready-built program first for each check, told its project and given the live profile, and falls back to Python when the program will not run. The installer writes the new small shell stand-ins. Plain-copy installs stay on Python. Same answers, nothing removed
 
 ## 0.3.161
 Affects: the owner's chat (the look).
@@ -188,7 +192,7 @@ background-loads-light: the glass background is built once per chat and kept, so
 
 ## 0.3.152
 Affects: the manager and every worker.
-manager-known-by-title: a chat whose file opens with a compaction summary is now known by its own title (a title naming a crew chat, such as Manager_PINR) in the rules check, talk check, board stop, worker queue, renewal and pre-compact hooks, Python and Rust, so the ?? play-back and the refusal of ask and buttons in the wrap-up call reach it; a worker's first message that names its manager still does not make it a manager (a worker title decides)
+manager-known-by-title: a chat whose file opens with a compaction summary is now known by its own title (a title naming a crew chat, such as Manager_Orchard) in the rules check, talk check, board stop, worker queue, renewal and pre-compact hooks, Python and Rust, so the ?? play-back and the refusal of ask and buttons in the wrap-up call reach it; a worker's first message that names its manager still does not make it a manager (a worker title decides)
 
 ## 0.3.151
 Affects: the owner's chat (the look).
@@ -352,7 +356,7 @@ Choice chips: whole perfect circles, centred letter, purple hover fill (item 118
 
 ## 0.3.109
 Affects: see .claude-plugin/releases/0.3.109.json.
-Guard reads a project's own profile guard too, so PINR's protected folders block (item 117)
+Guard reads a project's own profile guard too, so the other project's protected folders block (item 117)
 
 ## 0.3.108
 Affects: see .claude-plugin/releases/0.3.108.json.
@@ -400,7 +404,7 @@ Item 115: a question from the owner gets an answer; orders from his question are
 
 ## 0.3.97
 Affects: see .claude-plugin/releases/0.3.97.json.
-PINR rule 21: decide-pinr.py says the founder, never he/him/his
+the other project rule 21: the private recorder says the founder, never he/him/his
 
 ## 0.3.96
 Affects: see .claude-plugin/releases/0.3.96.json.
@@ -484,7 +488,7 @@ Pictures first only for looks (item 88): the check reads only the sentences that
 
 ## 0.3.76
 Affects: Manager, Builder.
-Live checks: install-checks --live runs the checks and PINR's recorder from the Muster folder; ship moves the main folder to the new main
+Live checks: install-checks --live runs the checks and the other project's recorder from the Muster folder; ship moves the main folder to the new main
 
 ## 0.3.75
 Affects: Manager, Builder.
@@ -504,7 +508,7 @@ No repeat after a stop: every Stop-check block says the reply already reached th
 
 ## 0.3.71
 Affects: Manager, Builder.
-PINR's decide.py: his typed letter and a handover line are recorded; install-checks --profile pinr installs it
+the other project's decide.py: his typed letter and a handover line are recorded; install-checks --profile <name> installs it
 
 ## 0.3.70
 Affects: Manager.
@@ -516,7 +520,7 @@ No locking card: questions to the owner are lettered lines with bold-italic lett
 
 ## 0.3.68
 Affects: Manager.
-Manager name: the rules check sees a PINR manager whose start note reads 'Job: You are Manager_PINR_N' (Python and Rust copies, programs rebuilt)
+Manager name: the rules check sees a the other project manager whose start note reads 'Job: You are Manager_Orchard_N' (Python and Rust copies, programs rebuilt)
 
 ## 0.3.67
 Affects: manager.
@@ -544,7 +548,7 @@ Queue check --list: say what to give when --worker is missing, with a self-test
 
 ## 0.3.61
 Affects: Builder, Designer, Inspector.
-Worker queue check reads PINR's line-style board and is installed there by install-checks.py
+Worker queue check reads the other project's line-style board and is installed there by install-checks.py
 
 ## 0.3.60
 Affects: Builder, Designer, Inspector.
@@ -600,11 +604,11 @@ manager test: a chat is the manager only by its own name (Job, You are, I am), s
 
 ## 0.3.47
 Affects: Manager, Builder, Designer, Inspector.
-PINR guard: a worker's shell write into PINR's manager-only files is denied, as for Muster's files
+the other project guard: a worker's shell write into the other project's manager-only files is denied, as for Muster's files
 
 ## 0.3.46
 Affects: Manager, Builder, Designer, Inspector.
-PINR check gaps: social-only messages refused; the profile carries PINR's manager-only paths
+the other project check gaps: social-only messages refused; the profile carries the other project's manager-only paths
 
 ## 0.3.45
 Affects: Manager, Builder, Designer, Inspector.
@@ -612,11 +616,11 @@ message checks: a refused or pending send keeps its ID; a manager's direct answe
 
 ## 0.3.44
 Affects: Manager, Builder, Designer, Inspector.
-PINR install fixes: board path from the folder holding .muster-checks; the plugin's hooks stand down where a project has its own copy
+the other project install fixes: board path from the folder holding .muster-checks; the plugin's hooks stand down where a project has its own copy
 
 ## 0.3.43
 Affects: Manager, Builder, Designer, Inspector.
-project profile for the coded checks (PINR): chat names, report shape, decide.py, board path, no second talk check
+project profile for the coded checks (the other project): chat names, report shape, decide.py, board path, no second talk check
 
 ## 0.3.42
 Affects: Manager, Builder.
@@ -684,7 +688,7 @@ Four usage savers (D-023): no "noted" replies and the inspector's copies go to t
 
 ## 0.3.26
 Affects: Manager, Builder, Designer, Inspector.
-A paused chat clears when it resumes (D-020): a worker closes its own "Paused: yes" entries as its first act after the owner types in it, and the board digest and Stop hook count a chat paused only while its last board entry says so; a worker that cannot write the main board leaves a .muster-paused file the hook reads. The owner (via PINR): "im tired of this happening. i dont know why its happening but get with muster manager an fix the hole".
+A paused chat clears when it resumes (D-020): a worker closes its own "Paused: yes" entries as its first act after the owner types in it, and the board digest and Stop hook count a chat paused only while its last board entry says so; a worker that cannot write the main board leaves a .muster-paused file the hook reads. The owner (via the other project): "im tired of this happening. i dont know why its happening but get with muster manager an fix the hole".
 
 ## 0.3.25
 Affects: Manager.

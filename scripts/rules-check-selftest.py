@@ -162,10 +162,10 @@ cases = [
     ("item 120: a crew chat whose first transcript line holds only tool results is still known as crew (stopped from the crew list)", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/home/x/p/muster/CREW.md", "new_string": "x"}, transcript_path=tool_first_b), True),
     ("item 120: ...and its own first message is what gets kept beside the transcript", "" if open(tool_first_b + ".muster-first").read().startswith("You are Builder A_Muster_002") else "BAD", False),
     ("item 120: the owner's own chat with such a first line is still not crew", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/home/x/p/muster/CREW.md", "new_string": "x"}, transcript_path=tool_first_o), False),
-    ("item box-check-pinr: with no kept first message, the summary still says this chat is a builder, so it is stopped from the crew list", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/home/x/p/muster/CREW.md", "new_string": "x"}, transcript_path=sum_b), True),
-    ("item box-check-pinr: ...and a manager named only in the summary may edit the crew list", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/home/x/p/muster/CREW.md", "new_string": "x"}, transcript_path=sum_m), False),
-    ("item box-check-pinr: ...and a summary that merely mentions a crew name does not make the owner's chat crew", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/home/x/p/muster/CREW.md", "new_string": "x"}, transcript_path=sum_o), False),
-    ("item box-check-pinr: a summary-only builder's wrap-up question is refused (item 119)", run("PreToolUse", tool_name="mcp__ccd_turn__wrap_up", tool_input={"recap": "done", "ask": "Ship it?"}, transcript_path=sum_b), True),
+    ("item box-check-two: with no kept first message, the summary still says this chat is a builder, so it is stopped from the crew list", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/home/x/p/muster/CREW.md", "new_string": "x"}, transcript_path=sum_b), True),
+    ("item box-check-two: ...and a manager named only in the summary may edit the crew list", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/home/x/p/muster/CREW.md", "new_string": "x"}, transcript_path=sum_m), False),
+    ("item box-check-two: ...and a summary that merely mentions a crew name does not make the owner's chat crew", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/home/x/p/muster/CREW.md", "new_string": "x"}, transcript_path=sum_o), False),
+    ("item box-check-two: a summary-only builder's wrap-up question is refused (item 119)", run("PreToolUse", tool_name="mcp__ccd_turn__wrap_up", tool_input={"recap": "done", "ask": "Ship it?"}, transcript_path=sum_b), True),
     ("D-039: a builder is still stopped from the crew list after a compaction", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/home/x/p/muster/CREW.md", "new_string": "x"}, transcript_path=compacted_b), True),
     ("item 114: a question already put to him is not asked again", run("Stop", last_assistant_message=Q, transcript_path=tr(mgr_first, [asst(Q), usr("<cross-session-message from=x>PASS</cross-session-message>")])), True),
     ("item 114: the same question after he typed something is allowed", run("Stop", last_assistant_message=Q, transcript_path=tr(mgr_first, [asst(Q), usr("hello"), usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
@@ -184,7 +184,7 @@ cases = [
     ("item 114: a six-line question after the same one-liner is not asked again", run("Stop", last_assistant_message=QM6, transcript_path=tr(mgr_first, [asst(QL), usr("<cross-session-message from=x>PASS</cross-session-message>")])), True),
     ("item 114: a '?' inside a web address is not a question", run("Stop", last_assistant_message=QU, transcript_path=tr(mgr_first, [asst(QU), usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
     ("item 114: a one-line question the Stop hook bounced is not counted as asked", run("Stop", last_assistant_message=QL, transcript_path=tr(mgr_first, [asst(QL), usr("Stop hook feedback: fix it"), asst(QL)])), False),
-    ("item 103: 'is waiting for you' in a Working line is allowed", run("Stop", last_assistant_message="Working: Look Cards on the badge fix, and Engine on sources piece 1. The Evidence Web names question is waiting for you.", transcript_path=tr(mgr_first, [usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
+    ("item 103: 'is waiting for you' in a Working line is allowed", run("Stop", last_assistant_message="Working: Cellar Cards on the badge fix, and Press on cider piece 1. The Seed Map names question is waiting for you.", transcript_path=tr(mgr_first, [usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
     ("item 114: news riding along with a question is refused", run("Stop", last_assistant_message="The menu fix has PASS and is shipped.\n\n" + Q, transcript_path=tr(mgr_first, [usr("<cross-session-message from=x>PASS</cross-session-message>")])), True),
     ("item 114: the question alone is allowed", run("Stop", last_assistant_message=Q, transcript_path=tr(mgr_first, [usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
     ("a reply of 'noted' is refused", send("noted", b), True),
@@ -234,10 +234,10 @@ cases = [
     ("item 97: a lettered question that mentions the ship passes", run("Stop", last_assistant_message="**ASK \u00b7 q**\nShip 0.3.80 now?\n\n***A.*** yes, ship it (my pick)\n\n***B.*** hold it", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-3]</cross-session-message>")])), False),
     ("item 103: 'is waiting for you: type in <name>' is not refused by the 103 rule (it names no chat or window to type in)", run("Stop", last_assistant_message="Builder A is waiting for you: type in Builder A_Muster_002 (shipped work needs your yes).", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">x</cross-session-message>")])), False),
     ("item 97: an empty reply after a worker's message is not asked for text", run("Stop", last_assistant_message="", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-4]</cross-session-message>")])), False),
-    ("item 123: the one working status line passes after a worker's message", run("Stop", last_assistant_message="Working: Engine on rug-archive-seed, Site on launch-signs-show", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-5]</cross-session-message>")])), False),
+    ("item 123: the one working status line passes after a worker's message", run("Stop", last_assistant_message="Working: Press on tree-list-seed, Site on picking-days-show", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-5]</cross-session-message>")])), False),
     ("item 123: a status line that names progress still passes as the status form", run("Stop", last_assistant_message="Working: Builder A on ship-mod-version (progress: CI)", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-6]</cross-session-message>")])), False),
-    ("item 123: two lines are not the status line", run("Stop", last_assistant_message="Working: Engine on rug-archive-seed\nBuilder passed it, PASS.", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-7]</cross-session-message>")])), True),
-    ("item 123: a line that does not start with Working: and brings news is still refused", run("Stop", last_assistant_message="Engine is working on rug-archive-seed and it shipped.", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-8]</cross-session-message>")])), True),
+    ("item 123: two lines are not the status line", run("Stop", last_assistant_message="Working: Press on tree-list-seed\nBuilder passed it, PASS.", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-7]</cross-session-message>")])), True),
+    ("item 123: a line that does not start with Working: and brings news is still refused", run("Stop", last_assistant_message="Press is working on tree-list-seed and it shipped.", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-8]</cross-session-message>")])), True),
     ("item 123: 'Working:' with no job named is refused", run("Stop", last_assistant_message="Working: shipped all of it, PASS", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-9]</cross-session-message>")])), True),
     ("item 97: his own question may be answered with the news he asked for", run("Stop", last_assistant_message="It is shipped: 0.3.80 is live.", transcript_path=tr("You are Manager_Muster_002", [said("is it shipped yet?")])), False),
     ("item 97: the same report to the same chat unchanged is refused", run("PreToolUse", tool_name="SendMessage", tool_input={"to": "Inspector_Muster_002", "message": good.replace("x-1", "x-2")}, transcript_path=tr("You are Builder A_Muster_002, agents/builder.md", [use("SendMessage", "s1", to="Inspector_Muster_002", message=good), res("s1")])), True),
@@ -406,11 +406,11 @@ cases.append(("GOAL: with no goal set every order goes through", order("weekly-g
 goal("set", "--words", "finish muster", "--done", "the crew is live", "--list", "lean-rebuild,weekly-goal", "--parked", "site looks")
 cases += [
     ("GOAL: an order on the set list goes through", order("weekly-goal"), False),
-    ("GOAL: an order off the set list waits, and the reminder names his goal", "" if "finish muster" not in order("pinr-profile") else order("pinr-profile"), True),
+    ("GOAL: an order off the set list waits, and the reminder names his goal", "" if "finish muster" not in order("orchard-profile") else order("orchard-profile"), True),
 ]
-goal("set", "--words", "ship the profile", "--done", "pinr is checked", "--list", "pinr-profile")
+goal("set", "--words", "ship the profile", "--done", "orchard is checked", "--list", "orchard-profile")
 cases += [
-    ("GOAL: after he changes the goal the new list rules", order("pinr-profile"), False),
+    ("GOAL: after he changes the goal the new list rules", order("orchard-profile"), False),
     ("GOAL: ...and the old job now waits", order("weekly-goal"), True),
 ]
 goal("clear")
@@ -545,7 +545,7 @@ cases += [
     ("FOUNDER: a refusal is blocked even after one bounce already (no once-per-turn pass)", run("Stop", last_assistant_message="I can't do that from here, it would break the board.", transcript_path=tr(MG, [said("archive the old chats now"), said("Stop hook feedback:\nx")])), True),
     ("FOUNDER: ...even when the stop hook is already active", run("Stop", last_assistant_message="I cannot do that.", stop_hook_active=True, transcript_path=tr(MG, [said("archive the old chats now")])), True),
     ("FOUNDER: one short question is the way through", run("Stop", last_assistant_message="**ASK \u00b7 q**\nI can't tell which chats: do you mean all of them?\n\n***A.*** yes (my pick)\n\n***B.*** no", transcript_path=tr(MG, [said("archive the old chats now")])), False),
-    ("FOUNDER: reinterpreting his order is blocked", run("Stop", last_assistant_message="I took that to mean the PINR chats, so I archived those.", transcript_path=tr(MG, [said("archive the old chats now")])), True),
+    ("FOUNDER: reinterpreting his order is blocked", run("Stop", last_assistant_message="I took that to mean the Orchard chats, so I archived those.", transcript_path=tr(MG, [said("archive the old chats now")])), True),
     ("FOUNDER: a worker's refusal in its own chat is not the manager's rule", run("Stop", last_assistant_message="**WORKING \u00b7 x**\n- I can't ship it\n- b", transcript_path=b), False),
     ("FOUNDER: a refusal sentence after an app event (not his order) is not this check", run("Stop", last_assistant_message="The crew is idle. I can't start a chat for the inspector.", transcript_path=tr(MG, [said("<task-notification>x")])), False),
 ]
@@ -553,8 +553,8 @@ cases += [
 def starts(title):
     return run("PreToolUse", tool_name="mcp__ccd_session__start_session", tool_input={"title": title, "prompt": "x"}, transcript_path=m)
 cases += [
-    ("TITLE: a title with a Start prefix is refused", starts("Start Engine_PINR_006"), True),
-    ("TITLE: the worker's full name goes through", starts("Engine_PINR_006"), False),
+    ("TITLE: a title with a Start prefix is refused", starts("Start Press_Orchard_006"), True),
+    ("TITLE: the worker's full name goes through", starts("Press_Orchard_006"), False),
     ("TITLE: an ordinary session title goes through", starts("Fix the login bug"), False),
 ]
 # group check (item 79): a started chat must be filed into the group and read back
@@ -605,10 +605,10 @@ cases += [
     ("play-back: a worker chat is not held to it", run("PreToolUse", tool_name="Edit", tool_input={"file_path": "/p/a.md", "old_string": "a", "new_string": "b"}, transcript_path=tr("You are Builder A_Muster_002", [said("do it??")])), False),
 ]
 
-# manager-known-by-title: a chat whose file opens with a compaction summary is known by its own title (profile pinr)
-PINR = dict(RUN_ENV, MUSTER_PROFILE=os.path.join(HERE, "..", "profiles", "pinr.json"))
+# manager-known-by-title: a chat whose file opens with a compaction summary is known by its own title (profile orchard)
+Orchard = dict(RUN_ENV, MUSTER_PROFILE=os.path.join(HERE, "..", "profiles", "orchard.json"))
 def runp(ev, **kw):
-    r = subprocess.run([BIN, "rules"] if BIN else [sys.executable, HOOK], input=json.dumps(dict(dict(hook_event_name=ev, cwd=T), **kw)), capture_output=True, text=True, env=PINR)
+    r = subprocess.run([BIN, "rules"] if BIN else [sys.executable, HOOK], input=json.dumps(dict(dict(hook_event_name=ev, cwd=T), **kw)), capture_output=True, text=True, env=Orchard)
     return r.stdout.strip()
 def titled(title, first, *more):
     p = os.path.join(T, "ti%d.jsonl" % next(_tn))
@@ -622,10 +622,10 @@ def titled(title, first, *more):
     return p
 WRAP = dict(tool_name="mcp__ccd_turn__wrap_up", tool_input={"ask": "Which?", "actions": [{"label": "A"}]})
 cases += [
-    ("title: a summary-first chat titled Manager_PINR gets play-back on ??", "play back" in runp("UserPromptSubmit", prompt="do it??", transcript_path=titled("Manager_PINR", "carry on", "do it??")), True),
-    ("title: ...and its wrap-up call with ask and actions is refused", runp("PreToolUse", transcript_path=titled("Manager_PINR", "carry on"), **WRAP), True),
-    ("title: a worker titled Builder A_PINR whose first message names its manager is not a manager (no play-back)", runp("UserPromptSubmit", prompt="do it??", transcript_path=titled("Builder A_PINR", "You are Builder A_PINR. Manager_PINR gives the orders.", "do it??")), False),
-    ("title: a worker whose first message only mentions Manager_PINR is decided by its title (no play-back)", runp("UserPromptSubmit", prompt="do it??", transcript_path=titled("Builder A_PINR", "report to Manager_PINR_001", "do it??")), False),
+    ("title: a summary-first chat titled Manager_Orchard gets play-back on ??", "play back" in runp("UserPromptSubmit", prompt="do it??", transcript_path=titled("Manager_Orchard", "carry on", "do it??")), True),
+    ("title: ...and its wrap-up call with ask and actions is refused", runp("PreToolUse", transcript_path=titled("Manager_Orchard", "carry on"), **WRAP), True),
+    ("title: a worker titled Builder A_Orchard whose first message names its manager is not a manager (no play-back)", runp("UserPromptSubmit", prompt="do it??", transcript_path=titled("Builder A_Orchard", "You are Builder A_Orchard. Manager_Orchard gives the orders.", "do it??")), False),
+    ("title: a worker whose first message only mentions Manager_Orchard is decided by its title (no play-back)", runp("UserPromptSubmit", prompt="do it??", transcript_path=titled("Builder A_Orchard", "report to Manager_Orchard_001", "do it??")), False),
     ("title: a chat with no crew title and no crew name stays silent", runp("UserPromptSubmit", prompt="do it??", transcript_path=titled("my own chat", "hello", "do it??")), False),
     ("title: no title record at all stays silent", runp("UserPromptSubmit", prompt="do it??", transcript_path=titled(None, "carry on", "do it??")), False),
 ]
@@ -652,9 +652,9 @@ _once = [
     ("one-message-once: a builder's NEED to the manager goes through", _route(BLD, "NEED", "Manager_Muster_002"), False),
     ("one-message-once: a chat whose name is not known is let through", _route("hello there", "PASS", "Manager_Muster_002"), False),
     ("one-message-once: the refusal says where the news goes", "inspector sends the manager its copy" in run("PreToolUse", tool_name="SendMessage", tool_input={"to": "Manager_Muster_002", "message": _rec("READY", "Manager_Muster_002")}, transcript_path=tr(BLD)), True),
-    ("one-message-once: PINR is not touched (a builder's READY to the manager still goes)", _route("You are Builder A_PINR_002, agents/builder.md", "READY", "Manager_PINR_002", runp), False),
-    ("one-message-once: PINR is not touched (a builder's PASS still goes)", _route("You are Builder A_PINR_002, agents/builder.md", "PASS", "Manager_PINR_002", runp), False),
-    ("one-message-once: PINR still needs a READY card's message to the manager", runp("Stop", last_assistant_message="**READY · x**\n- a\n- b", transcript_path=tr("You are Builder A_PINR_002, agents/builder.md")), True),
+    ("one-message-once: Orchard is not touched (a builder's READY to the manager still goes)", _route("You are Builder A_Orchard_002, agents/builder.md", "READY", "Manager_Orchard_002", runp), False),
+    ("one-message-once: Orchard is not touched (a builder's PASS still goes)", _route("You are Builder A_Orchard_002, agents/builder.md", "PASS", "Manager_Orchard_002", runp), False),
+    ("one-message-once: Orchard still needs a READY card's message to the manager", runp("Stop", last_assistant_message="**READY · x**\n- a\n- b", transcript_path=tr("You are Builder A_Orchard_002, agents/builder.md")), True),
 ]
 # several crews in one project (item 134): a crew's records, its own manager and inspector; nothing changes for a one-crew name
 EVB, EVI = "You are Builder A Evidence_Muster_001, agents/builder.md", "You are Inspector Evidence_Muster_001, agents/inspector.md"
@@ -790,7 +790,7 @@ def _is_refusal(o):
 # calls under a project's own profile: the guard (item 117, protected folders) and a project's manager-only files
 _gprot = os.path.join(T, "protd"); os.makedirs(_gprot)
 for _pdict, _tool, _inp in (({"name": "G", "guard": {"protected_folders": [_gprot]}}, "Write", {"file_path": os.path.join(_gprot, "a.txt"), "content": "key = " + "AKIA" + "ABCDEFGHIJKLMNOP"}),
-                            ({"name": "Prot", "protected": ["/Founder/LIST\\.md$"]}, "Bash", {"command": "echo x > /p/Founder/LIST.md"})):
+                            ({"name": "Prot", "protected": ["/Owner/LIST\\.md$"]}, "Bash", {"command": "echo x > /p/Owner/LIST.md"})):
     _pp = os.path.join(T, "own_%d.json" % next(_tn)); json.dump(_pdict, open(_pp, "w"))
     subprocess.run([BIN, "rules"] if BIN else [sys.executable, HOOK], input=json.dumps(dict(hook_event_name="PreToolUse", cwd=T, tool_name=_tool, tool_input=_inp, transcript_path=b)), capture_output=True, text=True, env=dict(RUN_ENV, MUSTER_PROFILE=_pp))
 _seen = {}
@@ -872,7 +872,7 @@ cases += [
 # right-hand choice-bullet-note: a letter written inside a list line is noted; bare letter lines are not
 BULLETED = "**ASK \u00b7 q**\nWhich first?\n\n- ***A.*** ship the fix *(my pick)* because it is small\n- ***B.*** wait"
 BARELETTERS = "**ASK \u00b7 q**\nWhich first?\n\n***A.*** ship the fix *(my pick)* because it is small\n\n***B.*** wait"
-_rcases.append(("choice-bullet-note: Manager_PINR's reply shape (letters in list lines) gets the note", "" if "no bullet" in _note_after(RUN_ENV, MG, [said("hi")], BULLETED) else "BAD", False))
+_rcases.append(("choice-bullet-note: Manager_Orchard's reply shape (letters in list lines) gets the note", "" if "no bullet" in _note_after(RUN_ENV, MG, [said("hi")], BULLETED) else "BAD", False))
 _rcases.append(("choice-bullet-note: star bullets and plain letters in a list get it too", "" if "no bullet" in _note_after(RUN_ENV, MG, [said("hi")], "Which?\n\n* **A.** red\n* **B.** blue") else "BAD", False))
 _rcases.append(("choice-bullet-note: bare bold-italic letter lines get no note", "" if "no bullet" not in _note_after(RUN_ENV, MG, [said("hi")], BARELETTERS) else "BAD", False))
 _rcases.append(("choice-bullet-note: one bulleted line alone (not a choice) gets none", "" if _note_after(RUN_ENV, MG, [said("hi")], "Done.\n\n- A. one thing") == "" or "no bullet" not in _note_after(RUN_ENV, MG, [said("hi")], "Done.\n\n- A. one thing") else "BAD", False))

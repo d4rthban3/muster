@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn-start news from the other computer (owner's list item 133, PINR rule 22).
+"""Turn-start news from the other computer (owner's list item 133, a project's own rule).
 
 Run as a UserPromptSubmit hook. On a project that names a second computer, prints the other computer's new
 CHANGES.md lines the first time each chat sees them, so no chat starts a turn without them (CLAUDE.md section 9c:

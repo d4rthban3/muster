@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The difference run for right-hand part 4 (safety stops and house rules kept apart): a project (PINR) must get the same answers before and after.
+"""The difference run for right-hand part 4 (safety stops and house rules kept apart): a project must get the same answers before and after.
 Replays every call the rules-check self-test makes (it keeps them when MUSTER_CALLS_OUT names a file) under the project's profile, once with the
 older copies of the checks and once with these, and prints every call where the two answers differ. The group label the newer copies add to a
 refusal is left out of the comparison. Exit 1 on any difference. Writes only in a temporary folder. Standard library only.
-usage: rules-apart-diff.py --calls FILE --before-hooks DIR [--profile profiles/pinr.json] [--before-bin FILE --after-bin FILE]
+usage: rules-apart-diff.py --calls FILE --before-hooks DIR [--profile profiles/orchard.json] [--before-bin FILE --after-bin FILE]
   DIR holds the older hooks/rules-check.py and hooks/board-stop.py; the two programs are the older and the newer muster-checks."""
 import argparse
 import json
@@ -34,7 +34,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--calls", required=True)
     ap.add_argument("--before-hooks", required=True)
-    ap.add_argument("--profile", default=os.path.join(ROOT, "profiles", "pinr.json"))
+    ap.add_argument("--profile", default=os.path.join(ROOT, "profiles", "orchard.json"))
     ap.add_argument("--before-bin")
     ap.add_argument("--after-bin")
     a = ap.parse_args()

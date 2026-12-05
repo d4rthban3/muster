@@ -1,8 +1,8 @@
 {
   "version": "0.3.71",
   "changed_files": [
-    "profiles/pinr.json",
-    "scripts/decide-pinr.py",
+    "the private project profile",
+    "the private recorder",
     "scripts/install-checks.py",
     "scripts/profile-selftest.py"
   ],
@@ -14,5 +14,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "PINR's decide.py: his typed letter and a handover line are recorded; install-checks --profile pinr installs it"
+  "note": "the other project's decide.py: his typed letter and a handover line are recorded; install-checks --profile <name> installs it"
 }

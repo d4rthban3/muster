@@ -32,7 +32,7 @@ fn entries(text: &str) -> Vec<Entry> {
     out
 }
 
-/// A board whose entries are single lines: "DATE | KIND | from -> to | text" (PINR). File order, oldest first.
+/// A board whose entries are single lines: "DATE | KIND | from -> to | text". File order, oldest first.
 fn line_entries(text: &str) -> Vec<Entry> {
     let row = re(r"^\s*\d{4}-\d\d-\d\d\s*\|\s*([A-Za-z ]+?)\s*\|\s*([^|]*?)\s*\|\s*(.*)$");
     let (yes, no, arrow) = (rei(r"\bpaused\s*:\s*yes"), rei(r"\bpaused\s*:\s*no"), re(r"\s*->.*"));

@@ -40,11 +40,11 @@ def muster(program=None, stub=None):
 
 def project(m):
     p = os.path.join(tempfile.mkdtemp(dir=T), "proj")
-    os.makedirs(os.path.join(p, "manager")); os.makedirs(os.path.join(p, "muster")); os.makedirs(os.path.join(p, "Founder"))
-    os.makedirs(os.path.join(p, "PINR-claudecode-handoff", "pinr-claude-code-starter-v2"))
-    open(os.path.join(p, "PINR-claudecode-handoff", "pinr-claude-code-starter-v2", "DECISIONS-LOG.md"), "w").write("# log\n")
+    os.makedirs(os.path.join(p, "manager")); os.makedirs(os.path.join(p, "muster")); os.makedirs(os.path.join(p, "Owner"))
+    os.makedirs(os.path.join(p, "orchard-docs"))
+    open(os.path.join(p, "orchard-docs", "DECISIONS-LOG.md"), "w").write("# log\n")
     open(os.path.join(p, "muster", "BOARD.md"), "w").write("# Board\n")
-    r = subprocess.run([PY, os.path.join(ROOT, "scripts", "install-checks.py"), p, "--profile", "pinr", "--live", m], capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run([PY, os.path.join(ROOT, "scripts", "install-checks.py"), p, "--profile", "orchard", "--live", m], capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stdout + r.stderr
     return p
 
@@ -74,7 +74,7 @@ st = json.load(open(os.path.join(P0, ".claude", "settings.json")))
 cmds = [h["command"] for ev in st["hooks"].values() for g in ev for h in g["hooks"]]
 t("installer: every hook command runs a .sh stand-in with sh, none runs python3", cmds and all(".sh" in c and "exec sh" in c and "python3" not in c for c in cmds), cmds[:2])
 env_txt = open(os.path.join(LC, "live.env")).read()
-t("installer: live.env names the Muster folder (forward slashes) and the live profile", "MUSTER_FOLDER='%s'" % M0.replace("\\", "/") in env_txt and "profiles/pinr.json" in env_txt, env_txt)
+t("installer: live.env names the Muster folder (forward slashes) and the live profile", "MUSTER_FOLDER='%s'" % M0.replace("\\", "/") in env_txt and "profiles/orchard.json" in env_txt, env_txt)
 dry = subprocess.run([PY, os.path.join(ROOT, "scripts", "install-checks.py"), tempfile.mkdtemp(dir=T), "--live", M0, "--dry-run"], capture_output=True, text=True)
 t("installer: --dry-run says it and writes nothing", dry.returncode == 0 and "DRY RUN" in dry.stdout)
 pp = os.path.join(T, "plain"); os.makedirs(pp)
@@ -92,10 +92,10 @@ STUB = 'echo "PROGRAM $1 project=$MUSTER_PROJECT profile=$MUSTER_PROFILE"; cat >
 Ms = muster(stub=STUB if not WIN else None); Ps = project(Ms)
 for name, sub in (CHECKS if not WIN else []):
     rc, out = run(Ps, name, {})
-    want_prof = os.path.join(Ms, "profiles", "pinr.json").replace("\\", "/")
+    want_prof = os.path.join(Ms, "profiles", "orchard.json").replace("\\", "/")
     t("program first: %s.sh runs `%s`, names the project and the live profile" % (name, sub),
       rc == 0 and out.startswith("PROGRAM %s project=" % sub) and os.path.realpath(out.split("project=")[1].split(" profile=")[0]) == os.path.realpath(Ps)
-      and out.strip().endswith("profiles/pinr.json"), out)
+      and out.strip().endswith("profiles/orchard.json"), out)
 rc, out = run(Ps, "rules-check", {}, env={"MUSTER_PROFILE": os.path.join(Ms, "profiles", "muster.json")})
 if not WIN:
     t("program first: a profile the caller already named is kept", out.strip().endswith("profiles/muster.json"), out)
@@ -107,7 +107,7 @@ PYANS = None
 for label, mm in ([("no program in the Muster folder", muster())] + ([] if WIN else [("a program that exits 1", muster(stub="echo PARTIAL; exit 1")), ("a crash (exit 101) after half an answer", muster(stub="echo PARTIAL; exit 101")),
                   ("an older program that exits 2", muster(stub="exit 2")), ("a program that will not start", muster(stub="#!/nonexistent/interpreter\nexit 0"))])):
     pj = project(mm)
-    ev = {"hook_event_name": "PreToolUse", "cwd": pj, "tool_name": "AskUserQuestion", "tool_input": {"questions": [{"question": "Ship it?", "options": []}]}, "transcript_path": tr("You are Manager_PINR_008. Job: Manager_PINR_008.")}
+    ev = {"hook_event_name": "PreToolUse", "cwd": pj, "tool_name": "AskUserQuestion", "tool_input": {"questions": [{"question": "Ship it?", "options": []}]}, "transcript_path": tr("You are Manager_Orchard_008. Job: Manager_Orchard_008.")}
     a = run(pj, "rules-check", ev); b = run(pj, "rules-check", ev, ext="py")
     t("fallback: %s -> the Python stand-in answers, alone" % label, a == b and "PARTIAL" not in a[1] and "Muster rule" in a[1], (a, b))
 if not WIN:
@@ -122,7 +122,7 @@ t("a missing Muster folder is said plainly, never silently", rc == 0 and gone.re
 
 # 5. an older Muster folder without the program scripts still works through Python
 old = muster(); os.remove(os.path.join(old, "scripts", "try-program.sh")); po = project(old)
-ev = {"hook_event_name": "PreToolUse", "cwd": po, "tool_name": "AskUserQuestion", "tool_input": {"questions": [{"question": "Ship it?", "options": []}]}, "transcript_path": tr("You are Manager_PINR_008. Job: Manager_PINR_008.")}
+ev = {"hook_event_name": "PreToolUse", "cwd": po, "tool_name": "AskUserQuestion", "tool_input": {"questions": [{"question": "Ship it?", "options": []}]}, "transcript_path": tr("You are Manager_Orchard_008. Job: Manager_Orchard_008.")}
 t("an older Muster folder with no program scripts runs the Python stand-in", "Muster rule" in run(po, "rules-check", ev)[1])
 
 # 6. the hook command the installer wrote: runs from the project, and from a builder's worktree it runs the MAIN folder's stand-in
@@ -143,15 +143,15 @@ if shutil.which("git"):
 # 7. the real program, when given: the same answers as the Python stand-ins, with the project's profile
 if BIN:
     mr = muster(program=BIN); pr_ = project(mr)
-    mgr = tr("You are Manager_PINR_008. Job: Manager_PINR_008.")
+    mgr = tr("You are Manager_Orchard_008. Job: Manager_Orchard_008.")
     events = [
-        ("a PINR manager's choice card is refused", {"hook_event_name": "PreToolUse", "cwd": pr_, "tool_name": "AskUserQuestion", "tool_input": {"questions": [{"question": "Ship it?", "options": []}]}, "transcript_path": mgr}, "rules-check"),
+        ("a Orchard manager's choice card is refused", {"hook_event_name": "PreToolUse", "cwd": pr_, "tool_name": "AskUserQuestion", "tool_input": {"questions": [{"question": "Ship it?", "options": []}]}, "transcript_path": mgr}, "rules-check"),
         ("a plain report card at the end of a turn", {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": "**READY · x**\n- a\n- b", "transcript_path": mgr}, "rules-check"),
         ("the owner's own chat is silent", {"hook_event_name": "PreToolUse", "cwd": pr_, "tool_name": "Bash", "tool_input": {"command": "ls"}, "transcript_path": tr("hello there")}, "rules-check"),
         ("the talk check", {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": "Done. See /tmp/x.py", "transcript_path": mgr}, "talk-check"),
         ("the board stop", {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": "ok", "transcript_path": mgr}, "board-stop"),
-        ("the worker queue", {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": "ok", "transcript_path": tr("You are Site_PINR_002. Job: Site_PINR_002.")}, "worker-queue-check"),
-        ("the renew hook after a summary", {"transcript_path": tr("You are Site_PINR_002. Job: Site_PINR_002, builds the site.")}, "renew-after-summary"),
+        ("the worker queue", {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": "ok", "transcript_path": tr("You are Site_Orchard_002. Job: Site_Orchard_002.")}, "worker-queue-check"),
+        ("the renew hook after a summary", {"transcript_path": tr("You are Site_Orchard_002. Job: Site_Orchard_002, builds the site.")}, "renew-after-summary"),
     ]
     for label, ev, name in events:
         a = run(pr_, name, ev); b = run(pr_, name, ev, ext="py")
@@ -160,29 +160,29 @@ if BIN:
             t("real program: %s -> %s.sh gives the Python stand-in's answer plus the talking rules" % (label, name), a[0] == b[0] == 0 and a[1].startswith(b[1].rstrip()) and blk in a[1], (a, b))
             continue
         t("real program: %s -> %s.sh answers as the Python stand-in does" % (label, name), a == b, (a, b))
-    t("real program: the PINR profile is in force (the choice card is refused by the program)", "Muster rule" in run(pr_, "rules-check", events[0][1])[1])
-    # PINR-shaped replies (real ones from a PINR manager chat): the program with the live profile and the Python stand-in must answer alike, block or not, word for word
-    pinr_texts = [
+    t("real program: the Orchard profile is in force (the choice card is refused by the program)", "Muster rule" in run(pr_, "rules-check", events[0][1])[1])
+    # Orchard-shaped replies (real ones from a Orchard manager chat): the program with the live profile and the Python stand-in must answer alike, block or not, word for word
+    orchard_texts = [
         "**ASK \u00b7 coverage now**\n\nOn the live list 280 coins show coverage, average 45%.\n- ***A.*** Keep the order as it stands. *(my pick)*\n- ***B.*** Put the X scan ahead.",
         "**ASK \u00b7 coverage now**\n\nWhich first?\n\n***A.*** Keep the order. *(my pick)* because it is small\n\n***B.*** Put the X scan ahead.",
         "Coverage order: A (bot signs next, as ordered) or B (X scan and callouts first)?",
-        "Working: Apps_PINR on ios-build-34.",
-        "Working: Look Cards on the Gill Sans badge fix, and Engine on sources piece 1. The Evidence Web names question is waiting for you.",
+        "Working: Stalls_Orchard on ios-build-34.",
+        "Working: Cellar Cards on the Gill Sans badge fix, and Press on cider piece 1. The Seed Map names question is waiting for you.",
         "Working: Engine on new-data-keys, waiting for your save.",
         "Noted.", "**YES NEEDED \u00b7 fonts**\n\nType A in its own chat.",
     ]
-    for tx in pinr_texts:
+    for tx in orchard_texts:
         e = {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": tx, "transcript_path": mgr}
         for nm in ("rules-check", "board-stop", "talk-check"):
             a = run(pr_, nm + "", e); b = run(pr_, nm, e, ext="py")
-            t("real program: PINR reply %r, %s: same answer as the Python stand-in" % (tx[:36], nm), a == b, (a, b))
+            t("real program: Orchard reply %r, %s: same answer as the Python stand-in" % (tx[:36], nm), a == b, (a, b))
     # the idle check as an installed copy: the chat's own title decides (the program is told the project, so it is "installed" without sitting in .muster-checks)
     now = int(time.time() * 1000)
     sd = os.path.join(T, "sess", "a", "b"); os.makedirs(sd)
     cid = lambda n: "local_" + ("%d" % n) * 8 + "-1111-1111-1111-" + ("%d" % n) * 12
     pi = project(mr)
-    open(os.path.join(pi, "muster", "BOARD.md"), "w").write("### 2026-01-01 | ORDER | Manager_PINR_001 -> Builder Q_PINR_001 | job1\nStatus: open\n")
-    open(os.path.join(pi, "muster", "CREW.md"), "w").write("## Running now\n| Name | Model | Effort | Folder | Chat id | Started |\n|---|---|---|---|---|---|\n| Manager_PINR_001 | m | m | f | %s | d |\n| Builder Q_PINR_001 | m | m | f | %s | d |\n\n## Archived\n" % (cid(1), cid(2)))
+    open(os.path.join(pi, "muster", "BOARD.md"), "w").write("### 2026-01-01 | ORDER | Manager_Orchard_001 -> Builder Q_Orchard_001 | job1\nStatus: open\n")
+    open(os.path.join(pi, "muster", "CREW.md"), "w").write("## Running now\n| Name | Model | Effort | Folder | Chat id | Started |\n|---|---|---|---|---|---|\n| Manager_Orchard_001 | m | m | f | %s | d |\n| Builder Q_Orchard_001 | m | m | f | %s | d |\n\n## Archived\n" % (cid(1), cid(2)))
     for i, ago in ((1, 5), (2, 600)):
         json.dump({"isArchived": False, "lastActivityAt": now - ago * 1000, "postTurnSummary": {}}, open(os.path.join(sd, cid(i) + ".json"), "w"))
     def titled(title, first):
@@ -192,11 +192,11 @@ if BIN:
             if title: fh.write(json.dumps({"type": "custom-title", "customTitle": title, "sessionId": "x"}) + "\n")
         return f
     ienv = {"MUSTER_SESSIONS_DIR": os.path.join(T, "sess"), "MUSTER_STATE_DIR": tempfile.mkdtemp(dir=T), "MUSTER_NO_SWEEP": "1"}
-    pe = os.path.join(ROOT, "profiles", "pinr.json")
-    for label, title in (("a chat titled as a manager gets the idle check", "Manager_PINR_001"), ("a worker's chat is silent", "Builder Q_PINR_001"), ("a chat with no title is silent", None)):
-        ev = {"last_assistant_message": "done", "transcript_path": titled(title, "You are Manager_PINR_001")}
+    pe = os.path.join(ROOT, "profiles", "orchard.json")
+    for label, title in (("a chat titled as a manager gets the idle check", "Manager_Orchard_001"), ("a worker's chat is silent", "Builder Q_Orchard_001"), ("a chat with no title is silent", None)):
+        ev = {"last_assistant_message": "done", "transcript_path": titled(title, "You are Manager_Orchard_001")}
         ienv["MUSTER_STATE_DIR"] = tempfile.mkdtemp(dir=T); a = run(pi, "idle-check", ev, env=ienv)
         ienv["MUSTER_STATE_DIR"] = tempfile.mkdtemp(dir=T); b = run(pi, "idle-check", ev, ext="py", env=ienv)
         t("real program: idle check, %s, same as the Python stand-in" % label, a == b, (a, b))
-        if title == "Manager_PINR_001": t("real program: ...and it did block (the project was told to the program)", "Builder Q_PINR_001" in a[1], a)
+        if title == "Manager_Orchard_001": t("real program: ...and it did block (the project was told to the program)", "Builder Q_Orchard_001" in a[1], a)
 sys.exit(1 if bad else 0)

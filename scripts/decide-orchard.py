@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Record one founder decision in PINR's decisions log, only from the founder's click or the founder's own words (Muster D-022, items 80 and 86).
+"""Record one founder decision in Orchard's decisions log, only from the founder's click or the founder's own words (Muster D-022, items 80 and 86).
 
-This is Muster's decide.py for PINR's layout. install-checks.py --profile pinr copies it to <project>/manager/decide.py.
-Usage (the same flags PINR's recorder always had, plus --item and --manager):
+This is Muster's decide.py for Orchard's layout. install-checks.py --profile orchard copies it to <project>/manager/decide.py.
+Usage (the same flags Orchard's recorder always had, plus --item and --manager):
   python3 manager/decide.py --title "..." --question "..." --for "<what it is for>" --picked "A. Go live" [--body "..."]
   python3 manager/decide.py --title "..." --question "..." --for "<what it is for>" --said "<the founder's whole line>" [--chose "C"] [--body "..."] [--item N]
 Every decision carries a For: line (--for, required): one plain sentence on what the decision is meant to achieve. It is written into the entry
-and shown back, to be read to the founder with the decision (PINR rule 12b; Muster right-hand-wording). Decisions already in the log are not touched.
+and shown back, to be read to the founder with the decision (Muster right-hand-wording). Decisions already in the log are not touched.
 What it takes as the founder's word:
   --picked          the founder's click, exactly as the app returned it.
   --said "c"        a bare typed letter answering a lettered question; it names that lettered choice (--chose may name its option).
@@ -14,8 +14,8 @@ What it takes as the founder's word:
                     ("or", "maybe", "either", "whatever looks better") is refused.
   --said "whatever muster manager tells you to do."   a line that hands the choice to someone the founder names ("whatever <who> tells
                     you to do") is recorded as exactly that, a handover to <who>; the manager never picks for the founder.
-  --item N          optional proof against PINR's founder list: the founder's whole line must be quoted under item N there.
-Appends "**N. title (founder, date: "words", to <manager>'s question ...).** body" to PINR's decisions log and prints N.
+  --item N          optional proof against Orchard's founder list: the founder's whole line must be quoted under item N there.
+Appends "**N. title (founder, date: "words", to <manager>'s question ...).** body" to Orchard's decisions log and prints N.
 The log and the list are named in <project>/.muster-checks/profile.json ("decision_log", "founder_list"). Standard library only.
 """
 import argparse
@@ -31,8 +31,8 @@ try:
     PROFILE = json.load(open(os.path.join(PROJ, ".muster-checks", "profile.json"), encoding="utf-8"))
 except (OSError, ValueError):
     PROFILE = {}
-LOG = os.path.join(PROJ, PROFILE.get("decision_log", "PINR-claudecode-handoff/pinr-claude-code-starter-v2/DECISIONS-LOG.md"))
-LIST = os.path.join(PROJ, PROFILE.get("founder_list", "Founder/FOUNDER-LIST.md"))
+LOG = os.path.join(PROJ, PROFILE.get("decision_log", "orchard-docs/DECISIONS-LOG.md"))
+LIST = os.path.join(PROJ, PROFILE.get("founder_list", "Owner/OWNER-LIST.md"))
 HEDGE = re.compile(r"\b(or|maybe|perhaps|whatever|either|any of|not sure|i guess|you choose|you pick|up to you|your call|surprise me)\b", re.I)
 OPEN = re.compile(r"\b(or|maybe|perhaps|either|not sure|i guess|up to you|your call|surprise me)\b", re.I)
 LETTER = re.compile(r"\(?([A-Da-d])\)?[.:!]*")

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Install Muster's coded rules into a project that does not load the Muster plugin (for example PINR).
+"""Install Muster's coded rules into a project that does not load the Muster plugin.
 
 Usage: install-checks.py <project-folder> [--profile <name or file>] [--live <Muster folder>] [--dry-run] [--remove]
-A profile (profiles/<name>.json, for example pinr) lets another project's own chat names, report shape, board path and
+A profile (profiles/<name>.json; orchard is a made-up example) lets another project's own chat names, report shape, board path and
 choice recorder be checked instead of only Muster's; without one, only Muster's own rules apply. --dry-run only says what
 would be written and writes nothing.
 --live <Muster folder> puts small stand-ins (scripts/live-standin.py) in <project>/.muster-checks/ and <project>/manager/ instead of copies: each one
@@ -58,7 +58,7 @@ def install_recorder(proj, dest, prof, live=False):
         return
     target = os.path.join(proj, to)
     keep = os.path.join(dest, "recorder.before")
-    if os.path.isfile(target) and not os.path.exists(keep) and not any(m in open(target, encoding="utf-8").read() for m in ("Muster's decide.py for PINR's layout", "MUSTER-LIVE-STANDIN")):
+    if os.path.isfile(target) and not os.path.exists(keep) and not any(m in open(target, encoding="utf-8").read() for m in ("This is Muster's decide.py for ", "MUSTER-LIVE-STANDIN")):
         shutil.copyfile(target, keep)
     os.makedirs(os.path.dirname(target), exist_ok=True)
     shutil.copyfile(os.path.join(HERE, "live-standin.py") if live else os.path.join(ROOT, src), target)

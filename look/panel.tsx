@@ -25,7 +25,7 @@ export const COLOURS: { key: string; label: string; short: string; group: string
   { key: 'lineBottomColor', label: 'Line, bottom', short: 'Bottom', group: 'line', dflt: '#7c4dff' },
 ]
 
-// quiet colours, the same as the Muster site and pinr.io: hairline borders, muted words, one yellow dot
+// quiet colours, the same as the Muster site and the owner's site: hairline borders, muted words, one yellow dot
 const LINE = '#3a3f4b'
 const MUTED = '#b4b9c6'
 const GROUPS = [...PILL_NAMES.map(p => ({ id: p.name as string, title: p.title })), { id: 'line', title: 'The line beside the chat' }]

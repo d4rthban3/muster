@@ -325,7 +325,7 @@ export const register: Register = (on) => {
       : 0
     const rule = Array.from({ length: termHeight }, () => '\u258F').join('\n')
 
-    // Apps: the yellow heading chip sits flush left; under it one thin line, and the intro and choices
+    // the yellow heading chip sits flush left; under it one thin line, and the intro and choices
     // sit to the right of it. The line is not drawn at a guessed height: it is a column that stretches
     // to the height of what it sits beside, made of equal slices that share that height, each one pixel
     // wide and one step further from yellow towards purple, so it ends exactly where the last choice

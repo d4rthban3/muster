@@ -1075,7 +1075,19 @@ test('click-plain-text: the pick note and its reason are never in the sent text;
     ['Top right (my pick), then the menu', 'Top right, then the menu'],
     ['Top right \u2014 my pick, because it is quick', 'Top right'],
     ['Top right - my pick', 'Top right'],
+    // notes without brackets
+    ['Do it. *my pick*', 'Do it.'],
+    ['Do it *my pick*', 'Do it'],
+    ['Do it. **My pick: it is quick**', 'Do it.'],
+    ['Do it, my pick: it is quick', 'Do it'],
+    ['Do it. My pick, it is quick.', 'Do it.'],
+    ['Do it; my pick', 'Do it'],
+    ['Do it: my pick because it is quick', 'Do it'],
+    ['My pick: do it', 'do it'],
     // words of the choice itself stay, brackets and all
+    ['Let me pick it up, then my picture', 'Let me pick it up, then my picture'],
+    ['Wait until I pick it up', 'Wait until I pick it up'],
+    ['Use my pick axe', 'Use my pick axe'],
     ['Keep my picture (the old one) and pick it up later', 'Keep my picture (the old one) and pick it up later'],
   ]
   for (const [card, words] of cases) {

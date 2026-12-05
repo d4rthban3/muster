@@ -289,9 +289,12 @@ export function optionLine(text: string, letter: string, name?: string): string 
   const t = o?.text.replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim() ?? ''
   return t !== '' ? (name === undefined ? `${letter}. ${t}` : rename(`${letter}. ${t}`, name)) : letter
 }
-// A choice's own words, without the assistant's pick note and its reason: every "(my pick ...)" or "[my pick ...]"
-// group, brackets inside it included, and a trailing "- my pick ..." after a dash.
-export function ownWords(words: string): string {
+// A choice's own words, without the assistant's pick note and its reason, from the card's own text (markdown still
+// on): a note in italics or bold ("*my pick*"); every "(my pick ...)" or "[my pick ...]" group, brackets inside it
+// included; a bare note after . , ; : ! ? or a dash, with whatever follows it; and a leading "My pick:".
+// "my pick" inside a sentence of the choice itself, with none of those before it, stays.
+export function ownWords(marked: string): string {
+  const words = marked.replace(/([*_]{1,3})\s*my pick\b[^*_]*\1/gi, '').replace(/[*_`]/g, '')
   let out = ''
   for (let i = 0; i < words.length; i++) {
     if ((words[i] === '(' || words[i] === '[') && /^[([]\s*my pick\b/i.test(words.slice(i))) {
@@ -304,12 +307,12 @@ export function ownWords(words: string): string {
     }
     out += words[i]
   }
-  return out.replace(/\s+[-\u2013\u2014]\s*my pick\b.*$/i, '').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').replace(/([.!?])[.,;:]+$/, '$1').trim()
+  return out.replace(/(?:\s*[,;:]|(?<=[.!?])|\s+[-\u2013\u2014])\s*my pick\b.*$/i, '').replace(/^\s*my pick\s*[:,\u2013\u2014-]\s*/i, '').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').replace(/([.!?])[.,;:]+$/, '$1').trim()
 }
 // What a click puts in the owner's chat box: the letter and the choice's own words, nothing of the crew's.
 export function plainLine(text: string, letter: string): string {
-  const line = optionLine(text, letter)
-  const words = line === letter ? '' : ownWords(line.slice(letter.length + 2))
+  const o = (parse(text)?.pieces ?? []).find(p => p.kind === 'choice' && p.letter === letter) as { text: string } | undefined
+  const words = ownWords(o?.text ?? '')
   return words !== '' ? `${letter}. ${words}` : letter
 }
 // A card can keep the props of an early draw while its message is still streaming, so the text a click

@@ -291,7 +291,7 @@ test('every A/B/C circle is one size and cannot be squeezed by a long, wrapping 
 
 test('a choice of four or more lines keeps its circle full size and centred on its own text block', async ($, on) => {
   on('ui.render', ($, e) => { const { Text } = $.ui.resolve(e); return <Text>engine</Text> })
-  const four = 'Press gathers every open, free or shared-list fruit price feed for Apples, Pears and Plums. That means the ones above plus anything else a fresh search finds, written on one compare-it page. It then runs the best ones side by side for a set window (delay, which markets each covers, gaps, limits, terms), reports to you, and builds the winner as the main price table, with Orchard kept as backup. My pick.'
+  const four = 'The printer on the second floor gets a new tray, someone labels every shelf in the supply room, and the Friday list is printed in larger type so it reads from the door. The old list stays pinned up for a month in case anyone misses it, and after that we look again together. If the labels were not worth the afternoon they come off, and the shelves go back to how they were. My pick.'
   const text = `**WAITING · item 7**\nWhich plan?\n\n***A.*** ${four}\n\n***B.*** The same sweep and test, but it builds nothing until you have seen them.`
   for (const surface of ['desktop'] as const) {
     const ui = await $.ui.mount(MSG(text, surface))

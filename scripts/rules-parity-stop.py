@@ -30,7 +30,7 @@ os.makedirs(os.path.join(IDLE, "muster"))
 open(os.path.join(IDLE, "muster", "BOARD.md"), "w").write("### 2026-01-01 | PASS | Inspector_X -> Manager_X | job\nStatus: done\n")
 Q = "**ASK · q**\n\nWhich first?\n\n***A.*** ship the menu fix *(my pick)* because it is small\n\n***B.*** wait for the next piece"
 TEXTS = [
-    "ok", "Done.", "Working: Press on tree-list-seed, Site on picking-days-show", "**DONE · job**\n- what\n- result 3/3\n- nothing left", "**DONE · job**\n- a\n- b\n- c\n- d",
+    "ok", "Done.", "Working: Mill on tree-list-seed, Baker on picking-days-show", "**DONE · job**\n- what\n- result 3/3\n- nothing left", "**DONE · job**\n- a\n- b\n- c\n- d",
     "**DONE · job**\n- see [the file](docs/a.md)\n- 3 passed", "**DONE · job**\n- see docs/a.md\n- 3 passed", "I changed hooks/rules-check.py and it works.", "Saved as abc1234 on the branch.",
     "The commit 39ed244 is in.", Q, Q.replace("***A.***", "A."), Q.replace("(my pick)", ""), Q.replace("**ASK · q**\n\n", ""), "Which one?\n\n***A.*** one\n\n***B.*** two", "***A.*** one\n***B.*** two",
     "The crew is idle. Here's what's next toward your goal,\n\n***A.*** one\n\n***B.*** two", "**IDLE · crew**\n\nThe crew is idle. Here's what's next toward your goal,\n\n***A.*** one\n\n***B.*** two",

@@ -185,7 +185,7 @@ cases = [
     ("item 114: a six-line question after the same one-liner is not asked again", run("Stop", last_assistant_message=QM6, transcript_path=tr(mgr_first, [asst(QL), usr("<cross-session-message from=x>PASS</cross-session-message>")])), True),
     ("item 114: a '?' inside a web address is not a question", run("Stop", last_assistant_message=QU, transcript_path=tr(mgr_first, [asst(QU), usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
     ("item 114: a one-line question the Stop hook bounced is not counted as asked", run("Stop", last_assistant_message=QL, transcript_path=tr(mgr_first, [asst(QL), usr("Stop hook feedback: fix it"), asst(QL)])), False),
-    ("item 103: 'is waiting for you' in a Working line is allowed", run("Stop", last_assistant_message="Working: Cellar Cards on the badge fix, and Press on cider piece 1. The Seed Map names question is waiting for you.", transcript_path=tr(mgr_first, [usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
+    ("item 103: 'is waiting for you' in a Working line is allowed", run("Stop", last_assistant_message="Working: Glaze on the badge fix, and Mill on cider piece 1. The label names question is waiting for you.", transcript_path=tr(mgr_first, [usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
     ("item 114: news riding along with a question is refused", run("Stop", last_assistant_message="The menu fix has PASS and is shipped.\n\n" + Q, transcript_path=tr(mgr_first, [usr("<cross-session-message from=x>PASS</cross-session-message>")])), True),
     ("item 114: the question alone is allowed", run("Stop", last_assistant_message=Q, transcript_path=tr(mgr_first, [usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
     ("a reply of 'noted' is refused", send("noted", b), True),
@@ -235,10 +235,10 @@ cases = [
     ("item 97: a lettered question that mentions the ship passes", run("Stop", last_assistant_message="**ASK \u00b7 q**\nShip 0.3.80 now?\n\n***A.*** yes, ship it (my pick)\n\n***B.*** hold it", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-3]</cross-session-message>")])), False),
     ("item 103: 'is waiting for you: type in <name>' is not refused by the 103 rule (it names no chat or window to type in)", run("Stop", last_assistant_message="Builder A is waiting for you: type in Builder A_Muster_002 (shipped work needs your yes).", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">x</cross-session-message>")])), False),
     ("item 97: an empty reply after a worker's message is not asked for text", run("Stop", last_assistant_message="", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-4]</cross-session-message>")])), False),
-    ("item 123: the one working status line passes after a worker's message", run("Stop", last_assistant_message="Working: Press on tree-list-seed, Site on picking-days-show", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-5]</cross-session-message>")])), False),
+    ("item 123: the one working status line passes after a worker's message", run("Stop", last_assistant_message="Working: Mill on tree-list-seed, Baker on picking-days-show", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-5]</cross-session-message>")])), False),
     ("item 123: a status line that names progress still passes as the status form", run("Stop", last_assistant_message="Working: Builder A on ship-mod-version (progress: CI)", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-6]</cross-session-message>")])), False),
-    ("item 123: two lines are not the status line", run("Stop", last_assistant_message="Working: Press on tree-list-seed\nBuilder passed it, PASS.", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-7]</cross-session-message>")])), True),
-    ("item 123: a line that does not start with Working: and brings news is still refused", run("Stop", last_assistant_message="Press is working on tree-list-seed and it shipped.", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-8]</cross-session-message>")])), True),
+    ("item 123: two lines are not the status line", run("Stop", last_assistant_message="Working: Mill on tree-list-seed\nBuilder passed it, PASS.", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-7]</cross-session-message>")])), True),
+    ("item 123: a line that does not start with Working: and brings news is still refused", run("Stop", last_assistant_message="Mill is working on tree-list-seed and it shipped.", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-8]</cross-session-message>")])), True),
     ("item 123: 'Working:' with no job named is refused", run("Stop", last_assistant_message="Working: shipped all of it, PASS", transcript_path=tr("You are Manager_Muster_002", [said("<cross-session-message from=\"b\">PASS: x [ID b-9]</cross-session-message>")])), True),
     ("item 97: his own question may be answered with the news he asked for", run("Stop", last_assistant_message="It is shipped: 0.3.80 is live.", transcript_path=tr("You are Manager_Muster_002", [said("is it shipped yet?")])), False),
     ("item 97: the same report to the same chat unchanged is refused", run("PreToolUse", tool_name="SendMessage", tool_input={"to": "Inspector_Muster_002", "message": good.replace("x-1", "x-2")}, transcript_path=tr("You are Builder A_Muster_002, agents/builder.md", [use("SendMessage", "s1", to="Inspector_Muster_002", message=good), res("s1")])), True),
@@ -554,12 +554,12 @@ cases += [
 def starts(title):
     return run("PreToolUse", tool_name="mcp__ccd_session__start_session", tool_input={"title": title, "prompt": "x"}, transcript_path=m)
 cases += [
-    ("TITLE: a title with a Start prefix is refused", starts("Start Press_Orchard_006"), True),
-    ("TITLE: the worker's full name goes through", starts("Press_Orchard_006"), False),
+    ("TITLE: a title with a Start prefix is refused", starts("Start Mill_Orchard_006"), True),
+    ("TITLE: the worker's full name goes through", starts("Mill_Orchard_006"), False),
     ("TITLE: an ordinary session title goes through", starts("Fix the login bug"), False),
 ]
 # group check (item 79): a started chat must be filed into the group and read back
-S = lambda **k: use("mcp__ccd_session__start_session", title="Engine_P_006", prompt="x", **k)
+S = lambda **k: use("mcp__ccd_session__start_session", title="Mill_P_006", prompt="x", **k)
 MV = use("mcp__ccd_sidebar__move_sessions", session_ids=["x"], group="P")
 LS = use("mcp__ccd_session_mgmt__list_sessions", group="P")
 cases += [
@@ -568,7 +568,7 @@ cases += [
     ("GROUP: a start followed by the move and the read-back passes", run("Stop", last_assistant_message="**IDLE · crew**\n\nThe crew is idle.\n\nHere's what's next toward your goal,\n\n***A.*** one (my pick)\n\n***B.*** two", transcript_path=tr(MG, [said("start it"), S(initiation="user_asked"), MV, LS])), False),
     ("GROUP: a read-back before the move does not count", run("Stop", last_assistant_message="The crew is idle.", transcript_path=tr(MG, [said("start it"), S(initiation="user_asked"), LS, MV])), True),
     ("GROUP: a card that only proposes a chat is not a start", run("Stop", last_assistant_message="**IDLE · crew**\n\nThe crew is idle.\n\nHere's what's next toward your goal,\n\n***A.*** one (my pick)\n\n***B.*** two", transcript_path=tr(MG, [said("start it"), S(initiation="offer")])), False),
-    ("GROUP: a refused step named with the drag line passes", run("Stop", last_assistant_message="**IDLE · crew**\n\nThe crew is idle. The app refused the move: drag Engine_P_006 into the group.\n\nHere's what's next toward your goal,\n\n***A.*** one (my pick)\n\n***B.*** two", transcript_path=tr(MG, [said("start it"), S(initiation="user_asked")])), False),
+    ("GROUP: a refused step named with the drag line passes", run("Stop", last_assistant_message="**IDLE · crew**\n\nThe crew is idle. The app refused the move: drag Mill_P_006 into the group.\n\nHere's what's next toward your goal,\n\n***A.*** one (my pick)\n\n***B.*** two", transcript_path=tr(MG, [said("start it"), S(initiation="user_asked")])), False),
     ("GROUP: a worker is not checked", run("Stop", last_assistant_message="**WORKING \u00b7 x**\n- a\n- b", transcript_path=tr("You are Builder A_Muster_002, agents/builder.md", [said("go"), S(initiation="user_asked")])), False),
 ]
 
@@ -796,7 +796,7 @@ def _is_refusal(o):
 # calls under a project's own profile: the guard (item 117, protected folders) and a project's manager-only files
 _gprot = os.path.join(T, "protd"); os.makedirs(_gprot)
 for _pdict, _tool, _inp in (({"name": "G", "guard": {"protected_folders": [_gprot]}}, "Write", {"file_path": os.path.join(_gprot, "a.txt"), "content": "key = " + "AKIA" + "ABCDEFGHIJKLMNOP"}),
-                            ({"name": "Prot", "protected": ["/Owner/LIST\\.md$"]}, "Bash", {"command": "echo x > /p/Owner/LIST.md"})):
+                            ({"name": "Prot", "protected": ["/notes/LIST\\.md$"]}, "Bash", {"command": "echo x > /p/notes/LIST.md"})):
     _pp = os.path.join(T, "own_%d.json" % next(_tn)); json.dump(_pdict, open(_pp, "w"))
     subprocess.run([BIN, "rules"] if BIN else [sys.executable, HOOK], input=json.dumps(dict(hook_event_name="PreToolUse", cwd=T, tool_name=_tool, tool_input=_inp, transcript_path=b)), capture_output=True, text=True, env=dict(RUN_ENV, MUSTER_PROFILE=_pp))
 _seen = {}

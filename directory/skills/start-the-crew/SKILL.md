@@ -26,7 +26,7 @@ main project folder's full path for the rules page. **When the project is the Mu
 Use the app's tool for starting a session. Chat names there take only small letters, digits and dashes, so give it:
 - the short name: the role in small letters with dashes (made-up example: `builder-a`);
 - the title: the worker's full name, `<Role>_<project>` (made-up example: `Builder A_MyProject`), which
-  is what the owner sees. **The card title becomes the chat's final name**: never a "Start" or other prefix (a title like `Start Press_Orchard_006` stays as the chat's name; the check refuses it);
+  is what the owner sees. **The card title becomes the chat's final name**: never a "Start" or other prefix (a title like `Start Mill_Orchard_006` stays as the chat's name; the check refuses it);
 - the model and effort from the worker's definition, and this chat's permission mode;
 - the folder: the main project folder itself for the manager (no copy). For every other worker, **make its copy
   yourself first**: the app cannot make copies of a project folder it has no record of, which is every folder setup

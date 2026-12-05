@@ -1,0 +1,20 @@
+{
+  "version": "0.3.200",
+  "changed_files": [
+    "docs/style.css",
+    "screenshots/look/untested-pill-dark/",
+    "directory/",
+    "CHANGELOG.md"
+  ],
+  "affected_roles": [
+    "Manager",
+    "Builder",
+    "Designer",
+    "Inspector"
+  ],
+  "affected_platforms": [
+    "claude-code"
+  ],
+  "records_change": false,
+  "note": "untested-pill-dark (item 131): the yellow \"untested\" pill on the ChatGPT, Grok Bot and Cursor guide pages is readable in dark mode (dark ink on yellow, contrast 12.6 to 1, was 1.2 to 1). Light mode is unchanged."
+}

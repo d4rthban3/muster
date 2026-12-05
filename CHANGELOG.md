@@ -2,6 +2,10 @@
 
 Each version names which workers it affects.
 
+## 0.3.200
+Affects: everyone who reads Muster's guide pages in dark mode.
+untested-pill-dark (item 131): the yellow "untested" pill on the ChatGPT, Grok Bot and Cursor guide pages is readable in dark mode (dark ink on yellow, contrast 12.6 to 1, was 1.2 to 1). Light mode is unchanged.
+
 ## 0.3.199
 Affects: everyone who opens Muster's site.
 chladni-rollout (item 131): Muster's six site pages carry the pointer-follow plate background the owner approved on the proof: sand-like grains on the still lines of a vibrating plate, bending toward the pointer, kept clear of every heading and text. It replaces the pointer glow on those pages; the setup page keeps its glow. It is fetched only after the page has loaded, draws nothing at rest or in a hidden tab, and is a still picture when motion is off or the device is slow.

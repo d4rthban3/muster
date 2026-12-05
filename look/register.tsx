@@ -4,7 +4,7 @@ import { cutFont, fromBase64, type Cut } from './font'
 import { labelWidth } from './metrics'
 import { panel, registerLook } from './panel'
 import { glass, glassOn, applyGlass, resetScene } from './glass'
-import { pickName, loadGroup, pickedOn, typedOn, savePick, hashText, answerLine, optionLine, fullestText, clearPick, answerStands, sent, resetCaches, dropMessages, warmUp, dropSaved } from './group'
+import { pickName, loadGroup, pickedOn, typedOn, savePick, hashText, answerLine, optionLine, plainLine, fullestText, clearPick, answerStands, sent, resetCaches, dropMessages, warmUp, dropSaved } from './group'
 import { migrateLook, wrote } from './migrate'
 import { svgChip, pillOf, colourOr, YELLOW } from './chip'
 
@@ -29,7 +29,7 @@ export async function findPick($: any, line: string, questions: string[], answer
   for (const text of [...questions].reverse()) {
     if (answered.has(text) || (await pickedOn($, text)) !== undefined) continue
     const q = parse(text)
-    const c = q === null ? undefined : q.pieces.find(p => p.kind === 'choice' && (optionLine(text, p.letter) === sentLine || optionLine(text, p.letter, name) === sentLine))
+    const c = q === null ? undefined : q.pieces.find(p => p.kind === 'choice' && (plainLine(text, p.letter) === sentLine || optionLine(text, p.letter) === sentLine || optionLine(text, p.letter, name) === sentLine))
     if (c !== undefined && c.kind === 'choice') return { text, letter: c.letter }
   }
   if (latest !== '' && !answered.has(latest) && (await pickedOn($, latest)) === undefined) {
@@ -105,10 +105,9 @@ export const register: Register = (on) => {
       } else if (answered.has(text) || (await pickedOn($, text)) !== undefined) {
         $.ui.toast('That question is already answered.')
       } else {
-        // a click only puts the option's full text in the owner's chat box; the owner presses Enter to
+        // a click only puts the letter and the choice's own words in the owner's chat box; the owner presses Enter to
         // send it. Nothing is submitted here, and another click just replaces the draft.
-        const name = await pickName($)
-        const said = answerLine(text, d.pick, name)
+        const said = answerLine(text, d.pick)
         void $.prompt.fill({ text: said, mode: 'replace' }).then(
           r => {
             if (r !== undefined && (r as { isFilled?: boolean }).isFilled === false) $.ui.toast('The chat box could not take it. Type the answer instead.')

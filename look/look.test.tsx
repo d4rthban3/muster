@@ -2,7 +2,7 @@ import { expect, test as rawTest } from 'claude-code/testing'
 import { sceneOf, sceneSource, resetScene, glassOn, setGlassFlag, glassSettings, setGlassSetting } from './glass'
 import { parse } from './parse'
 import { isOwnerSubmit, findPick, register } from './register'
-import { clock, FRESH_MS, resetCaches, dropMessages, hashText, mainFromCommonDir, nameFromCrew, nameFromChat, nameFromSummary, pickName, rename, optionLine } from './group'
+import { ownWords, plainLine, answerIn as heard, clock, FRESH_MS, resetCaches, dropMessages, hashText, mainFromCommonDir, nameFromCrew, nameFromChat, nameFromSummary, pickName, rename, optionLine } from './group'
 import { migrateLook } from './migrate'
 
 // each test starts with nothing kept in memory, as a new chat does
@@ -636,7 +636,7 @@ test('a click on a card drawn while the question was still streaming fills the w
   const a = await $.ui.mount(MSG(half, 'desktop'))
   const b = await $.ui.mount(MSG(Q, 'desktop'))
   await (a as any).post({ pick: 'A', q: hashText(half), t: half }, { in: 'pickA' })
-  expect(filled).toEqual(["replace:A. Let GitHub's check accept that one known glass warning and stay strict about everything else (Claude pick)"])
+  expect(filled).toEqual(["replace:A. Let GitHub's check accept that one known glass warning and stay strict about everything else"])
   void early
   await a.unmount(); await b.unmount()
 })
@@ -684,7 +684,7 @@ test('a Working: line and a The crew is idle line get a badge; the rest stays pl
   await ui.unmount()
 })
 
-test('a click fills the option in the owner voice: the card (my pick) reads (<project> pick); the typed line still lights the pick', async ($, on) => {
+test('a click fills the letter and the choice own words; answers sent the older ways are still recognised', async ($, on) => {
   const CREW_M = '## Running now\n| Name | Model |\n|---|---|\n| Manager_Muster | claude-opus-5-5 |\n| Builder A_Muster | x |'
   const CREW_P = '| Name | Model |\n|---|---|\n| Manager_Orchard | claude-opus-5-5 |\n| Builder A_Orchard_001 | x |'
   expect(nameFromCrew(CREW_M)).toBe('Muster')
@@ -719,12 +719,12 @@ test('a click fills the option in the owner voice: the card (my pick) reads (<pr
   expect(optionLine(Q, 'B', 'Muster')).toBe('B. Not this')
   expect(optionLine(Q, 'A', '')).toBe('A. Do it (Claude pick)')
   expect(optionLine(Q, 'A')).toBe('A. Do it (my pick)')
-  // no project name can be read (the test host has none): a click fills the text with the marker as (Claude pick)
+  // the click leaves the pick note out
   const filled: string[] = []
   on('prompt.fill', async ($, e, next) => { filled.push(String((e as any).text)); return next(e) })
   const a = await $.ui.mount(MSG(Q, 'desktop'))
   await (a as any).post({ pick: 'A', q: hashText(Q), t: Q }, { in: 'pickA' })
-  expect(filled).toEqual(['A. Do it (Claude pick)'])
+  expect(filled).toEqual(['A. Do it'])
   await a.unmount()
 })
 
@@ -1063,4 +1063,34 @@ test('look-fast-load: the one-time copy from the old plugin runs beside the firs
   for (let i = 0; i < 60 && r.redraws() === 0; i++) await new Promise(x => setTimeout(x, 50))
   expect(r.redraws()).toBeGreaterThan(0)
   expect(await pickedOn(r.host, r.Q)).toBe('A') // read again after the copy
+})
+
+test('click-plain-text: the pick note and its reason are never in the sent text; the letter and the choice words are exact', async ($, on) => {
+  const cases: [string, string][] = [
+    ['Top right. *(my pick)*', 'Top right.'],
+    ['Top right *(my pick)*.', 'Top right.'],
+    ['Top right. *(my pick: it is where the eye goes (and it is cheap))*', 'Top right.'],
+    ['Top right (My Pick, the cheapest)', 'Top right'],
+    ['**Top right** [my pick]', 'Top right'],
+    ['Top right (my pick), then the menu', 'Top right, then the menu'],
+    ['Top right \u2014 my pick, because it is quick', 'Top right'],
+    ['Top right - my pick', 'Top right'],
+    // words of the choice itself stay, brackets and all
+    ['Keep my picture (the old one) and pick it up later', 'Keep my picture (the old one) and pick it up later'],
+  ]
+  for (const [card, words] of cases) {
+    const Q = `**ASK \u00b7 x**\nOne?\n\n***A.*** ${card}\n\n***B.*** No`
+    expect(plainLine(Q, 'A')).toBe(`A. ${words}`)
+    // and a line sent that way counts as the answer to this question
+    expect(heard([{ role: 'assistant', text: Q }, { role: 'user', text: `A. ${words}` }], Q, 'A')).toBe('yes')
+  }
+  expect(ownWords('(my pick: only a note)')).toBe('')
+  expect(plainLine('**ASK \u00b7 x**\n\n***A.*** *(my pick)*\n\n***B.*** No', 'A')).toBe('A')
+  const filled: string[] = []
+  on('prompt.fill', async ($, e, next) => { filled.push(String((e as any).text)); return next(e) })
+  const Q = '**ASK \u00b7 y**\nOne?\n\n***A.*** Do it *(my pick: it is quick)*\n\n***B.*** Not this'
+  const a = await $.ui.mount(MSG(Q, 'desktop'))
+  await (a as any).post({ pick: 'A', q: hashText(Q), t: Q }, { in: 'pickA' })
+  expect(filled).toEqual(['A. Do it'])
+  await a.unmount()
 })

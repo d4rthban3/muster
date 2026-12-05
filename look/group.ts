@@ -263,12 +263,8 @@ export function answerTag(text: string): string {
   const h = head !== undefined ? `${head.word} \u00b7 ${head.job}` : ''
   return h !== '' ? (first !== '' ? `${h} (${first})` : h) : (first !== '' ? first : 'the question above')
 }
-// What a click sends: only the clicked option's own text, as the card shows it ("A. Arena only"),
-// nothing before or after. Words the owner typed are sent as typed. (A letter this card has no
-// option for goes as the bare letter.)
-// What a click puts in the box is the owner's words in the owner's voice: the card's "(my pick)" is the
-// assistant's, so it reads "(<project> pick)" there, or "(Claude pick)" when no project name is read: the
-// owner keeps the recommendation either way. A marker with its reason, "(my pick: why)", keeps the reason.
+// Earlier versions put the card's "(my pick)" in the box as "(<project> pick)" or "(Claude pick)"; kept so those
+// answers are still recognised in the chat.
 export function rename(line: string, name: string): string {
   return line.replace(/\(my pick(?=[:)])/gi, `(${name === '' ? 'Claude' : name} pick`)
 }
@@ -286,11 +282,35 @@ const nameAfter = (lead: string, text: string): string => {
 export function nameFromChat(text: string): string { return nameAfter('\\bYou are ', text) }
 // A compacted chat's summary names itself ("I am Builder A_Muster", 'chat "Builder A_Muster_006"').
 export function nameFromSummary(text: string): string { return nameAfter('(?:\\bI am |\\bchat [\"\u201c]?)', text) }
-// name undefined: the card's own words; a string (even empty): the owner's voice.
+// name undefined: the card's own words; a string (even empty): the renamed marker. This is the whole option text as
+// earlier versions put it in the chat box; it is only used to recognise answers already sent that way.
 export function optionLine(text: string, letter: string, name?: string): string {
   const o = (parse(text)?.pieces ?? []).find(p => p.kind === 'choice' && p.letter === letter) as { text: string } | undefined
   const t = o?.text.replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim() ?? ''
   return t !== '' ? (name === undefined ? `${letter}. ${t}` : rename(`${letter}. ${t}`, name)) : letter
+}
+// A choice's own words, without the assistant's pick note and its reason: every "(my pick ...)" or "[my pick ...]"
+// group, brackets inside it included, and a trailing "- my pick ..." after a dash.
+export function ownWords(words: string): string {
+  let out = ''
+  for (let i = 0; i < words.length; i++) {
+    if ((words[i] === '(' || words[i] === '[') && /^[([]\s*my pick\b/i.test(words.slice(i))) {
+      let depth = 0
+      for (; i < words.length; i++) {
+        if (words[i] === '(' || words[i] === '[') depth++
+        else if ((words[i] === ')' || words[i] === ']') && --depth === 0) break
+      }
+      continue
+    }
+    out += words[i]
+  }
+  return out.replace(/\s+[-\u2013\u2014]\s*my pick\b.*$/i, '').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').replace(/([.!?])[.,;:]+$/, '$1').trim()
+}
+// What a click puts in the owner's chat box: the letter and the choice's own words, nothing of the crew's.
+export function plainLine(text: string, letter: string): string {
+  const line = optionLine(text, letter)
+  const words = line === letter ? '' : ownWords(line.slice(letter.length + 2))
+  return words !== '' ? `${letter}. ${words}` : letter
 }
 // A card can keep the props of an early draw while its message is still streaming, so the text a click
 // names may be the question cut short. The finished question is the longest seen text it is the start of.
@@ -299,7 +319,7 @@ export function fullestText(text: string, seen: Iterable<string>): string {
   for (const t of seen) if (t.length > best.length && t.startsWith(text)) best = t
   return best
 }
-export const answerLine = (text: string, words: string, name?: string) => (/^[A-Z]$/.test(words) ? optionLine(text, words, name) : words)
+export const answerLine = (text: string, words: string) => (/^[A-Z]$/.test(words) ? plainLine(text, words) : words)
 export type Said = { role: string; text: string }
 export function answerIn(msgs: Said[], question: string, mark: string, name?: string): 'yes' | 'no' | 'unknown' {
   const q = question.trim()
@@ -312,7 +332,7 @@ export function answerIn(msgs: Said[], question: string, mark: string, name?: st
     const t = m.text.trim()
     // the clicked option's own text, or the words he typed; the older "Answer to ..." line and a bare letter count too
     const old = `Answer to ${answerTag(question)}: `
-    if (typed ? (t.startsWith(mark.slice(1)) || (t.startsWith(old) && t.includes(mark.slice(1, 40)))) : (t === optionLine(question, mark) || (name !== undefined && t === optionLine(question, mark, name)) || t === old + mark || t.replace(/[*.)]/g, '').toUpperCase() === mark)) return 'yes'
+    if (typed ? (t.startsWith(mark.slice(1)) || (t.startsWith(old) && t.includes(mark.slice(1, 40)))) : (t === plainLine(question, mark) || t === optionLine(question, mark) || (name !== undefined && t === optionLine(question, mark, name)) || t === old + mark || t.replace(/[*.)]/g, '').toUpperCase() === mark)) return 'yes'
   }
   return 'no'
 }

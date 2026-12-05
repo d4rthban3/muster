@@ -2,9 +2,13 @@
 
 Each version names which workers it affects.
 
-## 0.3.200
+## 0.3.201
 Affects: a project that installs the checks with a profile of its own.
 public-repo-clean (item 129): another project's private set-up (its profile, its recorder, its names) is no longer in the published files. A project's own `profiles/<name>.json` and `scripts/decide-<name>.py` are now ignored and stay on its computer; `profiles/orchard.json` is a made-up example. Two screenshots that showed it are removed. `scripts/ship.sh` keeps such files in the main folder when a release stops publishing them. Updating the main folder any other way (a plain pull) would delete them: keep a copy first.
+
+## 0.3.200
+Affects: everyone who reads Muster's guide pages in dark mode.
+untested-pill-dark (item 131): the yellow "untested" pill on the ChatGPT, Grok Bot and Cursor guide pages is readable in dark mode (dark ink on yellow, contrast 12.6 to 1, was 1.2 to 1). Light mode is unchanged.
 
 ## 0.3.199
 Affects: everyone who opens Muster's site.

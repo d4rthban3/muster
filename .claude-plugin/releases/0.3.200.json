@@ -55,5 +55,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "public-repo-clean (item 129): another project's private set-up is out of the published files. A project's own profile and recorder stay on its computer, untracked; a made-up second project stands in for them in the tests; the ship script keeps such files when a release stops publishing them."
+  "note": "public-repo-clean (item 129): another project's private set-up is out of the published files. A project's own profile and recorder stay on its computer, untracked; a made-up second project stands in for them in the tests; the ship script keeps such files when a release stops publishing them. Two screenshots that showed it are removed."
 }

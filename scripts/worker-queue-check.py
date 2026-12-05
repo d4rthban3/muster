@@ -290,7 +290,7 @@ def waiting_unreported(data):
 
 
 def main_lines(argv, cwd):
-    """Line-style board : the worker is named in the chat's first message."""
+    """Line-style board: the worker is named in the chat's first message."""
     root = os.path.dirname(HERE) if os.path.basename(HERE) == ".muster-checks" else cwd
     board = read(os.path.join(root, PROFILE["board"]))
     if not board:

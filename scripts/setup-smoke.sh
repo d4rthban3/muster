@@ -640,7 +640,7 @@ printf '# List\n\nExample:\n```\n7. made-up example\n   Kind: x\n```\n\n## Open\
 $PY "$ROOT/scripts/record-choice.py" "$FN" 7 --question "Q?" --option "A. a" --picked "A. a" >/dev/null || fail "record-choice failed on the fenced list"
 tr '\n' '~' < "$FOLDER/muster/OWNERS-LIST.md" | grep -q '7\. "real seven"~   Kind: order~   Choice' || fail "choice not under the real item 7"
 tr '\n' '~' < "$FOLDER/muster/OWNERS-LIST.md" | grep -q 'made-up example~   Kind: x~```' || fail "the made-up example was changed"
-$PY "$ROOT/scripts/record-choice.py" "$FN" 1 --question "Which road?" --option "A. either road is fine, take the short one" --option "B. wait" --picked "A. either road is fine, take the short one" >/dev/null || fail "an option holding the word either was not recorded"
+$PY "$ROOT/scripts/record-choice.py" "$FN" 7 --question "Which road?" --option "A. either road is fine, take the short one" --option "B. wait" --picked "A. either road is fine, take the short one" >/dev/null || fail "an option holding the word either was not recorded"
 if $PY "$ROOT/scripts/record-choice.py" "$FN" 9 --question q --option "A. x" --picked "A. x" >/dev/null 2>&1; then fail "a missing item was accepted"; fi
 if $PY "$ROOT/scripts/record-choice.py" "$FN" 2 --question q --option "A. x" --picked "C. nope" >/dev/null 2>&1; then fail "a picked text outside the options was accepted"; fi
 

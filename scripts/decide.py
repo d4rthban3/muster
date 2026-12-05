@@ -102,6 +102,10 @@ else:
                  "record-choice.py --said; if his words only point toward an option, ask him." % a.item)
     hedge = re.search(r"\b(or|maybe|perhaps|whatever|either|any of|not sure|you choose|you pick|up to you|your call|surprise me)\b", norm(a.said))
     named = [o for o in a.others if o and norm(o) in norm(a.said)]
+    # a click on a choice sends the option's own words as his line: a recorded option's wording is not his hesitation (an option may say "either")
+    clicked = any(strip(a.said) == strip(o) for l in block if norm(l).startswith("options:") for o in l.split(":", 1)[1].split(" | "))
+    if clicked:
+        hedge, named = None, []
     if hedge or named:
         sys.exit("decide: refused. His words leave the choice open (\"%s\"), so they do not name one choice. Ask him with the "
                  "option you favour marked \"my pick\"." % (hedge.group(0) if hedge else named[0]))

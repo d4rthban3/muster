@@ -69,7 +69,7 @@ pub const NOREPEAT: &str = " Your reply already reached the owner: do not write 
 /// chat talks, asks, reports and orders) has its own switch per project, "house_rules": {"<name>": false} in the project's profile; a house
 /// rule switched off never reaches that project. A house rule made after the list starts off for every project but Muster (NEW_HOUSE).
 pub const SAFETY: [&str; 5] = ["guard", "helper-ships", "note-secret", "usage-limit", "muster-not-saved"];
-pub const NEW_HOUSE: [&str; 3] = ["ready-to-inspector", "verdict-from-inspector", "crew-records"];
+pub const NEW_HOUSE: [&str; 4] = ["ready-to-inspector", "verdict-from-inspector", "crew-records", "order-solved"];
 pub fn rule_on(rid: &str) -> bool {
     if SAFETY.contains(&rid) { return true; }
     let p = load_profile();
@@ -439,7 +439,7 @@ pub fn news_with_question(text: &str) -> bool {
     if text.lines().filter(|l| is(&line, l.trim())).count() < 2 { return false; }
     let up = re(r"\b(PASS|LIVE|DONE)\b");
     let lo = rei(r"\b(shipped|passed|merged|released|progress|landed|finished)\b");
-    text.lines().any(|l| !is(&line, l.trim()) && !l.contains('?') && (is(&up, l) || is(&lo, l)))
+    text.lines().any(|l| !is(&line, l.trim()) && !l.contains('?') && !l.trim_start().starts_with("Facts:") && (is(&up, l) || is(&lo, l)))
 }
 
 /// Item 115: True when this turn was started by his typed words and they are a question: a "?" or a question word first.

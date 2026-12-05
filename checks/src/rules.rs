@@ -290,6 +290,20 @@ fn timed_wait_in_order(text: &str) -> bool {
     text.lines().any(|l| !is(&lock, l) && (is(&soak, l) || (is(&num, l) && is(&word, l)) || is(&twice, l)))
 }
 // the Accept: and Do: lines of an ORDER entry written to a board (empty when the text holds no ORDER header)
+const SOLVED_WHY: &str = "an order carries a filled 'Who has solved this:' line: who already solved this problem (code, data, services, people), what you read to judge it, and why building is still justified if nothing does";
+fn solved_missing(text: &str) -> bool { !is(&re(r"(?im)^\s*Who has solved this[^:\n]*:[ \t]*\S"), text) }
+// true when the main board's newest ORDER entry for this job has no filled "Who has solved this:" line (no entry: nothing to check)
+fn board_order_unsolved(root: &str, job: &str) -> bool {
+    let Ok(text) = std::fs::read_to_string(Path::new(root).join("muster").join("BOARD.md")) else { return false };
+    let mut blocks: Vec<String> = vec![String::new()];
+    for l in text.lines() {
+        if l.starts_with("### ") { blocks.push(String::new()); }
+        if let Some(b) = blocks.last_mut() { b.push_str(l); b.push('\n'); }
+    }
+    let head = re(r"\|\s*ORDER\s*\|");
+    let last = blocks.iter().filter(|b| { let h = b.lines().next().unwrap_or(""); is(&head, h) && h.trim_end().rsplit('|').next().unwrap_or("").trim() == job }).last();
+    last.map(|b| solved_missing(b)).unwrap_or(false)
+}
 fn board_order_lines(text: &str) -> String {
     if !is(&re(r"\|\s*ORDER\s*\||\bORDER\b\s*\|"), text) { return String::new(); }
     let head = re(r"^\s*(?:Accept|Do)\b[^:\n]*:");
@@ -513,7 +527,7 @@ fn refuses_order(t: &str, titled: bool, choices: bool) -> bool {
 
 fn reply_title(t: &str) -> &'static str {
     let first = t.trim().lines().find(|l| !l.trim().is_empty()).unwrap_or("");
-    match re(r"^\s*\*\*(ANSWER|VIEW) \u{b7} \S[^*\n]*\*\*\s*$").captures(first) { Ok(Some(c)) if &c[1] == "ANSWER" => "ANSWER", Ok(Some(_)) => "VIEW", _ => "" }
+    match re(r"^\s*\*\*(ANSWER|VIEW|RELAY BACK) \u{b7} \S[^*\n]*\*\*\s*$").captures(first) { Ok(Some(c)) if &c[1] == "ANSWER" => "ANSWER", Ok(Some(c)) if &c[1] == "RELAY BACK" => "RELAY BACK", Ok(Some(_)) => "VIEW", _ => "" }
 }
 
 // ---- blocking guards (item 117): a project's own "guard" config says which folders are protected and which public repos it may push to ----
@@ -703,7 +717,9 @@ fn pretool(c: &Ctx, data: &Value, manager: bool) {
         if is(&mem_dir, &mp) && is(&rule_words, &body) { if deny("memory-rules", MEMORY_WHY) { return; } }
     }
     if matches!(tool, "Write" | "Edit" | "MultiEdit" | "NotebookEdit") {
-        let ol = board_order_lines(&["content", "new_string"].iter().map(|k| s(inp, k)).collect::<Vec<_>>().join(" "));
+        let ot = ["content", "new_string"].iter().map(|k| s(inp, k)).collect::<Vec<_>>().join(" ");
+        let ol = board_order_lines(&ot);
+        if Path::new(s(inp, "file_path")).file_name().and_then(|n| n.to_str()) == Some("BOARD.md") && is(&re(r"(?m)^Do[^:\n]*:"), &ol) && solved_missing(&ot) { if deny("order-solved", SOLVED_WHY) { return; } }
         if !ol.is_empty() && timed_wait_in_order(&ol) { { let tpath = s(data, "transcript_path"); note_add(tpath, "note-timed-wait", TIMED_NOTE) }; }
     }
     if matches!(tool, "Write" | "Edit" | "MultiEdit" | "NotebookEdit") {
@@ -858,6 +874,7 @@ fn send_message(c: &Ctx, data: &Value, inp: &Value, root: &str, manager: bool) {
         if let Some(why) = question_order_problem(c, manager, root, msg, Some(&rec), s(data, "transcript_path")) { if deny("question-order", &why) { return; } }
         let (id, kind) = (s(&rec, "id"), s(&rec, "kind"));
         if sent().iter().any(|t| serde_json::from_str::<Value>(t.trim()).map(|r| s(&r, "id") == id).unwrap_or(false)) { if deny("dup-id", &format!("this record's id {id} was already sent; a repeat is dropped")) { return; } }
+        if kind == "ORDER" && board_order_unsolved(root, s(&rec, "job")) { if deny("order-solved", SOLVED_WHY) { return; } }
         if kind == "ORDER" { if let Some(why) = goal_problem(root, s(&rec, "job")) { if deny("order-goal", &why) { return; } } }
         if kind == "ORDER" && timed_wait_in_order(s(&rec, "note")) { { let tpath = s(data, "transcript_path"); note_add(tpath, "note-timed-wait", TIMED_NOTE) }; }
         if kind == "ORDER" && usage_at_limit(root) { if deny("usage-limit", "the week is at 90% or more (scripts/usage.py exits 3): start no new order; finish and park what is running") { return; } }
@@ -879,6 +896,7 @@ fn send_message(c: &Ctx, data: &Value, inp: &Value, root: &str, manager: bool) {
         if sent().iter().any(|t| t.contains(&idtag)) { if deny("dup-id", &format!("this report's ID [{}] was already sent; a repeat is dropped", &m[2])) { return; } }
         if dup_report(s(inp, "to"), msg, s(data, "transcript_path")) { if deny("dup-report", DUP_WHY) { return; } }
     }
+    if bad_order.is_none() && solved_missing(msg) { if deny("order-solved", SOLVED_WHY) { return; } }
     if bad_order.is_none() { let head = re(r"^\s*(?i:Accept|Do)\b[^:\n]*:"); let al = msg.lines().filter(|l| is(&head, l)).collect::<Vec<_>>().join("\n"); if timed_wait_in_order(&al) { { let tpath = s(data, "transcript_path"); note_add(tpath, "note-timed-wait", TIMED_NOTE) }; } }
     if bad_order.is_none() && usage_at_limit(root) { if deny("usage-limit", "the week is at 90% or more (scripts/usage.py exits 3): start no new order; finish and park what is running") { return; } }
 }
@@ -1045,7 +1063,7 @@ fn stop(c: &Ctx, data: &Value, manager: bool) {
         if is(&rei(r"\btype (?:it |your \w+ |anything )?in (?:the |that |this )?[\w .-]*\b(?:chat|window)\b"), text) {
             if block("no-send-owner", "never send the owner to type in a worker's chat (item 103): carrying his approval is your job; forward his quoted go to the worker that asked, by message, and say nothing to him") { return; }
         }
-        if title == "VIEW" || (title == "ANSWER" && (owner_asked(tpath) || told_when_asked(tpath, text))) {
+        if title == "VIEW" || (title == "RELAY BACK" && !peer_started(tpath)) || (title == "ANSWER" && !peer_started(tpath) && !is_news(text)) || (title == "ANSWER" && (owner_asked(tpath) || told_when_asked(tpath, text))) {
             // right-hand part 2: an answer to his question (on a turn he started with one) and a view (on any turn) are let through at any length; the hard stops stay
             if title == "VIEW" && question_repeated(tpath, text) {
                 if block("asked-twice", "he has already been asked this question and has not answered (item 114): do not put it to him again; keep working on what does not depend on his answer, and end this turn with no text") { return; }
@@ -1067,10 +1085,10 @@ fn stop(c: &Ctx, data: &Value, manager: bool) {
             if block("empty-line", "an empty \"needs nothing from you\" line tells him nothing: when a worker's message needs nothing from him, reply with a bold badge '**WORD \u{b7} job**' (WORD is the report's first word: READY, PASS, FAIL, DONE, STUCK or NEED) and ONE plain line saying who did what, like '**READY \u{b7} login screen**' then 'Apps finished the login screen; Build Inspector has it.'") { return; }
         }
         if is_news(text) && !owner_form_ok(text) && !owner_asked(tpath) {
-            if block("no-news", "never tell the owner PASS, LIVE, DONE, shipped or progress news (item 97): his chat gets only a lettered question, a yes he must give, or the idle card with its lettered next steps (item 124). When nothing needs him, end this turn with no text at all") { return; }
+            if block("no-news", "never tell the owner PASS, LIVE, DONE, shipped or progress news (item 97): his chat gets only a lettered question, a yes he must give, or the idle card with its lettered next steps (item 124). When nothing needs him, end this turn with no text at all. When he typed to you, answer under a bold '**ANSWER \u{b7} job**' or '**RELAY BACK \u{b7} job**' title") { return; }
         }
         if news_with_question(text) && !owner_asked(tpath) {
-            if block("news-with-question", "news does not ride along with a question (item 114): his chat gets the question alone; the news goes to the board only") { return; }
+            if block("news-with-question", "news does not ride along with a question (item 114): his chat gets the question alone, with each fact the choice needs on its own line starting 'Facts:'; other news goes to the board only") { return; }
         }
         if question_repeated(tpath, text) {
             if block("asked-twice", "he has already been asked this question and has not answered (item 114): do not put it to him again; keep working on what does not depend on his answer, and end this turn with no text") { return; }

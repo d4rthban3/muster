@@ -165,6 +165,8 @@ if $PY "$ROOT/scripts/decide.py" "$FN" --item 5 --title "Hedge" --decision "blue
 $PY "$ROOT/scripts/decide.py" "$FN" --item 5 --title "Ok" --decision "blue" --why "w" --for "so the page reads right for him" --said "use blue for the header" --chose "blue" --others "green" >/dev/null || fail "decide.py refused his whole clear line"
 if $PY "$ROOT/scripts/decide.py" "$FN" --item 1 --title "Nothing" --decision "red" --why "w" --for "so the page reads right for him" >/dev/null 2>&1; then fail "decide.py took a decision with no proof"; fi
 [ "$(grep -c '^### D-' "$FOLDER/muster/DECISIONS-LOG.md")" = 4 ] || fail "decisions log changed by a refused call"
+$PY "$ROOT/scripts/record-choice.py" "$FOLDER" 5 --question "Which road?" --option "A. either road is fine, take the short one" --option "B. wait" --picked "A. either road is fine, take the short one" --said "A. either road is fine, take the short one" >/dev/null || fail "lessons: record-choice before decide failed on an either option"
+$PY "$ROOT/scripts/decide.py" "$FOLDER" --item 5 --title "Road" --decision "short road" --why "he clicked it" --for "so the page reads right for him" --said "A. either road is fine, take the short one" --chose "short one" >/dev/null || fail "decide.py refused a clicked option because its words hold either"
 printf '# List\n\n## Open\n8. "which colour"\n   Kind: question\n   Choice (2026-01-01): Which?\n     Options: A. red | B. blue\n     Picked: B. blue\n     He said: b\n\n9. "no letter recorded"\n   Kind: question\n   Choice (2026-01-01): Which?\n     Options: A. red | B. blue\n     Picked: (no pick: he answered in his own words)\n     He said: surprise me\n\n## Closed\n' > "$FOLDER/muster/OWNERS-LIST.md"
 $PY "$ROOT/scripts/decide.py" "$FN" --item 8 --title "Letter" --decision "blue" --why "he typed b" --for "so the page reads right for him" --said "b" >/dev/null || fail "decide.py refused his typed letter recorded under the item (item 80)"
 grep -q "Chosen by: his typed letter (B. blue) (list item 8)" "$FOLDER/muster/DECISIONS-LOG.md" || fail "decide.py did not record the typed letter's option"
@@ -638,6 +640,7 @@ printf '# List\n\nExample:\n```\n7. made-up example\n   Kind: x\n```\n\n## Open\
 $PY "$ROOT/scripts/record-choice.py" "$FN" 7 --question "Q?" --option "A. a" --picked "A. a" >/dev/null || fail "record-choice failed on the fenced list"
 tr '\n' '~' < "$FOLDER/muster/OWNERS-LIST.md" | grep -q '7\. "real seven"~   Kind: order~   Choice' || fail "choice not under the real item 7"
 tr '\n' '~' < "$FOLDER/muster/OWNERS-LIST.md" | grep -q 'made-up example~   Kind: x~```' || fail "the made-up example was changed"
+$PY "$ROOT/scripts/record-choice.py" "$FN" 1 --question "Which road?" --option "A. either road is fine, take the short one" --option "B. wait" --picked "A. either road is fine, take the short one" >/dev/null || fail "an option holding the word either was not recorded"
 if $PY "$ROOT/scripts/record-choice.py" "$FN" 9 --question q --option "A. x" --picked "A. x" >/dev/null 2>&1; then fail "a missing item was accepted"; fi
 if $PY "$ROOT/scripts/record-choice.py" "$FN" 2 --question q --option "A. x" --picked "C. nope" >/dev/null 2>&1; then fail "a picked text outside the options was accepted"; fi
 

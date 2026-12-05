@@ -2,6 +2,10 @@
 
 Each version names which workers it affects.
 
+## 0.3.202
+Affects: every crew; the manager most.
+lessons-rules (item 132): seven rules the owner confirmed are on the pages that bind them (usage from the first hour; the whole crew used; a question says what it covers; a relay-back gives the principle; use what exists and prove it; done is measured as a visitor gets it; one sentence when the owner must act). An order now needs a filled "Who has solved this:" line (on in Muster; other projects switch it on). The news check lets through facts a choice needs (lines starting "Facts:"), a "RELAY BACK" reply and a plain "ANSWER" with no progress news on a turn the owner typed. The recorder no longer refuses a clicked option whose own words hold "either".
+
 ## 0.3.201
 Affects: a project that installs the checks with a profile of its own.
 public-repo-clean (item 129): another project's private set-up (its profile, its recorder, its names) is no longer in the published files. A project's own `profiles/<name>.json` and `scripts/decide-<name>.py` are now ignored and stay on its computer; `profiles/orchard.json` is a made-up example. Two screenshots that showed it are removed. `scripts/ship.sh` keeps such files in the main folder when a release stops publishing them. Updating the main folder any other way (a plain pull) would delete them: keep a copy first.

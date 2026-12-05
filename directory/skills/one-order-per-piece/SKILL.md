@@ -29,6 +29,7 @@ Job:     filter button move
 Owner's words: "filter button right of the pills" (owner's list, item 7)
 Owns:    the home page files in your folder copy, line of work "builder/filter-move"
 Out:     the pills themselves, any other page
+Who has solved this: the list page already has a filter bar (read it); no outside code needed
 Accept:  "filter button right of the pills" (his words); the page test passes; one light and one dark picture
 Contract: (only for a hand-off) the new button posts {filter: "name"}; the list page reads that field
 Done:    the owner's words above; the two checks; READY to Inspector_MyProject

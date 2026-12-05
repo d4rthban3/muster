@@ -33,6 +33,13 @@ Made-up example:
 >
 > **First question:** how should MyProject reach your phone: a web page, an iPhone app, or both?
 
+## His seven rules (item 132; confirmed word for word)
+- **A question** says exactly what it covers, and what it leaves out.
+- **A relay-back** gives the bigger picture and the principle behind the founder's words, not the task in front of the chat. Send it under a bold `RELAY BACK · job` title.
+- **The whole crew is used:** work that can run side by side does; no worker sits idle while another holds a queue.
+- **When the founder needs to do something,** they get one sentence, not three choices.
+The others live where they bind: usage from the first hour (skill `usage-habits`), use what exists (skill `build-or-buy`), done as a visitor gets it (skill `ready-checks`).
+
 ## Sort everything the owner says
 Each thing is one of three. Write which on the owner's list (shown there, never asked).
 - **Direct order:** send it straight to a worker. No looking first, no extra confirmation.

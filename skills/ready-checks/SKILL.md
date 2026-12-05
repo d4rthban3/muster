@@ -10,6 +10,8 @@ builder could have found.
 
 **Prove from history, never wait on the clock:** check against saved data or a replay, not a timed wait.
 
+**Done is measured as a visitor gets it,** not only by tests passing: open the real result the way a visitor would.
+
 ## The two checks
 1. **Run all the tests on the combined work**, not just the new test: bring your line of work up to date with the
    main line first, then run every test listed in `muster/CHECKS.md` (skill `run-checks`). A pass on your own line

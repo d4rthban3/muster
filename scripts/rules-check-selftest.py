@@ -93,7 +93,7 @@ b = tr("You are Builder A_Muster_002, agents/builder.md")
 m = tr("You are Manager_Muster_002")
 owner = tr("hello there")
 good = "READY: x [ID builder-x-1]\nWhat: a\nWhere: b; touches: none\nWhy: c\nHow: 3/3 passed\nNeed: nothing\nUsage: n"
-order = "To: B\nJob: j\nOwner's words: \"do it now\"\nOwns: a\nOut: b\nAccept: \"do it now\" met\nDone: c"
+order = "To: B\nJob: j\nOwner's words: \"do it now\"\nWho has solved this: nobody; searched the code\nOwns: a\nOut: b\nAccept: \"do it now\" met\nDone: c"
 send = lambda msg, t, to="x": run("PreToolUse", tool_name="SendMessage", tool_input={"to": to, "message": msg}, transcript_path=t)
 def compacted(first):
     """a transcript the way a compaction leaves it: the chat's own first message is kept beside it, the file opens with the summary"""
@@ -145,6 +145,7 @@ cases = [
     ("a good READY goes through", send(good, b), False),
     ("D-040: a builder named with no number sends a good READY", send(good, bn), False),
     ("D-040: a builder named with no number is refused 'noted'", send("noted", bn), True),
+    ("lessons: an order without the Who has solved this line is refused", send(order.replace("Who has solved this: nobody; searched the code\n", ""), mn), True),
     ("D-040: a manager named with no number may send an order that quotes his words", send(order, mn), False),
     ("D-040: a manager named with no number is refused an order without his words", send(order.replace('"do it now"', "do it now"), mn), True),
     ("item 108: a Write of crew rules into the chat's own memory is refused", run("PreToolUse", tool_name="Write", tool_input={"file_path": "/home/x/.claude/projects/-home-x-Muster/memory/feedback_crew.md", "content": "Builders must send READY to the inspector (D-036)"}, transcript_path=b), True),
@@ -737,7 +738,12 @@ _n5b = told(_n5t)  # ...and the note waits for the next event
 cases += [
     ("right-hand 2c: an ANSWER on a turn he started with a question is let through at any length", run("Stop", last_assistant_message=ANS, transcript_path=tr(MG, ASKED)), False),
     ("right-hand 2c: ...the same long reply with no title is refused", run("Stop", last_assistant_message=LONG, transcript_path=tr(MG, ASKED + [said("ok")] + PEERT)), True),
-    ("right-hand 2c: an ANSWER on a turn he started with an instruction (no question) is not let through", run("Stop", last_assistant_message=ANS, transcript_path=tr(MG, TYPED)), True),
+    ("lessons: a plain ANSWER with no progress news on a turn he typed (no question) is let through", run("Stop", last_assistant_message=ANS, transcript_path=tr(MG, TYPED)), False),
+    ("lessons: ...but an ANSWER there that brings progress news is refused", run("Stop", last_assistant_message="**ANSWER \u00b7 slow-build**\n\nThe menu fix has PASS and is shipped.", transcript_path=tr(MG, TYPED)), True),
+    ("lessons: a RELAY BACK on a turn he typed is let through", run("Stop", last_assistant_message="**RELAY BACK \u00b7 slow-build**\n\n" + LONG, transcript_path=tr(MG, TYPED)), False),
+    ("lessons: a RELAY BACK on a turn another chat started is refused", run("Stop", last_assistant_message="**RELAY BACK \u00b7 slow-build**\n\n" + LONG, transcript_path=tr(MG, ASKED + PEERT)), True),
+    ("lessons: a question with each fact it needs on a 'Facts:' line passes the news check", run("Stop", last_assistant_message="**ASK \u00b7 menu**\n\nFacts: the menu fix has passed and is shipped.\n\n***A.*** ship the footer next (my pick): it is small\n\n***B.*** wait for the next piece", transcript_path=tr(MG, [said("go"), usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
+    ("lessons: ...the same facts without 'Facts:' are still refused", run("Stop", last_assistant_message="**ASK \u00b7 menu**\n\nThe menu fix has passed and is shipped.\n\n***A.*** ship the footer next (my pick): it is small\n\n***B.*** wait for the next piece", transcript_path=tr(MG, [said("go"), usr("<cross-session-message from=x>PASS</cross-session-message>")])), True),
     ("right-hand 2c: an ANSWER on a turn another chat started is not let through", run("Stop", last_assistant_message=ANS, transcript_path=tr(MG, ASKED + PEERT)), True),
     ("right-hand 2c: a VIEW is let through on a turn he started with a question", run("Stop", last_assistant_message=VIEW, transcript_path=tr(MG, ASKED)), False),
     ("right-hand 2c: a VIEW is let through on a turn he started with an instruction", run("Stop", last_assistant_message=VIEW, transcript_path=tr(MG, TYPED)), False),
@@ -833,8 +839,8 @@ def _order_out(env, tool, inp):
     t = tr(MG, [said("go")])
     r = subprocess.run([BIN, "rules"] if BIN else [sys.executable, HOOK], input=json.dumps(dict(hook_event_name="PreToolUse", cwd=T, tool_name=tool, tool_input=inp, transcript_path=t)), capture_output=True, text=True, env=env)
     return r.stdout
-def _board_order(acc): return {"file_path": os.path.join(T, "tw", "muster", "BOARD.md"), "content": "### ORDER\n| ORDER | To: Builder A_X | Job: j | Status: open |\nDo: build it.\nAccept: " + acc + "\n"}
-def _text_order(acc): return {"to": "local_x", "message": "To: Builder A_X\nJob: j\nOwner's words: item 1 \"go ahead\"\nOwns: hooks\nOut: look\nAccept: " + acc + "\nDone: tests green"}
+def _board_order(acc): return {"file_path": os.path.join(T, "tw", "muster", "BOARD.md"), "content": "### ORDER\n| ORDER | To: Builder A_X | Job: j | Status: open |\nWho has solved this: nobody found\nDo: build it.\nAccept: " + acc + "\n"}
+def _text_order(acc): return {"to": "local_x", "message": "To: Builder A_X\nJob: j\nOwner's words: item 1 \"go ahead\"\nWho has solved this: nobody found\nOwns: hooks\nOut: look\nAccept: " + acc + "\nDone: tests green"}
 def _json_order(note): return {"to": "local_x", "message": json.dumps({"v": 1, "kind": "ORDER", "id": "manager-j-1", "job": "j", "from": "manager", "to": "builder-a", "need": "order", "owner_words": {"item": 132}, "owns": ["board"], "out": ["site"], "action": "start", "note": note})}
 _TW = "a timed wait"
 for _what, _tool, _inp, _hit in (("board order, 30-minute sample", "Write", _board_order("take a 30-minute sample of the live feed, then compare"), True),
@@ -855,6 +861,21 @@ for _what, _tool, _inp, _hit in (("board order, 30-minute sample", "Write", _boa
     _o = _order_out(dict(RUN_ENV, MUSTER_MESSAGE_FORM="records") if _what.startswith("JSON") else RUN_ENV, _tool, _inp)
     _rcases.append(("item 132: %s %s" % (_what, "is flagged" if _hit else "is not flagged"), "" if ((_TW in _o) == _hit and '"deny"' not in _o) else "BAD " + _o[:200], False))
 _rcases.append(("item 132: the flag is silent with its switch off", "" if _TW not in _order_out(_off_env("note-timed-wait"), "Write", _board_order("a 30-minute sample")) else "BAD", False))
+# lessons-rules: an order carries a filled "Who has solved this" line
+_who = dict(RUN_ENV)
+os.makedirs(os.path.join(T, "ws", "muster"), exist_ok=True)
+open(os.path.join(T, "ws", "muster", "BOARD.md"), "w").write("### 2026-01-01 | ORDER | manager -> Builder A | j\nDo: x\n")
+_noline = _board_order("tests green"); _noline = dict(_noline, content=_noline["content"].replace("Who has solved this: nobody found\n", ""))
+_txt = _text_order("tests green")
+for _what, _o, _hit in (("an order written to the board without the line is refused", _order_out(_who, "Write", _noline), True),
+                        ("...with the line it is written", _order_out(_who, "Write", _board_order("tests green")), False),
+                        ("a text order without the line is refused", _order_out(_who, "SendMessage", dict(_txt, message=_txt["message"].replace("Who has solved this: nobody found\n", ""))), True),
+                        ("...with the line it is sent", _order_out(_who, "SendMessage", _txt), False),
+                        ):
+    _rcases.append(("lessons: " + _what, "" if ("order-solved" in _o) == _hit else "BAD " + _o[:200], False))
+_jr = subprocess.run([BIN, "rules"] if BIN else [sys.executable, HOOK], input=json.dumps(dict(hook_event_name="PreToolUse", cwd=os.path.join(T, "ws"), tool_name="SendMessage", tool_input=_json_order("see the board"), transcript_path=tr(mgr_first))), capture_output=True, text=True, env=dict(RUN_ENV, MUSTER_MESSAGE_FORM="records")).stdout
+_rcases.append(("lessons: a JSON order whose board entry lacks the line is refused", "" if "order-solved" in _jr else "BAD " + _jr[:200], False))
+
 # told-when-asked: the owner's standing "tell me when X" lets one ANSWER about X through on a later turn, whoever started it
 SAF = "**ANSWER \u00b7 safari-fix**\n\nThe safari fix is LIVE and shipped. " + LONG
 def _said_asst(t): return {"type": "assistant", "message": {"content": [{"type": "text", "text": t}]}}

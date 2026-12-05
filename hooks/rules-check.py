@@ -512,7 +512,7 @@ NOREPEAT = " Your reply already reached the owner: do not write it again. Do wha
 # talks, asks, reports and orders) has its own switch per project, "house_rules": {"<name>": false} in the project's profile. A house rule
 # switched off never reaches that project. A house rule made after this list starts off for every project but Muster (NEW_HOUSE).
 SAFETY = {"guard", "helper-ships", "note-secret", "usage-limit", "muster-not-saved"}
-NEW_HOUSE = {"ready-to-inspector", "verdict-from-inspector", "crew-records"}
+NEW_HOUSE = {"ready-to-inspector", "verdict-from-inspector", "crew-records", "order-solved"}
 
 
 def rule_on(rid):
@@ -811,6 +811,27 @@ def timed_wait_in_order(text):
         if re.search(r"\bsoak\w*\b", line, re.I) or (TIMED_NUM.search(line) and TIMED_WORD.search(line)) or re.search(r"\b(?:read|reads|pull|pulls)\b[^.\n]{0,30}\btwice\b[^.\n]{0,40}\bapart\b", line, re.I):
             return True
     return False
+
+
+SOLVED_WHY = "an order carries a filled 'Who has solved this:' line: who already solved this problem (code, data, services, people), what you read to judge it, and why building is still justified if nothing does"
+
+
+def solved_missing(text):
+    return re.search(r"(?im)^\s*Who has solved this[^:\n]*:[ \t]*\S", str(text or "")) is None
+
+
+def board_order_unsolved(root, job):
+    """True when the main board's newest ORDER entry for this job has no filled 'Who has solved this:' line (no entry: nothing to check)."""
+    try:
+        text = open(os.path.join(root, "muster", "BOARD.md"), encoding="utf-8").read()
+    except OSError:
+        return False
+    last = None
+    for block in re.split(r"(?m)^(?=### )", text):
+        head = block.splitlines()[0] if block else ""
+        if re.search(r"\|\s*ORDER\s*\|", head) and head.rstrip().split("|")[-1].strip() == job:
+            last = block
+    return last is not None and solved_missing(last)
 
 
 def board_order_lines(text):
@@ -1132,6 +1153,8 @@ def pretool(data, manager):
                 note_add(data.get("transcript_path") or "", "note-timed-wait", TIMED_NOTE)
             if rec.get("kind") == "ORDER" and rec.get("action") not in ("ship", "hold", "start"):
                 if deny("order-action", "an ORDER needs action: ship, hold or start (what happens after the work)"): return
+            if rec.get("kind") == "ORDER" and board_order_unsolved(root, str(rec.get("job", ""))):
+                if deny("order-solved", SOLVED_WHY): return
             if rec.get("kind") == "ORDER":
                 why = goal_problem(root, str(rec.get("job", "")))
                 if why:
@@ -1160,6 +1183,8 @@ def pretool(data, manager):
                 if deny("dup-id", "this report's ID [%s] was already sent; a repeat is dropped" % m.group(2)): return
         if m and dup_report(str(inp.get("to", "")), msg, data.get("transcript_path") or ""):
             if deny("dup-report", DUP_WHY): return
+        if not bad_order and solved_missing(msg):
+            if deny("order-solved", SOLVED_WHY): return
         if not bad_order and timed_wait_in_order("\n".join(l for l in msg.splitlines() if re.match(r"\s*(?:Accept|Do)\b[^:\n]*:", l, re.I))):
             note_add(data.get("transcript_path") or "", "note-timed-wait", TIMED_NOTE)
         if not bad_order and usage_at_limit(root):
@@ -1172,7 +1197,10 @@ def pretool(data, manager):
         if MEMORY_DIR.search(mp) and CREW_RULE_WORDS.search(body):
             if deny("memory-rules", MEMORY_WHY): return
     if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
-        _ol = board_order_lines(" ".join(str(inp.get(k, "")) for k in ("content", "new_string")))
+        _ot = " ".join(str(inp.get(k, "")) for k in ("content", "new_string"))
+        _ol = board_order_lines(_ot)
+        if os.path.basename(str(inp.get("file_path", ""))) == "BOARD.md" and re.search(r"(?m)^Do[^:\n]*:", _ol) and solved_missing(_ot):
+            if deny("order-solved", SOLVED_WHY): return
         if _ol and timed_wait_in_order(_ol):
             note_add(data.get("transcript_path") or "", "note-timed-wait", TIMED_NOTE)
     if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
@@ -1423,7 +1451,7 @@ def news_with_question(text):
     if len(CHOICE_LINE.findall(text)) < 2:
         return False
     for ln in text.splitlines():
-        if CHOICE_LINE.match(ln.strip()) or "?" in ln:
+        if CHOICE_LINE.match(ln.strip()) or "?" in ln or ln.lstrip().startswith("Facts:"):  # the facts a choice needs
             continue
         if is_news(ln):
             return True
@@ -1723,7 +1751,7 @@ def playback_start(data):
     return True
 
 
-TITLED = re.compile(r"^\s*\*\*(ANSWER|VIEW) \u00b7 \S[^*\n]*\*\*\s*$")
+TITLED = re.compile(r"^\s*\*\*(ANSWER|VIEW|RELAY BACK) \u00b7 \S[^*\n]*\*\*\s*$")
 
 
 def reply_title(text):
@@ -1868,7 +1896,7 @@ def stop(data, manager):
             note_add(data.get("transcript_path") or "", "note-heading", "a question to the owner opens with a bold heading line 'WORD \u00b7 job' (like **ASK \u00b7 score-audit**) above the lettered choices, so it draws as a card (item 120)")
         if re.search(r"\btype (?:it |your \w+ |anything )?in (?:the |that |this )?[\w .-]*\b(?:chat|window)\b", text, re.I):
             if block("no-send-owner", "never send the owner to type in a worker's chat (item 103): carrying his approval is your job; forward his quoted go to the worker that asked, by message, and say nothing to him"): return
-        if title == "VIEW" or (title == "ANSWER" and (owner_asked(data.get("transcript_path") or "") or told_when_asked(data.get("transcript_path") or "", text))):
+        if title == "VIEW" or (title == "RELAY BACK" and not peer_started(data.get("transcript_path") or "")) or (title == "ANSWER" and not peer_started(data.get("transcript_path") or "") and not is_news(text)) or (title == "ANSWER" and (owner_asked(data.get("transcript_path") or "") or told_when_asked(data.get("transcript_path") or "", text))):
             # right-hand part 2: an answer to his question (on a turn he started with one) and a view (on any turn) are let through at any length; the hard stops above and below stay
             if title == "VIEW" and question_repeated(data.get("transcript_path") or "", text):
                 if block("asked-twice", "he has already been asked this question and has not answered (item 114): do not put it to him again; keep working on what does not depend on his answer, and end this turn with no text"): return
@@ -1886,9 +1914,9 @@ def stop(data, manager):
                          "(WORD is the report's first word: READY, PASS, FAIL, DONE, STUCK or NEED) and ONE plain line saying who did what, like '**READY \u00b7 login screen**' then 'Apps finished the login screen; Build Inspector has it.'"): return
         if is_news(text) and not owner_form_ok(text) and not owner_asked(data.get("transcript_path") or ""):
             if block("no-news", "never tell the owner PASS, LIVE, DONE, shipped or progress news (item 97): his chat gets only a lettered question, a yes he must give, "
-                         "or the idle card with its lettered next steps (item 124). When nothing needs him, end this turn with no text at all"): return
+                         "or the idle card with its lettered next steps (item 124). When nothing needs him, end this turn with no text at all. When he typed to you, answer under a bold '**ANSWER \u00b7 job**' or '**RELAY BACK \u00b7 job**' title"): return
         if news_with_question(text) and not owner_asked(data.get("transcript_path") or ""):
-            if block("news-with-question", "news does not ride along with a question (item 114): his chat gets the question alone; the news goes to the board only"): return
+            if block("news-with-question", "news does not ride along with a question (item 114): his chat gets the question alone, with each fact the choice needs on its own line starting 'Facts:'; other news goes to the board only"): return
         if question_repeated(data.get("transcript_path") or "", text):
             if block("asked-twice", "he has already been asked this question and has not answered (item 114): do not put it to him again; keep working on what does not depend on his answer, and end this turn with no text"): return
         if "?" in text and look_unshown(question_part(text), uses):

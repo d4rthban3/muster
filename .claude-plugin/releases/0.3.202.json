@@ -1,0 +1,35 @@
+{
+  "version": "0.3.202",
+  "changed_files": [
+    "agents/manager.md",
+    "checks/src/common.rs",
+    "checks/src/rules.rs",
+    "docs/checks.md",
+    "hooks/rules-check.py",
+    "pages/manager.md",
+    "scripts/decide.py",
+    "scripts/rules-check-selftest.py",
+    "scripts/setup-smoke.sh",
+    "skills/build-or-buy/SKILL.md",
+    "skills/manager-details/SKILL.md",
+    "skills/one-order-per-piece/SKILL.md",
+    "skills/ready-checks/SKILL.md",
+    "skills/usage-habits/SKILL.md",
+    "templates/CLAUDE.md",
+    "templates/REPORT.md",
+    "bin/",
+    "directory/",
+    "CHANGELOG.md"
+  ],
+  "affected_roles": [
+    "Manager",
+    "Builder",
+    "Inspector",
+    "Designer"
+  ],
+  "affected_platforms": [
+    "claude-code"
+  ],
+  "records_change": false,
+  "note": "lessons-rules (item 132): seven rules the owner confirmed, on the pages that bind them; an order needs a 'Who has solved this:' line; the news check allows facts a choice needs, a relay-back and a plain answer; a clicked option holding 'either' is no longer refused."
+}

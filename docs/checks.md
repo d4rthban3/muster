@@ -43,7 +43,8 @@ Kinds: refuses = the tool call or the end of the turn is refused; note = the rep
 | `news-repeat` | house rule | refuses | The owner gets one line per report, not two. |
 | `empty-line` | house rule | refuses | No empty "needs nothing from you" line. |
 | `no-news` | house rule | refuses | No PASS, DONE or progress news to the owner (item 97). An ANSWER about a thing the owner asked to be told about ("tell me when ...", "let me know when ...", "ping me when ...") passes once, on any turn. |
-| `news-with-question` | house rule | refuses | News does not ride along with a question (item 114). |
+| `order-solved` | house rule | refuses | An order carries a filled 'Who has solved this:' line (a text order, an ORDER written to a board, or the board entry a JSON order points at). On in Muster by default; another project switches it on in its profile. |
+| `news-with-question` | house rule | refuses | News does not ride along with a question (item 114). A line starting 'Facts:' carries what the choice needs and is let through; an ANSWER or RELAY BACK title on a turn he typed is let through. |
 | `pictures-first` | house rule | refuses | A question about how something looks comes after the pictures. |
 | `manager-says` | house rule | refuses | To the owner the manager says only a question, a yes he must give, or the idle card. An ANSWER about a thing the owner asked to be told about passes once, on any turn. |
 | `report-to-manager` | house rule | refuses | A report reaches the manager as a message as well as the board (item 65). A READY is the exception in Muster: it goes to the inspector, who copies the manager (see `ready-to-inspector`). |

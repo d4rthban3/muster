@@ -1,6 +1,6 @@
 ---
 name: build-or-buy
-description: Before building new plumbing, check once for a free ready-made library or service.
+description: Use what exists and prove it: search widely before building anything.
 ---
 
 # build-or-buy
@@ -8,13 +8,13 @@ description: Before building new plumbing, check once for a free ready-made libr
 A short look before building. It recommends; it does not decide, buy, install or run anything.
 
 ## When
-Before any **new** reader, parser, stream or retry handler, job, or integration. Not for small edits to existing code,
-and not for the core logic that is the point of the project.
+**Use what exists, and prove it:** every order shows who has already solved the problem, searched widely (code, data, services, people), trust judged by reading the thing, not by its size; building is last and has to be justified.
+The order's `Who has solved this:` line carries what this found. Not for small edits to existing code.
 
 ## Steps
 1. **State the need** in one sentence, and what is good enough for now: free, working, traceable to its source.
-2. **Look once, time-boxed: about 20 minutes or ten look-ups, whichever comes first.** Read the providers' own pages and
-   well-known open libraries as text. List at most five candidates. If a look-up cannot settle quickly, write "not
+2. **Search widely, time-boxed: about 20 minutes or ten look-ups at first.** Look at code, data, services and people who
+   solved it; judge trust by reading the thing itself, not by its stars or size. List at most five candidates. If a look-up cannot settle quickly, write "not
    checked" and carry on.
 3. **Label every candidate** with how far the check went: official docs read, live product tried, or only a search
    summary (a lead, not a fact), plus the date and what it assumes. Free first; a paid option is noted as information

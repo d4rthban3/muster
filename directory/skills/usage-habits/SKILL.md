@@ -16,6 +16,8 @@ for again each turn. These habits cut that cost; they never change what must be 
   and every rule in `CLAUDE.md` and `muster/CREW.md`. A saving never means skipping a check or an approval.
 - Missing stays missing: if you did not read something, say so.
 
+**Usage is watched from the first hour:** the manager reads the week's figure at the start and every hour while workers run, and tells the founder the pace the moment it would not last the week.
+
 ## Habits
 0. **Check with small exact commands** (a count, a status code, one line); reuse proof already made (the free test run on the same version) instead of repeating it; near the limit ship what passed, park the rest and say what was left out.
 1. **Read big files in part**: search, or read an offset and limit. Don't re-read a file you just edited. For the

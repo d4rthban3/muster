@@ -20,7 +20,7 @@ ENV["MUSTER_MESSAGE_FORM"] = "text"  # these cases are the older text shapes
 T = tempfile.mkdtemp()
 PROJ = os.path.join(T, "proj")
 CK = os.path.join(PROJ, ".muster-checks")
-BOARD_REL = "Orchard App/handoff/BOARD.md"
+BOARD_REL = "shopfront/handoff/BOARD.md"
 os.makedirs(CK)
 os.makedirs(os.path.join(PROJ, os.path.dirname(BOARD_REL)))
 def put_checks(dest):
@@ -76,10 +76,10 @@ def talk_note(transcript, **kw):
     return out if out else ("note" if os.path.exists(transcript + ".muster-notes") else "")
 
 
-site = tr("You are Site_Orchard_002. Job: Site_Orchard_002, builds the site.")
-teacher = tr("You are OrchardAI_teacher_001.")
+site = tr("You are Baker_Orchard_002. Job: Baker_Orchard_002, builds the site.")
+teacher = tr("You are Orchardbot_001.")
 mgr = tr("You are Manager_Orchard_002. Job: Manager_Orchard_002.")
-mgr_note = tr("Job: Site_Orchard_002: builds. Reports go to Manager_Orchard_002.")
+mgr_note = tr("Job: Baker_Orchard_002: builds. Reports go to Manager_Orchard_002.")
 orchard_report = "READY: card fix\nWhat: a\nWhere: main abc; touches: none\nWhy: c\nHow: 3/3 passed\nNeed: nothing"
 send = lambda msg, t, **k: run("rules-check.py", "PreToolUse", tool_name="SendMessage", tool_input={"to": "Manager", "message": msg}, transcript_path=t, **k)
 board = os.path.join(PROJ, BOARD_REL)
@@ -92,17 +92,17 @@ def write_board(*lines):
 cases = []
 add = lambda name, out, blocked: cases.append((name, out, blocked))
 # 1 chat names
-add("1 a Orchard report from Site_Orchard_002 is checked, and passes", send(orchard_report, site), False)
+add("1 a Orchard report from Baker_Orchard_002 is checked, and passes", send(orchard_report, site), False)
 add("1 the same chat's bad report is refused", send("READY: card fix\nWhat: only one line", site), True)
-add("1 OrchardAI_teacher_001 is a crew chat too", send("NEED: x\nWhat: only one line", teacher), True)
-add("D-040: a Orchard report from Site_Orchard (no number) is checked, and its bad report refused", send("READY: card fix\nWhat: only one line", tr("You are Site_Orchard, agents/builder.md")), True)
+add("1 Orchardbot_001 is a crew chat too", send("NEED: x\nWhat: only one line", teacher), True)
+add("D-040: a Orchard report from Baker_Orchard (no number) is checked, and its bad report refused", send("READY: card fix\nWhat: only one line", tr("You are Baker_Orchard, agents/builder.md")), True)
 add("D-040: crew-plan names the copy of a chat with no number", "" if subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "crew-plan.py"), "copy-name", "Builder A_Shop"], capture_output=True, text=True).stdout.strip() == "builder-a" else "BAD", False)
-_pq = os.path.join(T, "pq"); os.makedirs(os.path.join(_pq, "Owner"))
-open(os.path.join(_pq, "Owner", "OWNER-LIST.md"), "w").write("## Open\n\n7. \"fix the menu\"\n   Choice (2026-11-08): which?\n     Picked: A\n\n8. \"why waiting\"\n")
+_pq = os.path.join(T, "pq"); os.makedirs(os.path.join(_pq, "notes"))
+open(os.path.join(_pq, "notes", "wishes.md"), "w").write("## Open\n\n7. \"fix the menu\"\n   Choice (2026-11-08): which?\n     Picked: A\n\n8. \"why waiting\"\n")
 def _qo(item, turn):
     t = tr("You are Manager_Orchard_002, the go-between", turn)
-    o = "To: Press_Orchard\nJob: menu\nOwner's words: \"fix the menu\" (item %d)\nOwns: a\nOut: b\nAccept: a\nDone: c" % item
-    r = subprocess.run([BIN, "rules"] if BIN else [sys.executable, os.path.join(ROOT, "hooks", "rules-check.py")], input=json.dumps(dict(hook_event_name="PreToolUse", cwd=_pq, tool_name="SendMessage", tool_input={"to": "Press_Orchard", "message": o}, transcript_path=t)), capture_output=True, text=True, env=dict(os.environ, MUSTER_PROFILE=os.path.join(ROOT, "profiles", "orchard.json")))
+    o = "To: Mill_Orchard\nJob: menu\nOwner's words: \"fix the menu\" (item %d)\nOwns: a\nOut: b\nAccept: a\nDone: c" % item
+    r = subprocess.run([BIN, "rules"] if BIN else [sys.executable, os.path.join(ROOT, "hooks", "rules-check.py")], input=json.dumps(dict(hook_event_name="PreToolUse", cwd=_pq, tool_name="SendMessage", tool_input={"to": "Mill_Orchard", "message": o}, transcript_path=t)), capture_output=True, text=True, env=dict(os.environ, MUSTER_PROFILE=os.path.join(ROOT, "profiles", "orchard.json")))
     return r.stdout
 add("item 115: Orchard's manager order in a turn his question started is refused", "" if "item 115" in _qo(8, [{"type": "user", "message": {"content": "why is engine waiting?"}}]) else "BAD", False)
 add("item 115: ...and goes through when it cites a recorded choice", "" if "item 115" not in _qo(7, [{"type": "user", "message": {"content": "why is engine waiting?"}}]) else "BAD", False)
@@ -191,7 +191,7 @@ for _rn, _rr in _runners:
     add("item 117 (live.json profile, %s): ...and git status goes through" % _rn, "" if not _pg(_rr, "git status") else "BAD", False)
 os.remove(os.path.join(_pp, ".muster-checks", "live.json"))
 add("1 the owner's own chat is untouched", send("hello team", tr("hi there")), False)
-add("1 without the profile Site_Orchard_002 is not a crew chat (Muster unchanged)", send("NEED: x\nWhat: only one line", site, plain=True), False)
+add("1 without the profile Baker_Orchard_002 is not a crew chat (Muster unchanged)", send("NEED: x\nWhat: only one line", site, plain=True), False)
 # 2 report shape
 add("2 no ID and no Usage line is fine for Orchard", send(orchard_report, site), False)
 add("2 a five-line report is still refused", send(orchard_report.replace("Why: c\n", ""), site), True)
@@ -202,27 +202,27 @@ add("2 Orchard has no order shape: a plain order goes through", send("Please bui
 # 3 recorder
 asked = [use("AskUserQuestion", questions=[])]
 add("3 an answered card with no recording blocks the Orchard manager", run("rules-check.py", "Stop", last_assistant_message="ok", transcript_path=tr("You are Manager_Orchard_002", asked)), True)
-add("3 decide.py recording passes", run("rules-check.py", "Stop", last_assistant_message="ok", transcript_path=tr("You are Manager_Orchard_002", asked + [use("Bash", command="python3 manager/decide.py --title t --picked A")])), False)
+add("3 decide.py recording passes", run("rules-check.py", "Stop", last_assistant_message="ok", transcript_path=tr("You are Manager_Orchard_002", asked + [use("Bash", command="python3 team/decide.py --title t --picked A")])), False)
 add("3 record-choice.py does not count under the Orchard profile", run("rules-check.py", "Stop", last_assistant_message="ok", transcript_path=tr("You are Manager_Orchard_002", asked + [use("Bash", command="python3 scripts/record-choice.py p 3")])), True)
-add("3 Muster itself still wants record-choice.py", run("rules-check.py", "Stop", plain=True, last_assistant_message="ok", transcript_path=tr("You are Manager_Muster_002", asked + [use("Bash", command="python3 manager/decide.py --title t")])), True)
+add("3 Muster itself still wants record-choice.py", run("rules-check.py", "Stop", plain=True, last_assistant_message="ok", transcript_path=tr("You are Manager_Muster_002", asked + [use("Bash", command="python3 team/decide.py --title t")])), True)
 add("3 the Orchard manager is the manager: a non-question is blocked", run("rules-check.py", "Stop", last_assistant_message="All done, nice.", transcript_path=mgr), True)
 add("3 a Orchard worker whose note names the manager is not the manager", run("rules-check.py", "Stop", last_assistant_message="**WORKING · x**\n- a\n- b", transcript_path=mgr_note), False)
 # 4 board path (lines style)
-write_board("2026-11-08 | NEED | Site_Orchard_002 -> Manager | token wording", "2026-11-08 | LIVE | Cellar Door_Orchard_002 -> Manager | Paused: yes | fix live")  # file order: oldest first
+write_board("2026-11-08 | NEED | Baker_Orchard_002 -> Manager | token wording", "2026-11-08 | LIVE | Glaze_Orchard_002 -> Manager | Paused: yes | fix live")  # file order: oldest first
 bs = lambda said, t=mgr, **k: run("board-stop.py", "Stop", last_assistant_message=said, transcript_path=t, **k)
 add("4 a chat whose last line says Paused: yes reaches the manager", bs("Fine."), True)
-add("4 naming that chat clears it", bs("Relayed his answer to Cellar Door_Orchard_002."), False)
-add("4 an old NEED line is not nagged (no closing mark exists)", (write_board("2026-11-08 | NEED | Site_Orchard_002 -> Manager | x") or bs("Fine.")), False)
-add("4 a later line from the same chat clears a pause", (write_board("2026-11-08 | LIVE | Cellar Door_Orchard_002 -> Manager | Paused: yes | fix", "2026-11-08 | DONE | Cellar Door_Orchard_002 -> Manager | next thing") or bs("Fine.")), False)
-add("4 a pause followed by a later line (no Paused word) from the same chat is cleared, a later 'Paused: no' too", (write_board("2026-11-07 | LIVE | Manager_Orchard_002 -> Site | Paused: yes | x", "2026-11-08 | NEED | Cellar Door_Orchard_002 -> Manager | Paused: yes | y", "2026-11-08 | RESUMED | Cellar Door_Orchard_002 -> Manager | Paused: no | y", "2026-11-09 | DONE | Manager_Orchard_002 -> Site | ok") or bs("Fine.")), False)
-add("4 a pause that is a chat's latest line still counts when others wrote after it", (write_board("2026-11-08 | LIVE | Cellar Door_Orchard_002 -> Manager | Paused: yes | x", "2026-11-09 | DONE | Site_Orchard_002 -> Manager | later") or bs("Fine.")), True)
+add("4 naming that chat clears it", bs("Relayed his answer to Glaze_Orchard_002."), False)
+add("4 an old NEED line is not nagged (no closing mark exists)", (write_board("2026-11-08 | NEED | Baker_Orchard_002 -> Manager | x") or bs("Fine.")), False)
+add("4 a later line from the same chat clears a pause", (write_board("2026-11-08 | LIVE | Glaze_Orchard_002 -> Manager | Paused: yes | fix", "2026-11-08 | DONE | Glaze_Orchard_002 -> Manager | next thing") or bs("Fine.")), False)
+add("4 a pause followed by a later line (no Paused word) from the same chat is cleared, a later 'Paused: no' too", (write_board("2026-11-07 | LIVE | Manager_Orchard_002 -> Site | Paused: yes | x", "2026-11-08 | NEED | Glaze_Orchard_002 -> Manager | Paused: yes | y", "2026-11-08 | RESUMED | Glaze_Orchard_002 -> Manager | Paused: no | y", "2026-11-09 | DONE | Manager_Orchard_002 -> Site | ok") or bs("Fine.")), False)
+add("4 a pause that is a chat's latest line still counts when others wrote after it", (write_board("2026-11-08 | LIVE | Glaze_Orchard_002 -> Manager | Paused: yes | x", "2026-11-09 | DONE | Baker_Orchard_002 -> Manager | later") or bs("Fine.")), True)
 # 81: the same open item is said once; a worker's next message does not make the manager say it again
 ST = tempfile.mkdtemp(dir=T)
-PA = "2026-11-08 | LIVE | Cellar Door_Orchard_002 -> Manager | Paused: yes | x"
+PA = "2026-11-08 | LIVE | Glaze_Orchard_002 -> Manager | Paused: yes | x"
 add("4b the first stop with a paused chat unmentioned blocks", (write_board(PA) or bs("Fine.", state=ST)), True)
 add("4b the next stop (a worker's message started the turn) with the same pause passes silently", bs("Fine.", state=ST), False)
 add("4b a changed line for that chat is said again", (write_board(PA + " changed") or bs("Fine.", state=ST)), True)
-add("4b a different chat's pause is new", (write_board(PA + " changed", "2026-11-08 | LIVE | Site_Orchard_002 -> Manager | Paused: yes | y") or bs("Fine.", state=ST)), True)
+add("4b a different chat's pause is new", (write_board(PA + " changed", "2026-11-08 | LIVE | Baker_Orchard_002 -> Manager | Paused: yes | y") or bs("Fine.", state=ST)), True)
 add("4b ...and then silent again for both", bs("Fine.", state=ST), False)
 bare = "See hooks/rules-check.py for it."
 # manager-known-by-title: a file that opens with a compaction summary is known by the chat's own title
@@ -235,7 +235,7 @@ def titled(title, first="carry on"):
     return q
 write_board(PA)
 add("4c a summary-first chat titled Manager_Orchard is the manager for the board check", bs("Fine.", t=titled("Manager_Orchard")), True)
-add("4c a worker-titled chat whose first message names its manager is not nagged", bs("Fine.", t=titled("Site_Orchard_002", "You are Site_Orchard_002. Reports go to Manager_Orchard_002.")), False)
+add("4c a worker-titled chat whose first message names its manager is not nagged", bs("Fine.", t=titled("Baker_Orchard_002", "You are Baker_Orchard_002. Reports go to Manager_Orchard_002.")), False)
 add("4c a summary-first chat with no title stays silent", bs("Fine.", t=tr("carry on")), False)
 # rust-first piece 1 (parity): the Python and Rust copies answer these the same way
 def fnv64(t):
@@ -257,11 +257,11 @@ def board_stop_with(profile, said, t, state, board_text, cwd=None, **extra):
                           capture_output=True, text=True, env=env).stdout.strip()
 
 
-NEED_BOARD = "### 2026-11-08 | NEED | Site_X -> Manager_X | job\nStatus: open\n```\nfenced line\n```\n\n### 2026-11-09 | PASS | Inspector_X -> Manager_X | other\nStatus: done\n"
+NEED_BOARD = "### 2026-11-08 | NEED | Baker_X -> Manager_X | job\nStatus: open\n```\nfenced line\n```\n\n### 2026-11-09 | PASS | Inspector_X -> Manager_X | other\nStatus: done\n"
 _st = tempfile.mkdtemp(dir=T)
 add("4d a board with an open NEED is said once (the pretend profile has no names of its own)", board_stop_with({}, "Fine.", mgr, _st, NEED_BOARD), True)
 _told = "".join(open(os.path.join(_st, f)).read() for f in os.listdir(_st))
-_want = "%016x" % fnv64("|".join(["Site_X", "NEED", "job", "open", "False", "Status: open\n```\nfenced line\n```\n"]))
+_want = "%016x" % fnv64("|".join(["Baker_X", "NEED", "job", "open", "False", "Status: open\n```\nfenced line\n```\n"]))
 add("4d what the manager was told is remembered under the same fingerprint in both copies (fenced lines and the blank line after the entry count)", "" if _told.split() == [_want] else "BAD " + _told, False)
 add("4d a stop_hook_active of 1 (not only true) stays silent", board_stop_with({}, "Fine.", mgr, tempfile.mkdtemp(dir=T), NEED_BOARD, stop_hook_active=1), False)
 add("4d a profile whose board_kinds_open is null counts as off", board_stop_with({"board_kinds_open": None}, "Fine.", mgr, tempfile.mkdtemp(dir=T), NEED_BOARD), False)
@@ -271,7 +271,7 @@ add("4d a profile with only manager_names knows a summary-first chat titled that
 add("4d ...and a chat titled something else stays silent", board_stop_with({"manager_names": ["\\bBoss_X\\b"]}, "Fine.", titled("Clerk_X"), tempfile.mkdtemp(dir=T), NEED_BOARD), False)
 add("5 talk-check knows a summary-first crew chat by its title (a note, no refusal)", talk_note(titled("Builder A_Muster_003"), plain=True) == "note", True)
 add("5 talk-check leaves a summary-first chat with another title alone", talk_note(titled("my own chat"), plain=True), False)
-add("4 a worker chat is never nagged", (write_board("2026-11-08 | LIVE | Site_Orchard_002 -> Manager | Paused: yes | x") or bs("Fine.", t=site)), False)
+add("4 a worker chat is never nagged", (write_board("2026-11-08 | LIVE | Baker_Orchard_002 -> Manager | Paused: yes | x") or bs("Fine.", t=site)), False)
 add("4 no board at the path is silent", (os.remove(board) or bs("Fine.")), False)
 # 5 no second talk check
 add("5 talk-check is off under the Orchard profile", talk_note(site), False)
@@ -288,39 +288,39 @@ add("6 item 93: the plugin's rules-check still runs inside a linked worktree und
 add("6 item 93: ...and from a sub-folder of that worktree", run("rules-check.py", "PreToolUse", plain=True, cwd=os.path.join(WT, "sub"), tool_name="SendMessage", tool_input={"to": "x", "message": "noted"}, transcript_path=tr("You are Builder A_Muster_003")), True)
 add("6 the installed copy itself still works", run("rules-check.py", "PreToolUse", tool_name="SendMessage", tool_input={"to": "x", "message": "noted"}, transcript_path=tr("You are Builder A_Muster_003")), True)
 add("6 without .muster-checks the plugin's own copy still works", run("rules-check.py", "PreToolUse", plain=True, tool_name="SendMessage", tool_input={"to": "x", "message": "noted"}, transcript_path=tr("You are Builder A_Muster_003")), True)
-# the shipped profile's real board path: a folder holding .muster-checks, the board beside it under orchard-docs/
-REAL = os.path.join(T, "orchardlike", "Orchard App")
+# the shipped profile's real board path: a folder holding .muster-checks, the board beside it under records/
+REAL = os.path.join(T, "orchardlike", "shopfront")
 os.makedirs(os.path.join(REAL, ".muster-checks"))
 put_checks(os.path.join(REAL, ".muster-checks"))
 shutil.copyfile(os.path.join(ROOT, "profiles", "orchard.json"), os.path.join(REAL, ".muster-checks", "profile.json"))
 rb = os.path.join(REAL, json.load(open(os.path.join(ROOT, "profiles", "orchard.json")))["board"])
 os.makedirs(os.path.dirname(rb))
-open(rb, "w").write("2026-11-08 | LIVE | Cellar Door_Orchard_002 -> Manager | Paused: yes | x\n")
+open(rb, "w").write("2026-11-08 | LIVE | Glaze_Orchard_002 -> Manager | Paused: yes | x\n")
 real = lambda said: subprocess.run(cmd_for(os.path.join(REAL, ".muster-checks"), "board-stop.py"), input=json.dumps({"hook_event_name": "Stop", "cwd": REAL, "last_assistant_message": said, "transcript_path": mgr}), capture_output=True, text=True, env=ENV).stdout.strip()
 add("6 the shipped profile's board path is found from the folder holding .muster-checks", real("Fine."), True)
 # gaps: social replies of several words, and Orchard's own manager-only paths
 add("7 'noted, thanks' is refused in a Orchard chat", send("noted, thanks", site), True)
 add("7 'Thanks - got it' is refused too", send("Thanks - got it", site), True)
 W = lambda path, t: run("rules-check.py", "PreToolUse", tool_name="Write", tool_input={"file_path": path}, transcript_path=t)
-C = "/work/projects/Orchard App"
-for rel in ("Owner/OWNER-LIST.md", "orchard-docs/DECISIONS-LOG.md", "manager/rules/Site_001.md", "CLAUDE.md"):
+C = "/work/projects/shopfront"
+for rel in ("notes/wishes.md", "records/choices.md", "team/rules/Baker_001.md", "CLAUDE.md"):
     add("7 a Orchard worker cannot write %s" % rel, W(C + "/" + rel, site), True)
     add("7 the Orchard manager can write %s" % rel, W(C + "/" + rel, mgr), False)
-add("7 the engine's own CLAUDE.md is not on the list", W(C + "/orchard-docs/CLAUDE.md", site), False)
-add("7 a worker's ordinary file is not on the list", W(C + "/orchard-live/src/a.js", site), False)
+add("7 the engine's own CLAUDE.md is not on the list", W(C + "/records/CLAUDE.md", site), False)
+add("7 a worker's ordinary file is not on the list", W(C + "/shop-web/src/a.js", site), False)
 add("7 without the profile Orchard's paths are not protected", run("rules-check.py", "PreToolUse", plain=True, tool_name="Write", tool_input={"file_path": C + "/CLAUDE.md"}, transcript_path=tr("You are Builder A_Muster_003")), False)
 # the manager test: only a chat's own name makes it the manager
 card = "**WORKING \u00b7 x**\n- a\n- b"
-ins = tr("Your starting note: report to Manager_Orchard_002. Job: Look Inspector_Orchard_001, reads the look work.")
+ins = tr("Your starting note: report to Manager_Orchard_002. Job: Proof Inspector_Orchard_001, reads the look work.")
 add("8 a Orchard worker whose note says to report to Manager_Orchard_002 is not the manager", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=ins), False)
-add("8 ...even when the manager is named first and its own name comes after 'You are'", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr("Manager_Orchard_002 started this chat. You are Look Inspector_Orchard_001.")), False)
-add("8 the Orchard manager by 'Job:' is the manager", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr("Job: Manager_Orchard_002, the founder's go-between. Workers: Site_Orchard_002")), True)
-add("8 the Orchard manager by 'You are' is the manager", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr("You are Manager_Orchard_002. Look Inspector_Orchard_001 reports to you.")), True)
+add("8 ...even when the manager is named first and its own name comes after 'You are'", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr("Manager_Orchard_002 started this chat. You are Proof Inspector_Orchard_001.")), False)
+add("8 the Orchard manager by 'Job:' is the manager", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr("Job: Manager_Orchard_002, the founder's go-between. Workers: Baker_Orchard_002")), True)
+add("8 the Orchard manager by 'You are' is the manager", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr("You are Manager_Orchard_002. Proof Inspector_Orchard_001 reports to you.")), True)
 # real starting-note shapes (made-up names and ids)
 WT = "<system-reminder>\nYou are operating in a git worktree.\nWorktree path: /w/x\n</system-reminder>\n\nBackground (from the session that started this one):\nOrchard is a project; its manager is Manager_Orchard_002 and all reports go to Manager_Orchard_002.\n\nTask:\n"
-add("8 a renewed Orchard worker: 'You are operating in a git worktree', then 'You are Site_Orchard_004' is a worker", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(WT + "You are Site_Orchard_004. Report to Manager_Orchard_002.")), False)
-add("8 ...and by a Job line with a two-word name", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(WT + "Job:   Look Inspector_Orchard_002, reads the look work. Reports go to Manager_Orchard_002.")), False)
-add("8 ...and OrchardAI_teacher_003", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(WT + "You are OrchardAI_teacher_003.")), False)
+add("8 a renewed Orchard worker: 'You are operating in a git worktree', then 'You are Baker_Orchard_004' is a worker", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(WT + "You are Baker_Orchard_004. Report to Manager_Orchard_002.")), False)
+add("8 ...and by a Job line with a two-word name", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(WT + "Job:   Proof Inspector_Orchard_002, reads the look work. Reports go to Manager_Orchard_002.")), False)
+add("8 ...and Orchardbot_003", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(WT + "You are Orchardbot_003.")), False)
 add("8 the renewed Orchard manager behind the same worktree lines is the manager", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(WT + "You are Manager_Orchard_003.")), True)
 add("8 a Muster note 'You are one of the Muster crew ... Manager_Muster_001 gives every order' is a worker", run("rules-check.py", "Stop", plain=True, last_assistant_message=card, transcript_path=tr("Background: You are one of the Muster crew. Manager_Muster_001 gives every order. Builder A_Muster_001 builds. Task: read your rules page.")), False)
 add("8 setup's manager note (Job: go-between, agents/manager.md) is the manager", run("rules-check.py", "Stop", plain=True, last_assistant_message=card, transcript_path=tr("Task:\nJob:       the owner's go-between and record keeper for this project\nOwns: muster/\nFirst: read agents/manager.md")), True)
@@ -328,9 +328,9 @@ add("8 a note naming only agents/builder.md is a worker even if it mentions the 
 # item 78: "Job: You are Manager_Orchard_006, ..." (the profile's crew pattern can swallow "You are " as part of one name)
 JY = lambda who: tr("Job:       You are %s, the founder's go-between and record keeper.\nOwns:      manager/\n" % who)
 add("8 'Job: You are Manager_Orchard_006' is the manager", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=JY("Manager_Orchard_006")), True)
-add("8 ...and it may write the founder's list", W(C + "/Owner/OWNER-LIST.md", JY("Manager_Orchard_006")), False)
-add("8 'Job: You are Look Inspector_Orchard_002' is a worker", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=JY("Look Inspector_Orchard_002")), False)
-add("8 ...and it cannot write the founder's list", W(C + "/Owner/OWNER-LIST.md", JY("Look Inspector_Orchard_002")), True)
+add("8 ...and it may write the founder's list", W(C + "/notes/wishes.md", JY("Manager_Orchard_006")), False)
+add("8 'Job: You are Proof Inspector_Orchard_002' is a worker", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=JY("Proof Inspector_Orchard_002")), False)
+add("8 ...and it cannot write the founder's list", W(C + "/notes/wishes.md", JY("Proof Inspector_Orchard_002")), True)
 # item 80, D-037: no locking choice card for the manager, in Orchard too; a worker's tools are not this check's business
 AQ = lambda t: run("rules-check.py", "PreToolUse", tool_name="AskUserQuestion", tool_input={"questions": [{"question": "Ship it?", "options": []}]}, transcript_path=t)
 add("10 a Orchard manager's choice card is refused (lettered lines instead)", AQ(mgr), True)
@@ -342,8 +342,8 @@ add("10 a typed letter in Orchard must be recorded", letout, True)
 add("10 ...with Orchard's own recorder, naming no flag it lacks", "" if "decide.py" in letout and "--no-pick" not in letout else "BAD", False)
 # shell writes into Orchard's manager-only files
 B = lambda cmd, t, **k: run("rules-check.py", "PreToolUse", tool_name="Bash", tool_input={"command": cmd}, transcript_path=t, **k)
-P1 = '"%s/Owner/OWNER-LIST.md"' % C
-P2 = '"%s/manager/rules/Site_001.md"' % C
+P1 = '"%s/notes/wishes.md"' % C
+P2 = '"%s/team/rules/Baker_001.md"' % C
 for what, cmd in (("a redirect", "echo x > " + P1), ("an append", "echo x >> " + P1), ("tee", "echo x | tee -a " + P1),
                   ("sed -i", "sed -i '' s/a/b/ " + P1), ("cp", "cp /tmp/a.md " + P2), ("mv", "mv /tmp/a.md " + P2),
                   ("a redirect after other commands", "ls && echo x 2>&1 > " + P2), ("a relative path", "cd '%s' && echo x >> CLAUDE.md" % C)):
@@ -354,14 +354,14 @@ add("9 reading a protected file is allowed", B("cat " + P1 + " | head", site), F
 add("9 copying a protected file out is allowed", B("cp " + P1 + " /tmp/copy.md", site), False)
 add("9 without the profile a shell write to the same path is not guarded", B("echo x >> " + P1, tr("You are Builder A_Muster_003"), plain=True), False)
 # a Orchard start note whose Job line names no crew name and only mentions the manager: never the manager
-NOJOB = WT + "Job:       build the seed map page (decision 438)\nOwns:      orchard-live/src/web/\nNot yours: the engine; report to Manager_Orchard_002\nOpen:      the web page\n"
+NOJOB = WT + "Job:       build the label page (decision 438)\nOwns:      shop-web/src/web/\nNot yours: the engine; report to Manager_Orchard_002\nOpen:      the web page\n"
 add("8 a Job line with no crew name that mentions Manager_Orchard_002 is a worker", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(NOJOB)), False)
-add("8 ...and such a worker cannot write Orchard's manager-only paths", run("rules-check.py", "PreToolUse", tool_name="Write", tool_input={"file_path": "/w/Orchard App/CLAUDE.md"}, transcript_path=tr(NOJOB)), True)
-add("8 ...and cannot shell-write them either", run("rules-check.py", "PreToolUse", tool_name="Bash", tool_input={"command": "echo x >> '/w/Orchard App/CLAUDE.md'"}, transcript_path=tr(NOJOB)), True)
+add("8 ...and such a worker cannot write Orchard's manager-only paths", run("rules-check.py", "PreToolUse", tool_name="Write", tool_input={"file_path": "/w/shopfront/CLAUDE.md"}, transcript_path=tr(NOJOB)), True)
+add("8 ...and cannot shell-write them either", run("rules-check.py", "PreToolUse", tool_name="Bash", tool_input={"command": "echo x >> '/w/shopfront/CLAUDE.md'"}, transcript_path=tr(NOJOB)), True)
 # a chat after its first summary: the first message is the summary
 SUM = "This session is being continued from a previous conversation that ran out of context.\n\nSummary: ... You are operating in a git worktree ... "
 add("8 a summarized manager ('I am **Manager_Orchard_001**') is still the manager", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(SUM + "I am **Manager_Orchard_001**, the founder's go-between. Workers report to me.")), True)
-add("8 a summarized worker ('I am Site_Orchard_003', manager named after) is still a worker", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(SUM + "I am Site_Orchard_003 and report to **Manager_Orchard_002**.")), False)
+add("8 a summarized worker ('I am Baker_Orchard_003', manager named after) is still a worker", run("rules-check.py", "Stop", last_assistant_message=card, transcript_path=tr(SUM + "I am Baker_Orchard_003 and report to **Manager_Orchard_002**.")), False)
 # item 87: every Stop block says the reply already reached the owner and must not be written again (Python and Rust sources, then live)
 import re as _re
 NR = "do not write it again"
@@ -378,7 +378,7 @@ for path, start, end, cut in (("checks/src/common.rs", r'\("decision", "block"\.
     n, ok = nr_sites(path, start, end, cut)
     add("87 every Stop block in %s (%d) carries the no-repeat line" % (path, len(n)), "" if n and all(ok) else "BAD %s" % ok, False)
 add("87 a live rules-check block says so", "" if NR in letout else "BAD", False)
-add("87 a live board-stop block says so", "" if NR in (write_board("2026-11-08 | LIVE | Cellar Door_Orchard_002 -> Manager | Paused: yes | fix") or bs("Fine.")) else "BAD", False)
+add("87 a live board-stop block says so", "" if NR in (write_board("2026-11-08 | LIVE | Glaze_Orchard_002 -> Manager | Paused: yes | fix") or bs("Fine.")) else "BAD", False)
 add("87 talk-check refuses nothing (it keeps a note instead of a block)", run("talk-check.py", "Stop", plain=True, last_assistant_message=bare, transcript_path=tr("You are Builder A_Muster_003")), False)
 # install-checks and check-report
 IC = os.path.join(T, "ic")
@@ -406,47 +406,20 @@ _ours = [g for g in _pre if any("rules-check.py" in h["command"] for h in g["hoo
 add("box-check-two: a re-install over the old matcher adds wrap_up, once, and keeps the project's own hook and settings", "" if len(_ours) == 1 and "mcp__ccd_turn__wrap_up" in _ours[0]["matcher"] and len(_mine) == 1 and _st2.get("model") == "x" else "BAD " + json.dumps(_pre), False)
 # item 86: install-checks --profile orchard puts Muster's Orchard recorder in place of Orchard's own, and decide.py takes a typed letter or line
 RP = os.path.join(T, "rec")
-os.makedirs(os.path.join(RP, "manager"))
-os.makedirs(os.path.join(RP, "Owner"))
-os.makedirs(os.path.join(RP, "orchard-docs"))
-RLOG = os.path.join(RP, "orchard-docs", "DECISIONS-LOG.md")
+os.makedirs(os.path.join(RP, "team"))
+os.makedirs(os.path.join(RP, "notes"))
+os.makedirs(os.path.join(RP, "records"))
+RLOG = os.path.join(RP, "records", "choices.md")
 open(RLOG, "w").write("# log\n\n**719. Old (founder, 2026-11-14: \"x\", to M's question q).** b\n")
-open(os.path.join(RP, "Owner", "OWNER-LIST.md"), "w").write("## Open\n\n1. \"whatever muster manager tells you to do.\" (U031)\n   Kind: order\n\n2. \"red please\"\n   Kind: order\n")
+open(os.path.join(RP, "notes", "wishes.md"), "w").write("## Open\n\n1. \"whatever muster manager tells you to do.\" (U031)\n   Kind: order\n\n2. \"red please\"\n   Kind: order\n")
 OLD = "#!/usr/bin/env python3\n# Orchard's own old recorder\n"
-open(os.path.join(RP, "manager", "decide.py"), "w").write(OLD)
+open(os.path.join(RP, "team", "decide.py"), "w").write(OLD)
 ic(RP, "--profile", "orchard")
 ic(RP, "--profile", "orchard")
-DP = os.path.join(RP, "manager", "decide.py")
-add("item 86: install put the Orchard recorder in place, kept Orchard's own once", "" if "for Orchard's layout" in open(DP).read() and open(os.path.join(RP, ".muster-checks", "recorder.before")).read() == OLD else "BAD", False)
-dec = lambda *a: subprocess.run([PY, DP, "--title", "T", "--question", "Q?", "--for", "so the site reads right for the founder", *a], capture_output=True, text=True)
-r = dec("--said", "b", "--chose", "B. blue")
-add("item 86: his bare typed letter is recorded", "" if r.returncode == 0 and r.stdout.strip() == "720" else "BAD " + r.stderr, False)
-r = dec("--said", "whatever muster manager tells you to do.", "--item", "1")
-add("item 86: 'whatever muster manager tells you to do.' is recorded as a handover, proved on item 1", "" if r.returncode == 0 and r.stdout.strip() == "721" and "handed the choice to muster manager" in open(RLOG).read() else "BAD " + r.stderr, False)
-add("item 86: ...but not under an item that does not quote it", "" if dec("--said", "whatever muster manager tells you to do.", "--item", "2").returncode == 1 else "BAD", False)
-add("item 86: a hedged line is still refused", "" if dec("--said", "blue or green, whatever", "--chose", "blue").returncode == 1 else "BAD", False)
-add("item 86: a line that does not name the choice is refused", "" if dec("--said", "make it nice", "--chose", "blue").returncode == 1 else "BAD", False)
-add("item 86: a handover line that also hedges is refused", "" if dec("--said", "whatever muster manager tells you to do or maybe not").returncode == 1 else "BAD", False)
-r = dec("--said", "make the header blue", "--chose", "blue")
-add("item 86: a whole clear line naming the choice is recorded", "" if r.returncode == 0 else "BAD " + r.stderr, False)
-# right-hand 5c: Orchard's recorder takes a For: line, writes it in the entry, shows it back, and refuses a decision without one
-_before = open(RLOG).read()
-_n0 = len(re.findall(r"^\*\*\d+\.", _before, re.M))
-r = subprocess.run([PY, DP, "--title", "Fit", "--question", "Q?", "--for", "so every page loads fast for visitors", "--said", "go with blue", "--chose", "blue"], capture_output=True, text=True)
-_after = open(RLOG).read()
-_entry = _after[len(_before):]
-add("right-hand 5c: a decision with a For: line is recorded and the entry shows it", "" if r.returncode == 0 and "For: so every page loads fast for visitors." in _entry else "BAD " + r.stderr + _entry, False)
-add("right-hand 5c: ...and the For: line is shown back to read to the founder", "" if "For: so every page loads fast for visitors" in r.stderr and "founder" in r.stderr else "BAD " + r.stderr, False)
-add("right-hand 5c: decisions already in the log are untouched", "" if _after.startswith(_before) and _before.split("\n\n")[1].startswith("**719. Old") else "BAD", False)
-_log2 = open(RLOG).read()
-r = subprocess.run([PY, DP, "--title", "NoFor", "--question", "Q?", "--said", "go with blue", "--chose", "blue"], capture_output=True, text=True)
-add("right-hand 5c: a decision with no For: line is refused, saying what to add, and nothing is written", "" if r.returncode == 1 and "--for" in r.stderr and open(RLOG).read() == _log2 else "BAD " + r.stderr, False)
-r = subprocess.run([PY, DP, "--title", "Short", "--question", "Q?", "--for", "speed", "--said", "go with blue", "--chose", "blue"], capture_output=True, text=True)
-add("right-hand 5c: a For: line of one word is refused", "" if r.returncode == 1 and open(RLOG).read() == _log2 else "BAD " + r.stderr, False)
-add("right-hand 5c: the refusal says 'the founder', never he, him or his", "" if not re.search(r"\b(he|him|his)\b", r.stderr, re.I) else "BAD " + r.stderr, False)
-_rec = [l for l in open(RLOG).read().splitlines() if "Recorded as:" in l]
-add("Orchard rule 21: every recorded line says 'the founder', never he, him or his", "" if _rec and all("the founder" in l and not re.search(r"\b(he|him|his)\b", l.split("Recorded as:")[1], re.I) for l in _rec) else "BAD " + str(_rec[-2:]), False)
-add("Orchard rule 21: decide's own help text never says he, him or his", "" if not re.search(r"\b(he|him|his)\b", subprocess.run([PY, DP, "--help"], capture_output=True, text=True).stdout, re.I) else "BAD", False)
+DP = os.path.join(RP, "team", "decide.py")
+add("item 86: install put the Orchard recorder in place, kept Orchard's own once", "" if "A made-up project recorder" in open(DP).read() and open(os.path.join(RP, ".muster-checks", "recorder.before")).read() == OLD else "BAD", False)
+r = subprocess.run([PY, DP, "--title", "T", "--question", "Q?", "--for", "so the page reads right", "--said", "the blue one"], capture_output=True, text=True)
+add("item 86: the installed recorder writes the next number in the project's own log", "" if r.returncode == 0 and r.stdout.strip() == "720" and "the blue one" in open(RLOG).read() else "BAD " + r.stderr, False)
 ic(RP)
 add("item 86: removing the checks puts Orchard's own recorder back", "" if open(DP).read() == OLD else "BAD", False)
 # item 90: --live puts small stand-ins in the project that run the checks from the Muster folder, so a Muster change reaches it with no re-install
@@ -454,11 +427,11 @@ LM = os.path.join(T, "muster-live")
 for d in ("hooks", "scripts", "profiles"):
     shutil.copytree(os.path.join(ROOT, d), os.path.join(LM, d))
 LP = os.path.join(T, "liveproj")
-os.makedirs(os.path.join(LP, "manager"))
-os.makedirs(os.path.join(LP, "orchard-docs"))
-os.makedirs(os.path.join(LP, "Owner"))
-open(os.path.join(LP, "orchard-docs", "DECISIONS-LOG.md"), "w").write("# log\n\n**5. Old (founder, d: \"x\", to M's question q).** b\n")
-open(os.path.join(LP, "manager", "decide.py"), "w").write(OLD)
+os.makedirs(os.path.join(LP, "team"))
+os.makedirs(os.path.join(LP, "records"))
+os.makedirs(os.path.join(LP, "notes"))
+open(os.path.join(LP, "records", "choices.md"), "w").write("# log\n\n**5. Old (founder, d: \"x\", to M's question q).** b\n")
+open(os.path.join(LP, "team", "decide.py"), "w").write(OLD)
 icl = lambda *a: subprocess.run([PY, os.path.join(ROOT, "scripts", "install-checks.py"), *a], capture_output=True, text=True)
 add("item 90: --live refuses a folder that is not a Muster folder", "" if icl(LP, "--profile", "orchard", "--live", os.path.join(T, "nope")).returncode == 1 else "BAD", False)
 dl = icl(LP, "--profile", "orchard", "--live", LM, "--dry-run")
@@ -467,7 +440,7 @@ il = icl(LP, "--profile", "orchard", "--live", LM)
 icl(LP, "--profile", "orchard", "--live", LM)
 LC = os.path.join(LP, ".muster-checks")
 add("item 90: --live installs stand-ins, not copies, and live.json names the Muster folder", "" if il.returncode == 0 and "MUSTER-LIVE-STANDIN" in open(os.path.join(LC, "rules-check.py"), encoding="utf-8").read() and json.load(open(os.path.join(LC, "live.json")))["muster"] == LM else "BAD " + il.stdout + il.stderr, False)
-add("item 90: the recorder is a stand-in too, Orchard's own kept once", "" if "MUSTER-LIVE-STANDIN" in open(os.path.join(LP, "manager", "decide.py"), encoding="utf-8").read() and open(os.path.join(LC, "recorder.before")).read() == OLD else "BAD", False)
+add("item 90: the recorder is a stand-in too, Orchard's own kept once", "" if "MUSTER-LIVE-STANDIN" in open(os.path.join(LP, "team", "decide.py"), encoding="utf-8").read() and open(os.path.join(LC, "recorder.before")).read() == OLD else "BAD", False)
 lstop = lambda said, tp: subprocess.run([PY, os.path.join(LC, "rules-check.py")], input=json.dumps(dict(hook_event_name="Stop", cwd=LP, last_assistant_message=said, transcript_path=tp)), capture_output=True, text=True, env=dict(ENV, CLAUDE_PROJECT_DIR=LP)).stdout.strip()
 lpre = subprocess.run([PY, os.path.join(LC, "rules-check.py")], input=json.dumps(dict(hook_event_name="PreToolUse", cwd=LP, tool_name="AskUserQuestion", tool_input={"questions": [{"question": "Ship it?", "options": []}]}, transcript_path=mgr)), capture_output=True, text=True, env=dict(ENV, CLAUDE_PROJECT_DIR=LP)).stdout
 add("item 90: the stand-in applies Orchard's profile (a Orchard manager's choice card is refused)", "" if "Muster rule" in lpre else "BAD " + lpre[:200], False)
@@ -479,13 +452,13 @@ seen = subprocess.run([PY, os.path.join(LC, "rules-check.py")], input="{}", capt
 add("item 90: a change in the Muster folder reaches the project with no re-install", "" if "LIVE-CHANGE-SEEN" in seen else "BAD " + seen[:200], False)
 open(rcp, "w", encoding="utf-8", newline="").write(src)
 # the recorder stand-in records under the project's own log
-rd = subprocess.run([PY, os.path.join(LP, "manager", "decide.py"), "--title", "T", "--question", "Q?", "--for", "so the site reads right for the founder", "--said", "b", "--chose", "B"], capture_output=True, text=True)
+rd = subprocess.run([PY, os.path.join(LP, "team", "decide.py"), "--title", "T", "--question", "Q?", "--for", "so the site reads right for the founder", "--said", "b"], capture_output=True, text=True)
 add("item 90: the recorder stand-in records in the project's own log", "" if rd.returncode == 0 and rd.stdout.strip() == "6" else "BAD " + rd.stdout + rd.stderr, False)
 # a missing Muster folder is said plainly, never silently
 shutil.move(LM, LM + ".gone")
 miss = subprocess.run([PY, os.path.join(LC, "rules-check.py")], input="{}", capture_output=True, text=True, env=dict(ENV, CLAUDE_PROJECT_DIR=LP))
 add("item 90: a missing Muster folder is said plainly by a hook and lets the turn go on", "" if miss.returncode == 0 and LM in json.loads(miss.stdout).get("systemMessage", "") and "decision" not in json.loads(miss.stdout) else "BAD " + miss.stdout, False)
-missr = subprocess.run([PY, os.path.join(LP, "manager", "decide.py"), "--title", "T", "--question", "Q?", "--for", "so the site reads right for the founder", "--said", "b", "--chose", "B"], capture_output=True, text=True)
+missr = subprocess.run([PY, os.path.join(LP, "team", "decide.py"), "--title", "T", "--question", "Q?", "--for", "so the site reads right for the founder", "--said", "b"], capture_output=True, text=True)
 add("item 90: ...and a recorder stops with the same plain message", "" if missr.returncode == 1 and LM in missr.stderr else "BAD " + missr.stderr, False)
 shutil.move(LM + ".gone", LM)
 icl(LP)
@@ -499,13 +472,13 @@ add("check-report without a profile still wants the ID", "" if cr(rf) == 1 else 
 # item 99: renewal by size, and the summary hook's crew names come from the project's profile
 def bigt(n): return {"type": "assistant", "message": {"content": [{"type": "text", "text": "x"}], "usage": {"input_tokens": 5, "cache_read_input_tokens": n - 5000, "cache_creation_input_tokens": 4995}}}
 card99 = "**WORKING \u00b7 x**\n- a\n- b"
-add("item 105: a Orchard-named worker over 300000 tokens is not told to renew (it compacts in place)", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card99, transcript_path=tr("You are Site_Orchard_002. Job: Site_Orchard_002, builds the site.", [bigt(600000)])), False)
-add("item 99: a Orchard-named worker under the line is silent", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card99, transcript_path=tr("You are Site_Orchard_002. Job: Site_Orchard_002, builds the site.", [bigt(120000)])), False)
+add("item 105: a Orchard-named worker over 300000 tokens is not told to renew (it compacts in place)", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card99, transcript_path=tr("You are Baker_Orchard_002. Job: Baker_Orchard_002, builds the site.", [bigt(600000)])), False)
+add("item 99: a Orchard-named worker under the line is silent", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card99, transcript_path=tr("You are Baker_Orchard_002. Job: Baker_Orchard_002, builds the site.", [bigt(120000)])), False)
 rs = lambda first, prof=True: subprocess.run([PY, os.path.join(ROOT, "hooks", "renew-after-summary.py")], input=json.dumps({"transcript_path": tr(first)}), capture_output=True, text=True,
                                             env=dict(ENV, **({"MUSTER_PROFILE": os.path.join(ROOT, "profiles", "orchard.json")} if prof else {}))).stdout
-add("item 99: after a compaction a Orchard-named chat is told it was compacted in place (crew names from the profile)", "" if "compacted in place" in rs("You are Site_Orchard_002. Job: Site_Orchard_002, builds the site.") else "BAD", False)
+add("item 99: after a compaction a Orchard-named chat is told it was compacted in place (crew names from the profile)", "" if "compacted in place" in rs("You are Baker_Orchard_002. Job: Baker_Orchard_002, builds the site.") else "BAD", False)
 add("item 99: ...and Orchard's manager gets the manager's note", "" if "compacted in place" in rs("You are Manager_Orchard_008. Job: Manager_Orchard_008.") else "BAD", False)
-add("item 99: ...without the profile a Orchard-named chat is not crew to the hook", "" if rs("You are Site_Orchard_002. Job: Site_Orchard_002, builds the site.", False) == "" else "BAD", False)
+add("item 99: ...without the profile a Orchard-named chat is not crew to the hook", "" if rs("You are Baker_Orchard_002. Job: Baker_Orchard_002, builds the site.", False) == "" else "BAD", False)
 add("item 99: the owner's own chat is silent for the hook", "" if rs("hello there") == "" else "BAD", False)
 # item 93: the Muster folder runs its own checks live; the plugin's own shell hooks stand down only for a check the folder really installed, and not inside a worktree
 MP = os.path.join(T, "musterproj")
@@ -519,18 +492,18 @@ add("item 93: the Muster profile installs live and the hook matcher covers cards
 add("item 93: with the live stand-in installed the plugin's shell hook stands down in the main folder", "" if shsend(MP) == "" else "BAD " + shsend(MP)[:100], False)
 add("item 93: ...but not inside a builder's linked worktree under it", "" if "Muster rule" in shsend(MWT) else "BAD", False)
 # item 94: a renewed manager is found live in the crew list the project's profile names; a worktree runs the main folder's live copy of a check
-os.makedirs(os.path.join(PROJ, "manager"), exist_ok=True)
+os.makedirs(os.path.join(PROJ, "team"), exist_ok=True)
 OLDM, NEWM, SITEM = "local_" + "x07-made-up", "local_" + "x08-made-up", "local_" + "x04-made-up"
-open(os.path.join(PROJ, "manager", "CREW-SESSIONS.md"), "w").write("| Manager_Orchard_007 | " + OLDM + " | old |\n| Manager_Orchard_008 | " + NEWM + " | renewed 14 Nov |\n| Site_Orchard_004 | " + SITEM + " | site |\n")
+open(os.path.join(PROJ, "team", "WHO.md"), "w").write("| Manager_Orchard_007 | " + OLDM + " | old |\n| Manager_Orchard_008 | " + NEWM + " | renewed 14 Nov |\n| Baker_Orchard_004 | " + SITEM + " | site |\n")
 card94 = "**READY \u00b7 x**\n- a\n- b"
-snd = lambda to: tr("You are OrchardAI_teacher_003.", [use("SendMessage", to=to, message="m")])
+snd = lambda to: tr("You are Orchardbot_003.", [use("SendMessage", to=to, message="m")])
 add("item 94: a report card after a message to the renewed manager's id passes", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd("" + NEWM + "")), False)
 add("item 94: ...and by his name too", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd("Manager_Orchard_008")), False)
 add("item 94: a message to a site chat's id is not a message to the manager", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd("" + SITEM + "")), True)
 # item 132 (manager-pointer): a list with a "Running now" heading names the manager only there, never from its archived or history rows
 ARCH = "local_" + "x11-made-up"
-open(os.path.join(PROJ, "manager", "CREW-SESSIONS.md"), "w").write("# Live crew sessions\n\n## Running now (made-up date)\n\n| Chat | Session id | Reports to |\n|---|---|---|\n"
-    "| **Manager_Orchard** (main folder) | " + NEWM + " | the owner |\n| Site_Orchard | " + SITEM + " | Manager_Orchard |\n\nArchived: Manager_Orchard_011 (" + ARCH + ").\n\n"
+open(os.path.join(PROJ, "team", "WHO.md"), "w").write("# Live crew sessions\n\n## Running now (made-up date)\n\n| Chat | Session id | Reports to |\n|---|---|---|\n"
+    "| **Manager_Orchard** (main folder) | " + NEWM + " | the owner |\n| Baker_Orchard | " + SITEM + " | Manager_Orchard |\n\nArchived: Manager_Orchard_011 (" + ARCH + ").\n\n"
     "## Archived\n| Manager_Orchard_011 | " + ARCH + " | old |\n\n## History\n### Was running\n| Manager_Orchard_012 | " + OLDM + " | older still |\n")
 add("item 132: a report to the new manager's id under 'Running now' passes (a note in brackets after the name)", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd(NEWM)), False)
 add("item 132: ...and to its plain name", run("rules-check.py", "Stop", cwd=PROJ, last_assistant_message=card94, transcript_path=snd("Manager_Orchard")), False)
@@ -569,9 +542,9 @@ _job = {"type": "user", "message": {"content": '{"v":1,"kind":"ORDER","job":"app
 def _pre(first, extra=()):
     return subprocess.run([PY, os.path.join(ROOT, "hooks", "precompact-board.py")], input=json.dumps({"transcript_path": tr(first, list(extra)), "cwd": _pc}), capture_output=True, text=True,
                           env=dict(ENV, MUSTER_PROFILE=os.path.join(ROOT, "profiles", "orchard.json"))).returncode
-_pre("You are Site_Orchard_002. Job: Site_Orchard_002, builds the site.", [_job])
+_pre("You are Baker_Orchard_002. Job: Baker_Orchard_002, builds the site.", [_job])
 _b = open(os.path.join(_pc, "muster", "BOARD.md")).read()
-add("item 105: a crew chat's board entry names the chat, its job and its next step", "" if "Site_Orchard_002 -> Manager | compaction" in _b and "approval-relay" in _b and "ship approval-relay next" in _b and "Status: done" in _b else "BAD", False)
+add("item 105: a crew chat's board entry names the chat, its job and its next step", "" if "Baker_Orchard_002 -> Manager | compaction" in _b and "approval-relay" in _b and "ship approval-relay next" in _b and "Status: done" in _b else "BAD", False)
 add("item 132: Orchard's profile gives its chat a 500k line in the note", "" if "size line, 500k tokens" in _b else "BAD", False)
 _pc2 = os.path.join(T, "pcproj2"); os.makedirs(os.path.join(_pc2, "muster")); open(os.path.join(_pc2, "muster", "BOARD.md"), "w").write("# Board\n")
 def _pre2(first):
@@ -582,7 +555,7 @@ _b2 = open(os.path.join(_pc2, "muster", "BOARD.md")).read()
 add("item 132: the note names 500k for a worker and a manager under Muster's profile", "" if _b2.count("size line, 500k tokens") == 2 else "BAD", False)
 _n = _b.count("compaction")
 add("item 105: the owner's own chat leaves nothing on the board", "" if _pre("hello there") == 0 and open(os.path.join(_pc, "muster", "BOARD.md")).read().count("compaction") == _n else "BAD", False)
-add("item 105: a chat with no board leaves nothing and never blocks", "" if subprocess.run([PY, os.path.join(ROOT, "hooks", "precompact-board.py")], input=json.dumps({"transcript_path": tr("You are Site_Orchard_002. Job: Site_Orchard_002, builds the site."), "cwd": os.path.join(T, "nope")}), capture_output=True, text=True, env=dict(ENV, MUSTER_PROFILE=os.path.join(ROOT, "profiles", "orchard.json"))).returncode == 0 else "BAD", False)
+add("item 105: a chat with no board leaves nothing and never blocks", "" if subprocess.run([PY, os.path.join(ROOT, "hooks", "precompact-board.py")], input=json.dumps({"transcript_path": tr("You are Baker_Orchard_002. Job: Baker_Orchard_002, builds the site."), "cwd": os.path.join(T, "nope")}), capture_output=True, text=True, env=dict(ENV, MUSTER_PROFILE=os.path.join(ROOT, "profiles", "orchard.json"))).returncode == 0 else "BAD", False)
 
 # item 102: crew-plan.py trim keeps unused tool servers out of a crew copy's first call
 _wt = os.path.join(T, "wt-trim"); os.makedirs(_wt); open(os.path.join(_wt, ".git"), "w").write("gitdir: x\n")

@@ -40,9 +40,9 @@ def muster(program=None, stub=None):
 
 def project(m):
     p = os.path.join(tempfile.mkdtemp(dir=T), "proj")
-    os.makedirs(os.path.join(p, "manager")); os.makedirs(os.path.join(p, "muster")); os.makedirs(os.path.join(p, "Owner"))
-    os.makedirs(os.path.join(p, "orchard-docs"))
-    open(os.path.join(p, "orchard-docs", "DECISIONS-LOG.md"), "w").write("# log\n")
+    os.makedirs(os.path.join(p, "manager")); os.makedirs(os.path.join(p, "muster")); os.makedirs(os.path.join(p, "notes"))
+    os.makedirs(os.path.join(p, "records"))
+    open(os.path.join(p, "records", "choices.md"), "w").write("# log\n")
     open(os.path.join(p, "muster", "BOARD.md"), "w").write("# Board\n")
     r = subprocess.run([PY, os.path.join(ROOT, "scripts", "install-checks.py"), p, "--profile", "orchard", "--live", m], capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stdout + r.stderr
@@ -150,8 +150,8 @@ if BIN:
         ("the owner's own chat is silent", {"hook_event_name": "PreToolUse", "cwd": pr_, "tool_name": "Bash", "tool_input": {"command": "ls"}, "transcript_path": tr("hello there")}, "rules-check"),
         ("the talk check", {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": "Done. See /tmp/x.py", "transcript_path": mgr}, "talk-check"),
         ("the board stop", {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": "ok", "transcript_path": mgr}, "board-stop"),
-        ("the worker queue", {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": "ok", "transcript_path": tr("You are Site_Orchard_002. Job: Site_Orchard_002.")}, "worker-queue-check"),
-        ("the renew hook after a summary", {"transcript_path": tr("You are Site_Orchard_002. Job: Site_Orchard_002, builds the site.")}, "renew-after-summary"),
+        ("the worker queue", {"hook_event_name": "Stop", "cwd": pr_, "last_assistant_message": "ok", "transcript_path": tr("You are Baker_Orchard_002. Job: Baker_Orchard_002.")}, "worker-queue-check"),
+        ("the renew hook after a summary", {"transcript_path": tr("You are Baker_Orchard_002. Job: Baker_Orchard_002, builds the site.")}, "renew-after-summary"),
     ]
     for label, ev, name in events:
         a = run(pr_, name, ev); b = run(pr_, name, ev, ext="py")
@@ -166,9 +166,9 @@ if BIN:
         "**ASK \u00b7 coverage now**\n\nOn the live list 280 coins show coverage, average 45%.\n- ***A.*** Keep the order as it stands. *(my pick)*\n- ***B.*** Put the X scan ahead.",
         "**ASK \u00b7 coverage now**\n\nWhich first?\n\n***A.*** Keep the order. *(my pick)* because it is small\n\n***B.*** Put the X scan ahead.",
         "Coverage order: A (bot signs next, as ordered) or B (X scan and callouts first)?",
-        "Working: Stalls_Orchard on ios-build-34.",
-        "Working: Cellar Cards on the Gill Sans badge fix, and Press on cider piece 1. The Seed Map names question is waiting for you.",
-        "Working: Engine on new-data-keys, waiting for your save.",
+        "Working: Counter_Orchard on ios-build-34.",
+        "Working: Glaze on the Gill Sans badge fix, and Mill on cider piece 1. The label names question is waiting for you.",
+        "Working: Mill on new-recipe-cards, waiting for your save.",
         "Noted.", "**YES NEEDED \u00b7 fonts**\n\nType A in its own chat.",
     ]
     for tx in orchard_texts:

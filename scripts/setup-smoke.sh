@@ -317,7 +317,7 @@ $PY "$CP" inspectors 4 --project Shop | grep -q "inspectors=2" || fail "4 builde
 $PY "$CP" inspectors 4 --project Shop | grep -q "Inspector B_Shop_001 <- Builder D" || fail "builder D must go to the second inspector"
 $PY "$CP" inspectors 7 --project Shop | grep -q "inspectors=3" || fail "7 builders must need 3 inspectors"
 [ "$($PY "$CP" copy-name "Builder A_Shop_002")" = "builder-a-002" ] || fail "copy-name wrong"
-$PY "$CP" check-copy "Press_Orchard_003" ".claude/worktrees/build-inspector-003" >/dev/null 2>&1 && fail "a renewed chat was allowed into another role's copy"
+$PY "$CP" check-copy "Mill_Orchard_003" ".claude/worktrees/build-inspector-003" >/dev/null 2>&1 && fail "a renewed chat was allowed into another role's copy"
 $PY "$CP" check-copy "Builder A_Shop_002" ".claude/worktrees/builder-a-002" | grep -q "^OK" || fail "a correctly named copy was refused"
 SZ="$SCRATCH/size"; mkdir -p "$SZ" && (cd "$SZ" && git init -q -b main && git config user.name t && git config user.email t@localhost && echo a > a.txt && git add -A && git commit -q -m one && echo b >> a.txt && git commit -q -am two && mkdir engine && echo x > engine/e.py && git add -A && git commit -q -m three)
 $PY "$CP" size HEAD~2 HEAD~1 --repo "$(native "$SZ")" | grep -q "^SMALL" || fail "a one-line text change was not SMALL"

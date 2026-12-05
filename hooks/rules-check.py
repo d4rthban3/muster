@@ -1242,7 +1242,7 @@ def recorder_path(root):
 
 
 def status_line(t):
-    """Item 123: while the crew works and nothing needs the owner, ONE status line is allowed: "Working: Press on tree-list-seed, Site on picking-days-show"."""
+    """Item 123: while the crew works and nothing needs the owner, ONE status line is allowed: "Working: Mill on tree-list-seed, Baker on picking-days-show"."""
     t = t.strip()
     return len(t.splitlines()) == 1 and len(t) <= 300 and re.match(r"Working: \S.* on \S", t) is not None
 

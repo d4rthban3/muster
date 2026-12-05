@@ -13,5 +13,5 @@
     "claude-code"
   ],
   "records_change": false,
-  "note": "recorder-for-line: the other project's recorder stand-in (the private recorder, installed as manager/decide.py through the private project profile) takes a required --for line (one plain sentence, at least three words), writes it as 'For: ...' in the log entry and shows it back to read to the founder; a decision with no For: line is refused with a plain message saying what to add and nothing is written. Entries already in the other project's log are untouched. Reaches the other project by the usual install step, run by Manager_Orchard."
+  "note": "recorder-for-line: the other project's recorder stand-in (the private recorder, installed as team/decide.py through the private project profile) takes a required --for line (one plain sentence, at least three words), writes it as 'For: ...' in the log entry and shows it back to read to the founder; a decision with no For: line is refused with a plain message saying what to add and nothing is written. Entries already in the other project's log are untouched. Reaches the other project by the usual install step, run by Manager_Orchard."
 }

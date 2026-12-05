@@ -404,7 +404,7 @@ fn look_unshown(question: &str, uses: &[Value]) -> bool { (is(&rei(LOOK), questi
 /// Group check (item 79): a chat really started this turn (not a card that only proposes one) must be followed by move_sessions into the
 /// project's group and then a list_sessions read-back.
 /// Item 97: what a manager may say to the owner: a lettered question, a yes he must give, the idle card (never "type in <chat>", item 103).
-/// Item 123: while the crew works and nothing needs the owner, ONE status line is allowed: "Working: Press on tree-list-seed, Site on picking-days-show".
+/// Item 123: while the crew works and nothing needs the owner, ONE status line is allowed: "Working: Mill on tree-list-seed, Baker on picking-days-show".
 fn status_line(t: &str) -> bool {
     let t = t.trim();
     t.lines().count() == 1 && t.chars().count() <= 300 && is(&re(r"^Working: \S.* on \S"), t)
@@ -678,7 +678,7 @@ fn pretool(c: &Ctx, data: &Value, manager: bool) {
     if tool == "SendMessage" { return send_message(c, data, inp, &root, manager); }
     if tool == "Agent" || tool == "Task" { return helper_problem(inp, manager); }
     if tool.ends_with("start_session") {
-        // a started chat's card title is its final name: "Start Press_Orchard_006" would stay (item 69)
+        // a started chat's card title is its final name: "Start Mill_Orchard_006" would stay (item 69)
         let t = s(inp, "title");
         if is(&rei(r"^\s*start\s+\S+_\S+?(?:_\d{3})?\s*$"), t) { if deny("start-title", &format!("a started chat's card title is its final name: use the worker's full name without a prefix (not \"{t}\")")) { return; } }
         return;

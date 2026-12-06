@@ -1912,7 +1912,7 @@ def stop(data, manager):
         if len(re.findall(r"^\*\*\*[A-D]\.\*\*\*", text, re.M)) >= 2 and not re.search(r"\bmy pick\b", text, re.I):
             if block("pick-marked", "every lettered question carries your pick: mark one choice *(my pick)* and give a one-line reason, looks included; a pick is advice only and nothing is ordered until he answers (item 100)"): return
         if len(re.findall(r"^\*\*\*[A-D]\.\*\*\*", text, re.M)) >= 2 and not title_above_choices(text):
-            note_add(data.get("transcript_path") or "", "note-heading", "a question to the owner opens with a bold heading line 'WORD \u00b7 job' (like **ASK \u00b7 score-audit**) above the lettered choices, so it draws as a card (item 120)")
+            note_add(data.get("transcript_path") or "", "note-heading", "a question to the owner opens with a bold heading line 'WORD \u00b7 job' (like **ASK \u00b7 price-list**) above the lettered choices, so it draws as a card (item 120)")
         if re.search(r"\btype (?:it |your \w+ |anything )?in (?:the |that |this )?[\w .-]*\b(?:chat|window)\b", text, re.I):
             if block("no-send-owner", "never send the owner to type in a worker's chat (item 103): carrying his approval is your job; forward his quoted go to the worker that asked, by message, and say nothing to him"): return
         if title == "VIEW" or (title in ("ANSWER", "RELAY BACK") and not peer_started(data.get("transcript_path") or "") and not is_news(text)) or (title == "ANSWER" and (owner_asked(data.get("transcript_path") or "") or told_when_asked(data.get("transcript_path") or "", text))):

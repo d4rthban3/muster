@@ -2,6 +2,7 @@
   "version": "0.3.201",
   "changed_files": [
     ".claude-plugin/marketplace.json",
+    ".claude-plugin/releases/0.3.100.json",
     ".claude-plugin/plugin.json",
     ".github/workflows/setup-test.yml",
     ".gitignore",

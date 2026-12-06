@@ -1,0 +1,24 @@
+{
+  "version": "0.3.203",
+  "changed_files": [
+    "look/group.ts",
+    "look/register.tsx",
+    "look/look.test.tsx",
+    "screenshots/look/click-plain-text/",
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    "directory/",
+    "CHANGELOG.md"
+  ],
+  "affected_roles": [
+    "Manager",
+    "Builder",
+    "Designer",
+    "Inspector"
+  ],
+  "affected_platforms": [
+    "claude-code"
+  ],
+  "records_change": false,
+  "note": "click-plain-text (item 132): a click on a lettered choice now puts only the letter and the choice's own words in the chat box, without the crew's pick note or its reason. Answers sent the older ways are still recognised."
+}

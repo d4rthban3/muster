@@ -2,6 +2,10 @@
 
 Each version names which workers it affects.
 
+## 0.3.203
+Affects: everyone who clicks a choice on a card.
+click-plain-text (item 132): a click on a lettered choice now puts only the letter and the choice's own words in the chat box, without the crew's pick note or its reason. Answers sent the older ways are still recognised.
+
 ## 0.3.202
 Affects: every crew; the manager most.
 lessons-rules (item 132): seven rules the owner confirmed are on the pages that bind them (usage from the first hour; the whole crew used; a question says what it covers; a relay-back gives the principle; use what exists and prove it; done is measured as a visitor gets it; one sentence when the owner must act). An order now needs a filled "Who has solved this:" line (on in Muster; other projects switch it on). The news check lets through facts a choice needs (lines starting "Facts:"), a "RELAY BACK" reply and a plain "ANSWER" with no progress news on a turn the owner typed. The recorder no longer refuses a clicked option whose own words hold "either".

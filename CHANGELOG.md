@@ -396,7 +396,7 @@ Blocking hooks: guard against git reset/stash in protected folders, key leaks, a
 
 ## 0.3.100
 Affects: see .claude-plugin/releases/0.3.100.json.
-Item 116: chips with a clean thin border like the launchpad filters; one unbroken left rule that stops at the question's end
+Item 116: chips with a clean thin border like the page filters; one unbroken left rule that stops at the question's end
 
 ## 0.3.99
 Affects: see .claude-plugin/releases/0.3.99.json.

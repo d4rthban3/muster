@@ -1079,7 +1079,7 @@ fn stop(c: &Ctx, data: &Value, manager: bool) {
             if block("pick-marked", "every lettered question carries your pick: mark one choice *(my pick)* and give a one-line reason, looks included; a pick is advice only and nothing is ordered until he answers (item 100)") { return; }
         }
         if re(r"(?m)^\*\*\*[A-D]\.\*\*\*").find_iter(text).count() >= 2 && !title_above_choices(text) {
-            note_add(tpath, "note-heading", "a question to the owner opens with a bold heading line 'WORD \u{b7} job' (like **ASK \u{b7} score-audit**) above the lettered choices, so it draws as a card (item 120)");
+            note_add(tpath, "note-heading", "a question to the owner opens with a bold heading line 'WORD \u{b7} job' (like **ASK \u{b7} price-list**) above the lettered choices, so it draws as a card (item 120)");
         }
         if text.contains('?') && look_unshown(&question_part(text), &uses) {
             if block("pictures-first", "a question about how something looks comes after the pictures: show them to him first in this turn (send-file with render, or card previews), then ask") { return; }

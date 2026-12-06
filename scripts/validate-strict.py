@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""strict-backdrop: `claude plugin validate --strict` treats every warning as an error. The owner accepted ONE known warning (the look
-panel's ui.render{component=Backdrop}, "no component is named Backdrop"); any other warning, or any error, must still fail.
+"""strict-backdrop: `claude plugin validate --strict` treats every warning as an error. The owner accepted TWO known warnings (the look
+panel's ui.render{component=Backdrop}, "no component is named Backdrop"; and, until the programs move out of bin/, "bin: claude.ai
+refuses a plugin with files in its bin/ folder"); any other warning, or any error, must still fail.
 
 Usage: validate-strict.py [folder]            run the validator on the folder (default .) and judge it
        validate-strict.py --from FILE --rc N  judge saved validator output and exit code (the tests use this)
-Exit 0: the validator passed, or its only warning is the known Backdrop one. Exit 1: anything else (the output is printed)."""
+Exit 0: the validator passed, or its only warnings are the known ones. Exit 1: anything else (the output is printed)."""
 import re
 import subprocess
 import sys
 
-KNOWN = re.compile(r"component=Backdrop\}: no component is named Backdrop\b")
+KNOWN = re.compile(r"component=Backdrop\}: no component is named Backdrop\b|^❯ bin: claude\.ai refuses a plugin with files in its bin/ folder")
 
 
 def judge(text, rc):
@@ -35,8 +36,8 @@ def judge(text, rc):
         return False, "could not read all %d warnings" % n
     other = [w for w in warns if not KNOWN.search(w)]
     if other:
-        return False, "a warning other than the known Backdrop one: " + other[0]
-    return True, "only the known Backdrop warning (accepted by the owner)"
+        return False, "a warning other than the known ones: " + other[0]
+    return True, "only known warnings (accepted by the owner)"
 
 
 def main():

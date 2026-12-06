@@ -35,6 +35,7 @@
     "scripts/setup-smoke.sh",
     "scripts/ship.sh",
     "scripts/small-hooks-selftest.py",
+    "scripts/validate-strict.py",
     "scripts/worker-queue-check-selftest.py",
     "scripts/worker-queue-check.py",
     "skills/board-digest/scripts/board_archive.py",

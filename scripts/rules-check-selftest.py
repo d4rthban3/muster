@@ -741,6 +741,8 @@ cases += [
     ("lessons: a plain ANSWER with no progress news on a turn he typed (no question) is let through", run("Stop", last_assistant_message=ANS, transcript_path=tr(MG, TYPED)), False),
     ("lessons: ...but an ANSWER there that brings progress news is refused", run("Stop", last_assistant_message="**ANSWER \u00b7 slow-build**\n\nThe menu fix has PASS and is shipped.", transcript_path=tr(MG, TYPED)), True),
     ("lessons: a RELAY BACK on a turn he typed is let through", run("Stop", last_assistant_message="**RELAY BACK \u00b7 slow-build**\n\n" + LONG, transcript_path=tr(MG, TYPED)), False),
+    ("lessons: progress news under a RELAY BACK title on a typed turn is refused", run("Stop", last_assistant_message="**RELAY BACK \u00b7 build**\n\nThe footer fix PASSED and is shipped. The builder finished the menu too.", transcript_path=tr(MG, TYPED)), True),
+    ("lessons: a bulleted bold 'Facts:' line counts too", run("Stop", last_assistant_message="**ASK \u00b7 menu**\n\n- **Facts**: the menu fix has passed and is shipped.\n\n***A.*** ship the footer next (my pick): it is small\n\n***B.*** wait for the next piece", transcript_path=tr(MG, [said("go"), usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
     ("lessons: a RELAY BACK on a turn another chat started is refused", run("Stop", last_assistant_message="**RELAY BACK \u00b7 slow-build**\n\n" + LONG, transcript_path=tr(MG, ASKED + PEERT)), True),
     ("lessons: a question with each fact it needs on a 'Facts:' line passes the news check", run("Stop", last_assistant_message="**ASK \u00b7 menu**\n\nFacts: the menu fix has passed and is shipped.\n\n***A.*** ship the footer next (my pick): it is small\n\n***B.*** wait for the next piece", transcript_path=tr(MG, [said("go"), usr("<cross-session-message from=x>PASS</cross-session-message>")])), False),
     ("lessons: ...the same facts without 'Facts:' are still refused", run("Stop", last_assistant_message="**ASK \u00b7 menu**\n\nThe menu fix has passed and is shipped.\n\n***A.*** ship the footer next (my pick): it is small\n\n***B.*** wait for the next piece", transcript_path=tr(MG, [said("go"), usr("<cross-session-message from=x>PASS</cross-session-message>")])), True),
@@ -869,6 +871,7 @@ _noline = _board_order("tests green"); _noline = dict(_noline, content=_noline["
 _txt = _text_order("tests green")
 for _what, _o, _hit in (("an order written to the board without the line is refused", _order_out(_who, "Write", _noline), True),
                         ("...with the line it is written", _order_out(_who, "Write", _board_order("tests green")), False),
+                        ("a whole-file write: a new order without the line is refused though an older one has it", _order_out(_who, "Write", dict(_noline, content=_board_order("old")["content"].replace("### ORDER", "### older ORDER") + _noline["content"])), True),
                         ("a text order without the line is refused", _order_out(_who, "SendMessage", dict(_txt, message=_txt["message"].replace("Who has solved this: nobody found\n", ""))), True),
                         ("...with the line it is sent", _order_out(_who, "SendMessage", _txt), False),
                         ):

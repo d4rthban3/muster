@@ -834,6 +834,22 @@ def board_order_unsolved(root, job):
     return last is not None and solved_missing(last)
 
 
+def new_order_unsolved(path, text):
+    """True when the text brings a new ORDER entry (a '### ' heading the file does not hold yet, with a Do: line) that has no 'Who has solved this:' line;
+    older entries in a whole-file write neither count for it nor against it."""
+    try:
+        old = open(path, encoding="utf-8").read()
+    except OSError:
+        old = ""
+    for block in re.split(r"(?m)^(?=### )", text):
+        head = block.splitlines()[0] if block else ""
+        if head.startswith("### ") and head in old.splitlines():
+            continue
+        if board_order_lines(block) and re.search(r"(?m)^Do[^:\n]*:", block) and solved_missing(block):
+            return True
+    return False
+
+
 def board_order_lines(text):
     """The Accept: and Do: lines of an ORDER entry written to a board (empty when the text holds no ORDER header)."""
     t = str(text or "")
@@ -1199,7 +1215,7 @@ def pretool(data, manager):
     if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
         _ot = " ".join(str(inp.get(k, "")) for k in ("content", "new_string"))
         _ol = board_order_lines(_ot)
-        if os.path.basename(str(inp.get("file_path", ""))) == "BOARD.md" and re.search(r"(?m)^Do[^:\n]*:", _ol) and solved_missing(_ot):
+        if os.path.basename(str(inp.get("file_path", ""))) == "BOARD.md" and new_order_unsolved(str(inp.get("file_path", "")), _ot):
             if deny("order-solved", SOLVED_WHY): return
         if _ol and timed_wait_in_order(_ol):
             note_add(data.get("transcript_path") or "", "note-timed-wait", TIMED_NOTE)
@@ -1446,12 +1462,15 @@ def question_repeated(path, text):
     return any(same_question(mine, k) for k, _ in seen)
 
 
+FACTS_LINE = re.compile(r"^\s*(?:[-*\u2022]\s+)?(?:\*\*)?Facts(?:\*\*)?:")
+
+
 def news_with_question(text):
     """Item 114: news words on a line that is neither a choice nor a question, in a reply that carries a lettered question."""
     if len(CHOICE_LINE.findall(text)) < 2:
         return False
     for ln in text.splitlines():
-        if CHOICE_LINE.match(ln.strip()) or "?" in ln or ln.lstrip().startswith("Facts:"):  # the facts a choice needs
+        if CHOICE_LINE.match(ln.strip()) or "?" in ln or FACTS_LINE.match(ln):  # the facts a choice needs (bold or bulleted too)
             continue
         if is_news(ln):
             return True
@@ -1896,7 +1915,7 @@ def stop(data, manager):
             note_add(data.get("transcript_path") or "", "note-heading", "a question to the owner opens with a bold heading line 'WORD \u00b7 job' (like **ASK \u00b7 score-audit**) above the lettered choices, so it draws as a card (item 120)")
         if re.search(r"\btype (?:it |your \w+ |anything )?in (?:the |that |this )?[\w .-]*\b(?:chat|window)\b", text, re.I):
             if block("no-send-owner", "never send the owner to type in a worker's chat (item 103): carrying his approval is your job; forward his quoted go to the worker that asked, by message, and say nothing to him"): return
-        if title == "VIEW" or (title == "RELAY BACK" and not peer_started(data.get("transcript_path") or "")) or (title == "ANSWER" and not peer_started(data.get("transcript_path") or "") and not is_news(text)) or (title == "ANSWER" and (owner_asked(data.get("transcript_path") or "") or told_when_asked(data.get("transcript_path") or "", text))):
+        if title == "VIEW" or (title in ("ANSWER", "RELAY BACK") and not peer_started(data.get("transcript_path") or "") and not is_news(text)) or (title == "ANSWER" and (owner_asked(data.get("transcript_path") or "") or told_when_asked(data.get("transcript_path") or "", text))):
             # right-hand part 2: an answer to his question (on a turn he started with one) and a view (on any turn) are let through at any length; the hard stops above and below stay
             if title == "VIEW" and question_repeated(data.get("transcript_path") or "", text):
                 if block("asked-twice", "he has already been asked this question and has not answered (item 114): do not put it to him again; keep working on what does not depend on his answer, and end this turn with no text"): return

@@ -103,7 +103,8 @@ else:
     hedge = re.search(r"\b(or|maybe|perhaps|whatever|either|any of|not sure|you choose|you pick|up to you|your call|surprise me)\b", norm(a.said))
     named = [o for o in a.others if o and norm(o) in norm(a.said)]
     # a click on a choice sends the option's own words as his line: a recorded option's wording is not his hesitation (an option may say "either")
-    clicked = any(strip(a.said) == strip(o) for l in block if norm(l).startswith("options:") for o in l.split(":", 1)[1].split(" | "))
+    words = lambda s: strip(re.split(r"\s*\*?\(\*?my pick", s, flags=re.I)[0])  # a click sends the letter and the words, without the pick note
+    clicked = any(words(a.said) == words(o) for l in block if norm(l).startswith("options:") for o in l.split(":", 1)[1].split(" | "))
     if clicked:
         hedge, named = None, []
     if hedge or named:

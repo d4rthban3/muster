@@ -439,7 +439,7 @@ pub fn news_with_question(text: &str) -> bool {
     if text.lines().filter(|l| is(&line, l.trim())).count() < 2 { return false; }
     let up = re(r"\b(PASS|LIVE|DONE)\b");
     let lo = rei(r"\b(shipped|passed|merged|released|progress|landed|finished)\b");
-    text.lines().any(|l| !is(&line, l.trim()) && !l.contains('?') && !l.trim_start().starts_with("Facts:") && (is(&up, l) || is(&lo, l)))
+    text.lines().any(|l| !is(&line, l.trim()) && !l.contains('?') && !is(&re(r"^\s*(?:[-*\u{2022}]\s+)?(?:\*\*)?Facts(?:\*\*)?:"), l) && (is(&up, l) || is(&lo, l)))
 }
 
 /// Item 115: True when this turn was started by his typed words and they are a question: a "?" or a question word first.

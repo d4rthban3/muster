@@ -304,6 +304,19 @@ fn board_order_unsolved(root: &str, job: &str) -> bool {
     let last = blocks.iter().filter(|b| { let h = b.lines().next().unwrap_or(""); is(&head, h) && h.trim_end().rsplit('|').next().unwrap_or("").trim() == job }).last();
     last.map(|b| solved_missing(b)).unwrap_or(false)
 }
+// a new ORDER entry (a "### " heading the file does not hold yet, with a Do: line) with no "Who has solved this:" line; older entries neither count for it nor against it
+fn new_order_unsolved(path: &str, text: &str) -> bool {
+    let old = std::fs::read_to_string(path).unwrap_or_default();
+    let mut blocks: Vec<String> = vec![String::new()];
+    for l in text.lines() {
+        if l.starts_with("### ") { blocks.push(String::new()); }
+        if let Some(b) = blocks.last_mut() { b.push_str(l); b.push('\n'); }
+    }
+    blocks.iter().any(|b| {
+        let head = b.lines().next().unwrap_or("");
+        !(head.starts_with("### ") && old.lines().any(|o| o == head)) && !board_order_lines(b).is_empty() && is(&re(r"(?m)^Do[^:\n]*:"), b) && solved_missing(b)
+    })
+}
 fn board_order_lines(text: &str) -> String {
     if !is(&re(r"\|\s*ORDER\s*\||\bORDER\b\s*\|"), text) { return String::new(); }
     let head = re(r"^\s*(?:Accept|Do)\b[^:\n]*:");
@@ -719,7 +732,7 @@ fn pretool(c: &Ctx, data: &Value, manager: bool) {
     if matches!(tool, "Write" | "Edit" | "MultiEdit" | "NotebookEdit") {
         let ot = ["content", "new_string"].iter().map(|k| s(inp, k)).collect::<Vec<_>>().join(" ");
         let ol = board_order_lines(&ot);
-        if Path::new(s(inp, "file_path")).file_name().and_then(|n| n.to_str()) == Some("BOARD.md") && is(&re(r"(?m)^Do[^:\n]*:"), &ol) && solved_missing(&ot) { if deny("order-solved", SOLVED_WHY) { return; } }
+        if Path::new(s(inp, "file_path")).file_name().and_then(|n| n.to_str()) == Some("BOARD.md") && new_order_unsolved(s(inp, "file_path"), &ot) { if deny("order-solved", SOLVED_WHY) { return; } }
         if !ol.is_empty() && timed_wait_in_order(&ol) { { let tpath = s(data, "transcript_path"); note_add(tpath, "note-timed-wait", TIMED_NOTE) }; }
     }
     if matches!(tool, "Write" | "Edit" | "MultiEdit" | "NotebookEdit") {
@@ -1063,7 +1076,7 @@ fn stop(c: &Ctx, data: &Value, manager: bool) {
         if is(&rei(r"\btype (?:it |your \w+ |anything )?in (?:the |that |this )?[\w .-]*\b(?:chat|window)\b"), text) {
             if block("no-send-owner", "never send the owner to type in a worker's chat (item 103): carrying his approval is your job; forward his quoted go to the worker that asked, by message, and say nothing to him") { return; }
         }
-        if title == "VIEW" || (title == "RELAY BACK" && !peer_started(tpath)) || (title == "ANSWER" && !peer_started(tpath) && !is_news(text)) || (title == "ANSWER" && (owner_asked(tpath) || told_when_asked(tpath, text))) {
+        if title == "VIEW" || ((title == "ANSWER" || title == "RELAY BACK") && !peer_started(tpath) && !is_news(text)) || (title == "ANSWER" && (owner_asked(tpath) || told_when_asked(tpath, text))) {
             // right-hand part 2: an answer to his question (on a turn he started with one) and a view (on any turn) are let through at any length; the hard stops stay
             if title == "VIEW" && question_repeated(tpath, text) {
                 if block("asked-twice", "he has already been asked this question and has not answered (item 114): do not put it to him again; keep working on what does not depend on his answer, and end this turn with no text") { return; }

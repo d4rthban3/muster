@@ -4,7 +4,7 @@ Each version names which workers it affects.
 
 ## 0.3.201
 Affects: a project that installs the checks with a profile of its own.
-public-repo-clean (item 129): another project's private set-up (its profile, its recorder, its names) is no longer in the published files. A project's own `profiles/<name>.json` and `scripts/decide-<name>.py` are now ignored and stay on its computer; `profiles/orchard.json` is a made-up example. Two screenshots that showed it are removed. `scripts/ship.sh` keeps such files in the main folder when a release stops publishing them. Updating the main folder any other way (a plain pull) would delete them: keep a copy first.
+public-repo-clean (item 129): another project's private set-up (its profile, its recorder, its names) is no longer in the published files. A project's own `profiles/<name>.json` and `scripts/decide-<name>.py` are now ignored and stay on its computer; `profiles/orchard.json` is a made-up example. Two screenshots that showed it are removed. `scripts/ship.sh` keeps such files in the main folder when a release stops publishing them. Updating the main folder any other way (a plain pull) would delete them: keep a copy first. The plugin check now also accepts the warning about files in `bin/` until the programs move.
 
 ## 0.3.200
 Affects: everyone who reads Muster's guide pages in dark mode.
